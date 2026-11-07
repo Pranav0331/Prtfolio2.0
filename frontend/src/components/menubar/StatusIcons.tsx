@@ -32,3 +32,4 @@ export const StatusIcons: React.FC<StatusIconsProps> = ({ wifiEnabled = true }) 
 };
 
 export default StatusIcons;
+

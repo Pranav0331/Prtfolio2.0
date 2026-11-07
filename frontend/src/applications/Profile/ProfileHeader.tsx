@@ -1,0 +1,138 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { GraduationCap, Sparkles } from 'lucide-react';
+import type { ProfileAvatar, ProfileEducation } from '../../types/profile.types';
+
+interface ProfileHeaderProps {
+  name: string;
+  designation: string;
+  education: ProfileEducation;
+  avatar: ProfileAvatar;
+}
+
+export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
+  name,
+  designation,
+  education,
+  avatar,
+}) => {
+  const [imageError, setImageError] = useState(false);
+
+  return (
+    <div className="relative">
+      {/* 1. Abstract Blue/Purple Flowing Cover Banner (116px height) */}
+      <div
+        className="relative h-[116px] w-full overflow-hidden rounded-t-[22px] bg-gradient-to-r from-blue-900 via-indigo-900 to-purple-950"
+        role="presentation"
+        aria-hidden="true"
+      >
+        {/* Dynamic flowing curves matching desktop wallpaper aesthetic */}
+        <svg
+          className="absolute inset-0 h-full w-full object-cover opacity-90"
+          viewBox="0 0 600 120"
+          preserveAspectRatio="none"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="headerGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#1e3a8a" stopOpacity="0.8" />
+              <stop offset="45%" stopColor="#3b82f6" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#7c3aed" stopOpacity="0.9" />
+            </linearGradient>
+            <linearGradient id="headerGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#a855f7" stopOpacity="0.6" />
+              <stop offset="60%" stopColor="#2563eb" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.7" />
+            </linearGradient>
+            <radialGradient id="specularGlow" cx="20%" cy="10%" r="60%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          {/* Background curved ribbons */}
+          <path
+            d="M-50,130 C120,40 280,120 440,30 C520,-10 590,20 650,40 L650,130 Z"
+            fill="url(#headerGrad1)"
+          />
+          <path
+            d="M-30,130 C150,70 300,10 460,80 C540,110 580,90 640,60 L640,130 Z"
+            fill="url(#headerGrad2)"
+            fillOpacity="0.85"
+          />
+          {/* Top gloss sheen */}
+          <rect width="600" height="120" fill="url(#specularGlow)" />
+        </svg>
+
+        {/* Subtle status pill on top right */}
+        <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/30 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-medium text-white/95 backdrop-blur-md shadow-sm">
+          <span className="relative flex h-2 w-2 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+          </span>
+          <span className="truncate max-w-[125px] sm:max-w-none">Open to Opportunities</span>
+        </div>
+      </div>
+
+      {/* 2. Profile Avatar & Primary Identification */}
+      <div className="px-5 sm:px-6 pt-0 pb-2">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 -mt-10 sm:-mt-11 mb-3">
+          {/* Avatar Container */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+            className="relative h-20 w-20 sm:h-[84px] sm:w-[84px] shrink-0 rounded-full border-4 border-white bg-slate-100 shadow-md ring-1 ring-black/10 overflow-hidden"
+          >
+            {!imageError ? (
+              <img
+                src={avatar.src}
+                alt={avatar.alt}
+                onError={() => setImageError(true)}
+                className="h-full w-full object-cover"
+                loading="eager"
+              />
+            ) : (
+              <div
+                className="flex h-full w-full items-center justify-center bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white font-bold text-2xl tracking-wider select-none"
+                aria-label={avatar.fallbackInitials}
+              >
+                {avatar.fallbackInitials}
+              </div>
+            )}
+          </motion.div>
+
+          {/* Quick Tag / Branch highlight on desktop */}
+          <div className="hidden sm:flex items-center gap-1 text-[11px] font-medium text-slate-500 bg-slate-100/90 border border-slate-200/80 px-2.5 py-1 rounded-full">
+            <Sparkles className="h-3 w-3 text-indigo-600 shrink-0" />
+            <span>Developer & Tech Explorer</span>
+          </div>
+        </div>
+
+        {/* 3. Name & Designation */}
+        <div className="space-y-1">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+            {name}
+          </h1>
+          <p className="text-sm font-semibold text-blue-600 sm:text-[15px]">
+            {designation}
+          </p>
+        </div>
+
+        {/* 4. Education & Academic Affiliation */}
+        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+          <div className="flex items-center gap-1.5 font-medium text-slate-700">
+            <GraduationCap className="h-4 w-4 text-indigo-600 shrink-0" />
+            <span>{education.institution}</span>
+          </div>
+          <span className="hidden sm:inline text-slate-300">•</span>
+          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-600">
+            {education.branch}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProfileHeader;

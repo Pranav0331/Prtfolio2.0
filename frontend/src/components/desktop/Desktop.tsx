@@ -3,7 +3,9 @@ import { motion } from 'framer-motion';
 import { DesktopBackground } from './DesktopBackground';
 import { DesktopCanvas } from './DesktopCanvas';
 import { MenuBar } from '../menubar';
+import { ProfileWidget } from '../../applications/Profile';
 import type { DesktopProps } from './desktop.types';
+import type { ToastNotification } from '../menubar/menubar.types';
 
 export const Desktop: React.FC<DesktopProps> = ({
   children,
@@ -15,6 +17,27 @@ export const Desktop: React.FC<DesktopProps> = ({
   className = '',
 }) => {
   const [brightness, setBrightness] = useState<number>(100);
+  const [toast, setToast] = useState<ToastNotification | null>(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('toast') === 'connect') {
+        return {
+          id: 'init-toast',
+          title: "Let's Connect",
+          message: "Contact modal will launch in an upcoming step! In the meantime, connect via GitHub or LinkedIn.",
+        };
+      }
+    }
+    return null;
+  });
+
+  const handleConnect = () => {
+    setToast({
+      id: String(Date.now()),
+      title: "Let's Connect",
+      message: "Contact modal will launch in an upcoming step! In the meantime, connect via GitHub or LinkedIn.",
+    });
+  };
 
   return (
     <motion.div
@@ -25,7 +48,7 @@ export const Desktop: React.FC<DesktopProps> = ({
       onClick={onDesktopClick}
     >
       {/* 1. Fixed macOS Top Menu Bar */}
-      <MenuBar onBrightnessChange={setBrightness} />
+      <MenuBar onBrightnessChange={setBrightness} externalToast={toast} />
 
       {/* 2. Fixed macOS Desktop Wallpaper with Dynamic Brightness Control */}
       <div
@@ -42,7 +65,11 @@ export const Desktop: React.FC<DesktopProps> = ({
 
       {/* 3. Interactive Desktop Canvas with Reserved Menu Bar & Dock Navigation Boundaries */}
       <DesktopCanvas onCanvasClick={onDesktopClick}>
-        {children}
+        <div className="flex h-full w-full min-w-0 items-start justify-start p-0.5 sm:p-3">
+          {/* Step 04: Main Developer Profile Widget */}
+          <ProfileWidget onConnect={handleConnect} />
+          {children}
+        </div>
       </DesktopCanvas>
     </motion.div>
   );

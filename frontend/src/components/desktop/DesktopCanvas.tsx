@@ -10,11 +10,22 @@ export const DesktopCanvas: React.FC<DesktopCanvasProps> = ({
   className = '',
   onCanvasClick,
 }) => {
-  // Determine dynamic or CSS-variable based spacing
-  const topOffset = reservedMenuBarHeight !== undefined ? `${reservedMenuBarHeight}px` : 'var(--menubar-height-desktop)';
-  const bottomOffset = reservedDockHeight !== undefined ? `${reservedDockHeight}px` : 'var(--dock-reserved-height-desktop)';
-  const px = paddingX !== undefined ? `${paddingX}px` : 'var(--desktop-padding-x-desktop)';
-  const py = paddingY !== undefined ? `${paddingY}px` : 'var(--desktop-padding-y-desktop)';
+  // Support explicit overrides or fall back to responsive CSS tokens
+  const customStyle: React.CSSProperties = {};
+  if (reservedMenuBarHeight !== undefined) {
+    customStyle.paddingTop = `${reservedMenuBarHeight}px`;
+  }
+  if (reservedDockHeight !== undefined) {
+    customStyle.paddingBottom = `${reservedDockHeight}px`;
+  }
+  if (paddingX !== undefined) {
+    customStyle.paddingLeft = `${paddingX}px`;
+    customStyle.paddingRight = `${paddingX}px`;
+  }
+  if (paddingY !== undefined) {
+    if (reservedMenuBarHeight === undefined) customStyle.paddingTop = `${paddingY}px`;
+    if (reservedDockHeight === undefined) customStyle.paddingBottom = `${paddingY}px`;
+  }
 
   const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
     // Only invoke if clicking directly on the canvas background, not on child widgets
@@ -28,16 +39,11 @@ export const DesktopCanvas: React.FC<DesktopCanvasProps> = ({
       role="region"
       aria-label="macOS Desktop Canvas"
       onClick={handleCanvasClick}
-      className={`absolute inset-0 z-desktop-canvas h-full w-full overflow-hidden select-none touch-none box-border ${className}`}
-      style={{
-        paddingTop: `calc(${topOffset} + ${py})`,
-        paddingBottom: `calc(${bottomOffset} + ${py})`,
-        paddingLeft: px,
-        paddingRight: px,
-      }}
+      style={customStyle}
+      className={`absolute inset-0 z-desktop-canvas h-full w-full overflow-hidden select-none box-border pt-[calc(var(--menubar-height-mobile)+var(--desktop-padding-y-mobile))] sm:pt-[calc(var(--menubar-height-desktop)+var(--desktop-padding-y-desktop))] pb-[calc(var(--dock-reserved-height-mobile)+var(--desktop-padding-y-mobile))] sm:pb-[calc(var(--dock-reserved-height-desktop)+var(--desktop-padding-y-desktop))] px-[var(--desktop-padding-x-mobile)] sm:px-[var(--desktop-padding-x-desktop)] ${className}`}
     >
       {/* Workspace Area: Boundaries for icons, widgets, and windows in future steps */}
-      <div className="relative h-full w-full overflow-hidden">
+      <div className="relative h-full w-full min-w-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         {children}
       </div>
     </div>

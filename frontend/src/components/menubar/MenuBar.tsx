@@ -14,11 +14,13 @@ import type {
 
 interface MenuBarProps {
   onBrightnessChange?: (value: number) => void;
+  externalToast?: ToastNotification | null;
   className?: string;
 }
 
 export const MenuBar: React.FC<MenuBarProps> = ({
   onBrightnessChange,
+  externalToast,
   className = '',
 }) => {
   const [activeMenu, setActiveMenu] = useState<ActiveMenuId>(() => {
@@ -43,7 +45,30 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     return null;
   });
 
-  const [toast, setToast] = useState<ToastNotification | null>(null);
+  const [toast, setToast] = useState<ToastNotification | null>(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('toast') === 'connect') {
+        return {
+          id: 'init-toast',
+          title: "Let's Connect",
+          message: "Contact modal will launch in an upcoming step! In the meantime, connect via GitHub or LinkedIn.",
+        };
+      }
+    }
+    return externalToast || null;
+  });
+
+  // Sync external toast requests
+  useEffect(() => {
+    if (externalToast) {
+      setToast(externalToast);
+      const timer = setTimeout(() => {
+        setToast((current) => (current?.id === externalToast.id ? null : current));
+      }, 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [externalToast]);
 
   // Initialize theme from localStorage
   const [controlCenterState, setControlCenterState] = useState<ControlCenterState>(() => {

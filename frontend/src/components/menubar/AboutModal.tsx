@@ -116,3 +116,4 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
 };
 
 export default AboutModal;
+

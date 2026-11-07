@@ -1,0 +1,46 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Mail, ArrowUpRight } from 'lucide-react';
+import { SocialLinks } from './SocialLinks';
+import type { SocialLink } from '../../types/profile.types';
+
+interface ProfileActionsProps {
+  socialLinks: SocialLink[];
+  ctaLabel: string;
+  onConnect?: () => void;
+}
+
+export const ProfileActions: React.FC<ProfileActionsProps> = ({
+  socialLinks,
+  ctaLabel,
+  onConnect,
+}) => {
+  return (
+    <div className="px-5 sm:px-6 pt-2 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100 mt-2">
+      {/* 1. Primary Call To Action Button ("Let's Connect") */}
+      <motion.button
+        type="button"
+        onClick={onConnect}
+        whileHover={{ scale: 1.02, y: -1 }}
+        whileTap={{ scale: 0.97 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+        className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:bg-blue-700 px-5 py-2.5 text-xs sm:text-[13px] font-semibold text-white shadow-md shadow-blue-500/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 cursor-pointer select-none"
+        aria-label="Let's Connect"
+      >
+        <Mail className="h-4 w-4" />
+        <span>{ctaLabel}</span>
+        <ArrowUpRight className="h-3.5 w-3.5 opacity-80" />
+      </motion.button>
+
+      {/* 2. Professional Social Profiles */}
+      <div className="flex items-center justify-between sm:justify-end gap-2">
+        <span className="text-[11px] font-medium text-slate-400 hidden lg:inline">
+          Socials:
+        </span>
+        <SocialLinks links={socialLinks} />
+      </div>
+    </div>
+  );
+};
+
+export default ProfileActions;

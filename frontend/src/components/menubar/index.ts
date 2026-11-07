@@ -9,3 +9,4 @@ export * from './AboutModal';
 export * from './KeyboardShortcutsModal';
 export * from './MenuBar';
 export { default } from './MenuBar';
+
