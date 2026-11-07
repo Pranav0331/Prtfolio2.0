@@ -55,3 +55,4 @@ export interface ProfileWidgetProps {
   onConnect?: () => void;
   className?: string;
 }
+

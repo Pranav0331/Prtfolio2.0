@@ -25,3 +25,4 @@ export const ProfileIntroduction: React.FC<ProfileIntroductionProps> = ({ intro 
 };
 
 export default ProfileIntroduction;
+

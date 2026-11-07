@@ -1,0 +1,80 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Sparkles, ArrowRight } from 'lucide-react';
+import { AIRobot } from './AIRobot';
+import type { AIAssistantWidgetProps } from './assistant.types';
+
+export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
+  onOpenLab,
+  className = '',
+}) => {
+  return (
+    <motion.aside
+      initial={{ opacity: 0, y: 20, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{
+        duration: 0.6,
+        delay: 0.1,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      whileHover={{
+        y: -3,
+        transition: { duration: 0.2, ease: 'easeOut' },
+      }}
+      className={`group relative flex flex-col items-center justify-between w-[215px] h-[215px] rounded-[22px] border border-white/20 bg-gradient-to-b from-[#181a32]/85 via-[#121426]/90 to-[#0e1022]/95 p-3.5 shadow-2xl shadow-indigo-950/40 backdrop-blur-2xl ring-1 ring-white/10 select-none overflow-hidden ${className}`}
+      aria-label="AI Assistant Desktop Widget"
+    >
+      {/* Background ambient lighting */}
+      <div
+        className="absolute -top-12 -left-12 h-28 w-28 rounded-full bg-blue-500/25 blur-2xl pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -bottom-10 -right-10 h-28 w-28 rounded-full bg-purple-500/25 blur-2xl pointer-events-none"
+        aria-hidden="true"
+      />
+
+      {/* Top Header Badge */}
+      <div className="flex w-full items-center justify-between px-1">
+        <span className="flex items-center gap-1 rounded-full border border-cyan-500/30 bg-cyan-950/40 px-2 py-0.5 text-[9px] font-semibold text-cyan-300">
+          <Sparkles className="h-2.5 w-2.5 text-cyan-400" />
+          <span>AI Lab</span>
+        </span>
+        <span className="relative flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+        </span>
+      </div>
+
+      {/* Central Robot Character */}
+      <div className="relative my-0.5 flex items-center justify-center">
+        <AIRobot size={84} isInteractive />
+      </div>
+
+      {/* Typography Content */}
+      <div className="text-center w-full px-1">
+        <h3 className="text-xs font-bold text-white tracking-tight leading-tight">
+          Meet My AI Assistant
+        </h3>
+        <p className="text-[10px] text-blue-200/80 leading-snug mt-0.5">
+          Explore my developer journey with AI.
+        </p>
+      </div>
+
+      {/* Primary Action Button: "Enter AI Lab →" */}
+      <motion.button
+        type="button"
+        onClick={onOpenLab}
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.97 }}
+        className="relative flex w-full items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 px-3 py-1.5 text-[11px] font-semibold text-white shadow-md shadow-blue-500/25 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ring-1 ring-white/20"
+        aria-label="Enter AI Lab"
+      >
+        <span>Enter AI Lab</span>
+        <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+      </motion.button>
+    </motion.aside>
+  );
+};
+
+export default AIAssistantWidget;

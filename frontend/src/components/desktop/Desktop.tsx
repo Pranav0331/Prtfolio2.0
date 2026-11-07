@@ -4,6 +4,7 @@ import { DesktopBackground } from './DesktopBackground';
 import { DesktopCanvas } from './DesktopCanvas';
 import { MenuBar } from '../menubar';
 import { ProfileWidget } from '../../applications/Profile';
+import { AIAssistantWidget, AILabWindow } from '../../applications/AIAssistant';
 import type { DesktopProps } from './desktop.types';
 import type { ToastNotification } from '../menubar/menubar.types';
 
@@ -17,6 +18,14 @@ export const Desktop: React.FC<DesktopProps> = ({
   className = '',
 }) => {
   const [brightness, setBrightness] = useState<number>(100);
+  const [isAILabOpen, setIsAILabOpen] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const val = new URLSearchParams(window.location.search).get('aiLab');
+      return val === 'true' || val === 'conversation';
+    }
+    return false;
+  });
+
   const [toast, setToast] = useState<ToastNotification | null>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -65,12 +74,22 @@ export const Desktop: React.FC<DesktopProps> = ({
 
       {/* 3. Interactive Desktop Canvas with Reserved Menu Bar & Dock Navigation Boundaries */}
       <DesktopCanvas onCanvasClick={onDesktopClick}>
-        <div className="flex h-full w-full min-w-0 items-start justify-start p-0.5 sm:p-3">
+        <div className="flex flex-col lg:flex-row items-start gap-4 p-0.5 sm:p-2">
           {/* Step 04: Main Developer Profile Widget */}
           <ProfileWidget onConnect={handleConnect} />
+
+          {/* Step 05: Desktop AI Assistant Widget */}
+          <AIAssistantWidget onOpenLab={() => setIsAILabOpen(true)} />
+
           {children}
         </div>
       </DesktopCanvas>
+
+      {/* Step 05: Interactive AI Lab Application Window */}
+      <AILabWindow
+        isOpen={isAILabOpen}
+        onClose={() => setIsAILabOpen(false)}
+      />
     </motion.div>
   );
 };

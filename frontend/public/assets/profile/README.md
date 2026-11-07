@@ -11,3 +11,4 @@ To use your real photograph:
    }
    ```
 3. If no image file is found, the profile card automatically displays a clean, macOS-styled initials fallback (`PM`).
+
