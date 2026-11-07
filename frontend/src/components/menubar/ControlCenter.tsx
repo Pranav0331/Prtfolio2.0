@@ -36,10 +36,14 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Close on outside click
+  // Close on outside click (excluding trigger button)
   useEffect(() => {
     const handlePointerDown = (e: MouseEvent) => {
-      if (panelRef.current && !panelRef.current.contains(e.target as Node)) {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('[data-control-center-trigger="true"]')) {
+        return;
+      }
+      if (panelRef.current && !panelRef.current.contains(target as Node)) {
         onClose();
       }
     };
@@ -72,7 +76,7 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: -8 }}
           transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed top-[42px] right-2 sm:right-3 z-dropdown w-[310px] rounded-2xl border border-white/15 bg-[#171927]/90 p-3.5 shadow-2xl backdrop-blur-2xl ring-1 ring-black/50 text-white select-none"
+          className="fixed top-[42px] right-2 sm:right-3 z-modal w-[310px] rounded-2xl border border-white/15 bg-[#171927]/90 p-3.5 shadow-2xl backdrop-blur-2xl ring-1 ring-black/50 text-white select-none"
         >
           {/* Top Row: Network & Peripheral Indicators */}
           <div className="grid grid-cols-2 gap-2.5">

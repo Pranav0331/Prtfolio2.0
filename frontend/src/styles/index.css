@@ -68,7 +68,7 @@
 .z-window-focused { z-index: var(--z-window-focused); }
 .z-dock { z-index: var(--z-dock); }
 .z-menubar { z-index: var(--z-menubar); }
-.z-menu-dropdown { z-index: var(--z-menu-dropdown); }
+.z-menu-dropdown, .z-dropdown { z-index: var(--z-menu-dropdown); }
 .z-modal { z-index: var(--z-modal); }
 .z-spotlight { z-index: var(--z-spotlight); }
 .z-system-overlay { z-index: var(--z-system-overlay); }

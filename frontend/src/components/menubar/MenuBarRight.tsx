@@ -24,6 +24,7 @@ export const MenuBarRight: React.FC<MenuBarRightProps> = ({
       {/* 2. Control Center Toggle Button (Available on all devices) */}
       <button
         type="button"
+        data-control-center-trigger="true"
         onClick={onToggleControlCenter}
         title="Control Center"
         aria-label="Toggle Control Center"
