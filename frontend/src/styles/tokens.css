@@ -1,0 +1,106 @@
+/**
+ * macOS System Design Tokens
+ * Standardized design tokens aligned with macOS Sequoia / Sonoma HIG.
+ */
+
+:root {
+  /* ========================================================================
+     1. Color Palette & Accents
+     ======================================================================== */
+  --desktop-bg-fallback: #060919;
+  --color-accent-blue: #007aff;
+  --color-accent-blue-hover: #0062cc;
+  --color-accent-purple: #af52de;
+  --color-accent-indigo: #5856d6;
+  --color-accent-cyan: #32ade6;
+  --color-accent-pink: #ff2d55;
+  --color-system-red: #ff5f56;
+  --color-system-yellow: #ffbd2e;
+  --color-system-green: #27c93f;
+
+  /* ========================================================================
+     2. Glass Surfaces & Vibrancy Materials
+     ======================================================================== */
+  /* Light mode glass */
+  --glass-bg-ultra-thin: rgba(255, 255, 255, 0.08);
+  --glass-bg-thin: rgba(255, 255, 255, 0.14);
+  --glass-bg-regular: rgba(255, 255, 255, 0.22);
+  --glass-bg-thick: rgba(255, 255, 255, 0.35);
+
+  /* Dark mode glass (macOS Dark Vibrancy) */
+  --glass-bg-dark-ultra-thin: rgba(18, 20, 29, 0.40);
+  --glass-bg-dark-thin: rgba(22, 24, 35, 0.58);
+  --glass-bg-dark-regular: rgba(26, 28, 42, 0.72);
+  --glass-bg-dark-thick: rgba(30, 32, 48, 0.88);
+
+  /* Blur strengths */
+  --glass-blur-sm: 12px;
+  --glass-blur-md: 24px;
+  --glass-blur-lg: 40px;
+
+  /* ========================================================================
+     3. Border Colors & Specular Highlights
+     ======================================================================== */
+  --border-glass-light: rgba(255, 255, 255, 0.25);
+  --border-glass-subtle: rgba(255, 255, 255, 0.12);
+  --border-glass-dark: rgba(255, 255, 255, 0.07);
+  --border-glass-inner-sheen: inset 0 1px 1px 0 rgba(255, 255, 255, 0.18);
+
+  /* ========================================================================
+     4. Elevation & Shadows (macOS Layer Shadows)
+     ======================================================================== */
+  --shadow-subtle: 0 2px 8px -1px rgba(0, 0, 0, 0.25);
+  --shadow-window: 0 20px 48px -12px rgba(0, 0, 0, 0.55), 0 0 1px 1px rgba(255, 255, 255, 0.08);
+  --shadow-dock: 0 16px 36px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --shadow-widget: 0 12px 28px -6px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --shadow-dropdown: 0 14px 32px -4px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+
+  /* ========================================================================
+     5. Border Radii
+     ======================================================================== */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-dock: 22px;
+  --radius-window: 14px;
+
+  /* ========================================================================
+     6. Typography Stacks
+     ======================================================================== */
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+
+  /* ========================================================================
+     7. Spacing & Spatial Offsets
+     ======================================================================== */
+  --menubar-height-desktop: 28px;
+  --menubar-height-mobile: 32px;
+  --dock-reserved-height-desktop: 76px;
+  --dock-reserved-height-mobile: 64px;
+  --desktop-padding-x-desktop: 20px;
+  --desktop-padding-x-mobile: 12px;
+  --desktop-padding-y-desktop: 12px;
+  --desktop-padding-y-mobile: 8px;
+
+  /* ========================================================================
+     8. Semantic Z-Index Layering Hierarchy
+     ======================================================================== */
+  --z-wallpaper: 0;
+  --z-desktop-canvas: 10;
+  --z-desktop-grid: 12;
+  --z-desktop-icons: 15;
+  --z-desktop-widgets: 20;
+  --z-window-normal: 30;
+  --z-window-focused: 40;
+  --z-dock: 50;
+  --z-menubar: 60;
+  --z-menu-dropdown: 70;
+  --z-modal: 80;
+  --z-spotlight: 90;
+  --z-notification: 95;
+  --z-system-overlay: 100;
+}
+

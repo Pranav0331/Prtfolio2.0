@@ -1,31 +1,74 @@
+@import "./tokens.css";
 @import "tailwindcss";
 
 @layer base {
-  :root {
-    --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+  *, ::before, ::after {
+    box-sizing: border-box;
   }
 
-  body {
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--desktop-bg-fallback);
+    color: #ffffff;
     font-family: var(--font-system);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+  }
+
+  /* Prevent text selection across desktop wallpaper and UI chrome by default */
+  .select-none {
     user-select: none;
     -webkit-user-select: none;
+  }
+
+  /* Explicitly allow selection on readable content */
+  .select-text {
+    user-select: text;
+    -webkit-user-select: text;
   }
 }
 
 /* Glassmorphism utility tokens for macOS aesthetic */
 .macos-glass {
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: var(--glass-bg-regular);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid var(--border-glass-light);
+  box-shadow: var(--shadow-subtle), var(--border-glass-inner-sheen);
 }
 
 .macos-glass-dark {
-  background: rgba(30, 30, 30, 0.65);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--glass-bg-dark-regular);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid var(--border-glass-subtle);
+  box-shadow: var(--shadow-window), var(--border-glass-inner-sheen);
 }
 
+.macos-glass-panel {
+  background: var(--glass-bg-dark-thin);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--border-glass-subtle);
+}
+
+/* Z-Index Utility Classes Matching Tokens */
+.z-wallpaper { z-index: var(--z-wallpaper); }
+.z-desktop-canvas { z-index: var(--z-desktop-canvas); }
+.z-desktop-grid { z-index: var(--z-desktop-grid); }
+.z-desktop-icons { z-index: var(--z-desktop-icons); }
+.z-desktop-widgets { z-index: var(--z-desktop-widgets); }
+.z-window-normal { z-index: var(--z-window-normal); }
+.z-window-focused { z-index: var(--z-window-focused); }
+.z-dock { z-index: var(--z-dock); }
+.z-menubar { z-index: var(--z-menubar); }
+.z-menu-dropdown { z-index: var(--z-menu-dropdown); }
+.z-modal { z-index: var(--z-modal); }
+.z-spotlight { z-index: var(--z-spotlight); }
+.z-system-overlay { z-index: var(--z-system-overlay); }
