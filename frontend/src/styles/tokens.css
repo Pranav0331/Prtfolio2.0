@@ -76,8 +76,8 @@
   /* ========================================================================
      7. Spacing & Spatial Offsets
      ======================================================================== */
-  --menubar-height-desktop: 28px;
-  --menubar-height-mobile: 32px;
+  --menubar-height-desktop: 38px;
+  --menubar-height-mobile: 36px;
   --dock-reserved-height-desktop: 76px;
   --dock-reserved-height-mobile: 64px;
   --desktop-padding-x-desktop: 20px;

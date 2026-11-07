@@ -10,7 +10,7 @@ import type {
 export function calculateDesktopSafeArea(
   viewportWidth: number,
   viewportHeight: number,
-  menuBarHeight = 28,
+  menuBarHeight = 38,
   dockReservedHeight = 76,
   paddingX = 16,
   paddingY = 8

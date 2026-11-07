@@ -1,0 +1,218 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Bell } from 'lucide-react';
+import { MenuBarLeft } from './MenuBarLeft';
+import { MenuBarRight } from './MenuBarRight';
+import { ControlCenter } from './ControlCenter';
+import { AboutModal } from './AboutModal';
+import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
+import type {
+  ActiveMenuId,
+  ControlCenterState,
+  ToastNotification,
+} from './menubar.types';
+
+interface MenuBarProps {
+  onBrightnessChange?: (value: number) => void;
+  className?: string;
+}
+
+export const MenuBar: React.FC<MenuBarProps> = ({
+  onBrightnessChange,
+  className = '',
+}) => {
+  const [activeMenu, setActiveMenu] = useState<ActiveMenuId>(() => {
+    if (typeof window !== 'undefined') {
+      return (new URLSearchParams(window.location.search).get('menu') as ActiveMenuId) || null;
+    }
+    return null;
+  });
+
+  const [isControlCenterOpen, setIsControlCenterOpen] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('controlCenter') === 'true';
+    }
+    return false;
+  });
+
+  const [activeModal, setActiveModal] = useState<'about' | 'shortcuts' | null>(() => {
+    if (typeof window !== 'undefined') {
+      const modalParam = new URLSearchParams(window.location.search).get('modal');
+      if (modalParam === 'about' || modalParam === 'shortcuts') return modalParam;
+    }
+    return null;
+  });
+
+  const [toast, setToast] = useState<ToastNotification | null>(null);
+
+  // Initialize theme from localStorage
+  const [controlCenterState, setControlCenterState] = useState<ControlCenterState>(() => {
+    const savedTheme = (localStorage.getItem('portfolio-theme') as 'dark' | 'light') || 'dark';
+    return {
+      theme: savedTheme,
+      wifi: true,
+      bluetooth: true,
+      displayBrightness: 100,
+      soundVolume: 80,
+      isMuted: false,
+    };
+  });
+
+  // Apply theme class to document element on mount & update
+  useEffect(() => {
+    if (controlCenterState.theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+      document.documentElement.classList.remove('dark');
+    }
+    localStorage.setItem('portfolio-theme', controlCenterState.theme);
+  }, [controlCenterState.theme]);
+
+  // Toggle Theme action
+  const handleToggleTheme = () => {
+    setControlCenterState((prev) => ({
+      ...prev,
+      theme: prev.theme === 'dark' ? 'light' : 'dark',
+    }));
+  };
+
+  // Toggle Wi-Fi
+  const handleToggleWifi = () => {
+    setControlCenterState((prev) => ({ ...prev, wifi: !prev.wifi }));
+  };
+
+  // Toggle Bluetooth
+  const handleToggleBluetooth = () => {
+    setControlCenterState((prev) => ({ ...prev, bluetooth: !prev.bluetooth }));
+  };
+
+  // Adjust display brightness
+  const handleBrightnessChange = (value: number) => {
+    setControlCenterState((prev) => ({ ...prev, displayBrightness: value }));
+    if (onBrightnessChange) {
+      onBrightnessChange(value);
+    }
+  };
+
+  // Adjust sound volume
+  const handleVolumeChange = (value: number) => {
+    setControlCenterState((prev) => ({
+      ...prev,
+      soundVolume: value,
+      isMuted: value === 0,
+    }));
+  };
+
+  // Toggle sound mute
+  const handleToggleMute = () => {
+    setControlCenterState((prev) => ({ ...prev, isMuted: !prev.isMuted }));
+  };
+
+  // Show Toast
+  const showToast = (title: string, message: string) => {
+    const newToast: ToastNotification = {
+      id: String(Date.now()),
+      title,
+      message,
+    };
+    setToast(newToast);
+
+    // Auto dismiss after 3s
+    setTimeout(() => {
+      setToast((current) => (current?.id === newToast.id ? null : current));
+    }, 3000);
+  };
+
+  // Toggle Control Center (and close any open dropdowns)
+  const handleToggleControlCenter = () => {
+    if (!isControlCenterOpen) {
+      setActiveMenu(null);
+    }
+    setIsControlCenterOpen((prev) => !prev);
+  };
+
+  // Close Control Center when a left menu opens
+  const handleSetActiveMenu = (menu: ActiveMenuId) => {
+    if (menu !== null) {
+      setIsControlCenterOpen(false);
+    }
+    setActiveMenu(menu);
+  };
+
+  return (
+    <>
+      <header
+        role="banner"
+        className={`fixed top-0 left-0 right-0 z-menubar flex h-[38px] items-center justify-between border-b border-white/[0.08] bg-[#0c0d14]/70 px-2 sm:px-3 shadow-sm backdrop-blur-xl transition-colors select-none ${className}`}
+      >
+        {/* Left Section: Apple icon, Pranav brand, File, View, Window, Help */}
+        <MenuBarLeft
+          activeMenu={activeMenu}
+          setActiveMenu={handleSetActiveMenu}
+          onOpenAbout={() => setActiveModal('about')}
+          onOpenShortcuts={() => setActiveModal('shortcuts')}
+          onShowToast={showToast}
+        />
+
+        {/* Right Section: Wi-Fi, Battery, Control Center, Clock */}
+        <MenuBarRight
+          isControlCenterOpen={isControlCenterOpen}
+          onToggleControlCenter={handleToggleControlCenter}
+          wifiEnabled={controlCenterState.wifi}
+        />
+      </header>
+
+      {/* Control Center Popover */}
+      <ControlCenter
+        isOpen={isControlCenterOpen}
+        onClose={() => setIsControlCenterOpen(false)}
+        state={controlCenterState}
+        onToggleTheme={handleToggleTheme}
+        onToggleWifi={handleToggleWifi}
+        onToggleBluetooth={handleToggleBluetooth}
+        onBrightnessChange={handleBrightnessChange}
+        onVolumeChange={handleVolumeChange}
+        onToggleMute={handleToggleMute}
+      />
+
+      {/* About Modal */}
+      <AboutModal
+        isOpen={activeModal === 'about'}
+        onClose={() => setActiveModal(null)}
+      />
+
+      {/* Keyboard Shortcuts Modal */}
+      <KeyboardShortcutsModal
+        isOpen={activeModal === 'shortcuts'}
+        onClose={() => setActiveModal(null)}
+      />
+
+      {/* macOS Floating Toast Notification */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: -20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="fixed top-12 right-4 z-notification flex max-w-sm items-start gap-3 rounded-2xl border border-white/15 bg-[#181a28]/95 p-3.5 shadow-2xl backdrop-blur-3xl ring-1 ring-black/40 text-white"
+          >
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600/80 text-white shadow-sm">
+              <Bell className="h-3.5 w-3.5" />
+            </div>
+            <div className="flex flex-col text-left">
+              <span className="text-xs font-semibold text-white">{toast.title}</span>
+              <span className="text-[11px] text-neutral-300 mt-0.5 leading-snug">
+                {toast.message}
+              </span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+export default MenuBar;

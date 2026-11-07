@@ -1,0 +1,118 @@
+import React, { useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Laptop, X, Sparkles, Code2, Cpu } from 'lucide-react';
+
+interface AboutModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
+  // Listen for Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-modal flex items-center justify-center p-4">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+          />
+
+          {/* Modal Card */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 8 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="relative z-10 w-full max-w-sm rounded-2xl border border-white/15 bg-[#181a28]/95 p-6 shadow-2xl backdrop-blur-3xl ring-1 ring-black/60 text-white"
+          >
+            {/* Window Controls Header */}
+            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close modal"
+                  className="h-3 w-3 rounded-full bg-[#ff5f56] inline-block shadow-sm transition-transform hover:scale-110 active:scale-95"
+                />
+                <span className="h-3 w-3 rounded-full bg-[#ffbd2e] inline-block shadow-sm opacity-60" />
+                <span className="h-3 w-3 rounded-full bg-[#27c93f] inline-block shadow-sm opacity-60" />
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="text-neutral-400 hover:text-white transition-colors"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="flex flex-col items-center text-center mt-5 space-y-4">
+              <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 shadow-xl ring-2 ring-white/20">
+                <Laptop className="h-8 w-8 text-white" />
+                <div className="absolute -bottom-1 -right-1 rounded-full bg-purple-600 p-1 ring-2 ring-black">
+                  <Sparkles className="h-3 w-3 text-white" />
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-bold tracking-tight text-white">Pranav Mathur</h3>
+                <p className="text-xs text-neutral-400 mt-0.5">macOS-Inspired Developer Portfolio</p>
+                <span className="inline-block mt-2 rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-blue-400 ring-1 ring-blue-500/20">
+                  Version 2.0 (Step 03 Menu Bar)
+                </span>
+              </div>
+
+              {/* Specs List */}
+              <div className="w-full space-y-2 rounded-xl bg-white/[0.04] p-3.5 text-xs text-left">
+                <div className="flex items-center justify-between text-neutral-300">
+                  <span className="text-neutral-400 flex items-center gap-1.5">
+                    <Code2 className="h-3.5 w-3.5 text-blue-400" /> Frontend:
+                  </span>
+                  <span className="font-medium text-neutral-200">React 19 + TypeScript</span>
+                </div>
+                <div className="flex items-center justify-between text-neutral-300">
+                  <span className="text-neutral-400 flex items-center gap-1.5">
+                    <Sparkles className="h-3.5 w-3.5 text-purple-400" /> UI Engine:
+                  </span>
+                  <span className="font-medium text-neutral-200">Tailwind CSS v4 + Framer Motion</span>
+                </div>
+                <div className="flex items-center justify-between text-neutral-300">
+                  <span className="text-neutral-400 flex items-center gap-1.5">
+                    <Cpu className="h-3.5 w-3.5 text-emerald-400" /> Backend API:
+                  </span>
+                  <span className="font-medium text-neutral-200">Node.js + Express (TypeScript)</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full cursor-pointer rounded-xl bg-blue-600/90 py-2 text-xs font-semibold text-white shadow-lg transition-colors hover:bg-blue-600 active:scale-[0.98]"
+              >
+                Done
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+export default AboutModal;
