@@ -1,0 +1,82 @@
+import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { SearchX, RotateCcw } from 'lucide-react';
+import { ProjectCard } from './ProjectCard';
+import type { Project, ViewMode } from '../../types/project.types';
+
+interface ProjectGalleryProps {
+  projects: Project[];
+  viewMode: ViewMode;
+  onSelectProject: (project: Project) => void;
+  onResetFilters?: () => void;
+  className?: string;
+}
+
+export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
+  projects,
+  viewMode,
+  onSelectProject,
+  onResetFilters,
+  className = '',
+}) => {
+  if (projects.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center py-16 px-4 text-center select-none">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 border border-white/10 text-slate-400 mb-3">
+          <SearchX className="h-6 w-6" />
+        </div>
+        <h4 className="text-sm font-semibold text-white">No projects found</h4>
+        <p className="text-xs text-slate-400 mt-1 max-w-xs">
+          No matches found for your active search or category criteria.
+        </p>
+        {onResetFilters && (
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className="mt-4 flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-1.5 text-xs font-medium text-white transition-colors cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>Reset Search & Filters</span>
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`overflow-y-auto p-4 sm:p-5 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.1)_transparent] ${className}`}
+    >
+      <AnimatePresence mode="popLayout">
+        {viewMode === 'grid' ? (
+          <motion.div
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 gap-4"
+          >
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                viewMode="grid"
+                onSelect={onSelectProject}
+              />
+            ))}
+          </motion.div>
+        ) : (
+          <motion.div layout className="flex flex-col gap-2">
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                viewMode="list"
+                onSelect={onSelectProject}
+              />
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default ProjectGallery;

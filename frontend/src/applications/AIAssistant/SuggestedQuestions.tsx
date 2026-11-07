@@ -56,3 +56,4 @@ export const SuggestedQuestions: React.FC<SuggestedQuestionsProps> = ({
 };
 
 export default SuggestedQuestions;
+

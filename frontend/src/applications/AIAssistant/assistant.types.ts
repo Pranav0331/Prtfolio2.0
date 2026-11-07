@@ -25,3 +25,4 @@ export interface AIAssistantWidgetProps {
   onOpenLab: () => void;
   className?: string;
 }
+

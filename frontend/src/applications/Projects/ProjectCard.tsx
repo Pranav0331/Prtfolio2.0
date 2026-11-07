@@ -1,0 +1,225 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  Code2,
+  Sparkles,
+  Layers,
+  Activity,
+  ExternalLink,
+  ArrowRight,
+  FolderGit2,
+} from 'lucide-react';
+import type { Project, ViewMode } from '../../types/project.types';
+
+interface ProjectCardProps {
+  project: Project;
+  viewMode?: ViewMode;
+  onSelect: (project: Project) => void;
+  className?: string;
+}
+
+export const ProjectCard: React.FC<ProjectCardProps> = ({
+  project,
+  viewMode = 'grid',
+  onSelect,
+  className = '',
+}) => {
+  const [imageError, setImageError] = useState(false);
+
+  const renderIcon = (iconName?: string) => {
+    switch (iconName) {
+      case 'code':
+        return <Code2 className="h-6 w-6 text-white" />;
+      case 'sparkles':
+        return <Sparkles className="h-6 w-6 text-white" />;
+      case 'layers':
+        return <Layers className="h-6 w-6 text-white" />;
+      case 'activity':
+        return <Activity className="h-6 w-6 text-white" />;
+      default:
+        return <FolderGit2 className="h-6 w-6 text-white" />;
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSelect(project);
+    }
+  };
+
+  // 1. LIST VIEW RENDERING
+  if (viewMode === 'list') {
+    return (
+      <motion.div
+        role="button"
+        tabIndex={0}
+        onClick={() => onSelect(project)}
+        onKeyDown={handleKeyDown}
+        whileHover={{ x: 2 }}
+        className={`group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-cyan-400/30 p-3 transition-all cursor-pointer select-none ${className}`}
+        aria-label={`View details for ${project.name}`}
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          {/* Mini Thumbnail */}
+          <div
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-tr ${
+              project.fallbackGradient || 'from-blue-600 to-indigo-600'
+            } shadow-sm ring-1 ring-white/10 overflow-hidden`}
+          >
+            {project.imageUrl && !imageError ? (
+              <img
+                src={project.imageUrl}
+                alt=""
+                onError={() => setImageError(true)}
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            ) : (
+              <div className="scale-75">{renderIcon(project.iconName)}</div>
+            )}
+          </div>
+
+          {/* Project Details */}
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <h4 className="text-xs sm:text-sm font-semibold text-white truncate group-hover:text-cyan-300 transition-colors">
+                {project.name}
+              </h4>
+              <span className="shrink-0 text-[10px] font-medium text-slate-400 bg-white/[0.06] px-2 py-0.5 rounded-full border border-white/5">
+                {project.category}
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-400 truncate mt-0.5">
+              {project.description}
+            </p>
+          </div>
+        </div>
+
+        {/* Right Info: Tech Pills & Action */}
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="hidden md:flex items-center gap-1.5">
+            {project.technologies.slice(0, 3).map((tech) => (
+              <span
+                key={tech}
+                className="text-[10px] text-slate-300 bg-white/[0.05] border border-white/10 px-2 py-0.5 rounded-md"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+          <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-white group-hover:translate-x-1 transition-all" />
+        </div>
+      </motion.div>
+    );
+  }
+
+  // 2. GRID VIEW RENDERING
+  return (
+    <motion.article
+      role="button"
+      tabIndex={0}
+      onClick={() => onSelect(project)}
+      onKeyDown={handleKeyDown}
+      whileHover={{ y: -3 }}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
+      className={`group flex flex-col justify-between rounded-2xl border border-white/10 bg-slate-900/80 hover:bg-slate-900/95 hover:border-cyan-500/40 p-3.5 shadow-lg shadow-black/40 backdrop-blur-xl ring-1 ring-white/5 transition-all cursor-pointer select-none overflow-hidden ${className}`}
+      aria-label={`View details for ${project.name}`}
+    >
+      <div>
+        {/* Project Thumbnail with Gradient Fallback */}
+        <div
+          className={`relative h-32 w-full rounded-xl bg-gradient-to-tr ${
+            project.fallbackGradient || 'from-blue-600 to-indigo-600'
+          } mb-3 shadow-inner ring-1 ring-white/10 overflow-hidden flex items-center justify-center`}
+        >
+          {project.imageUrl && !imageError ? (
+            <img
+              src={project.imageUrl}
+              alt={project.name}
+              onError={() => setImageError(true)}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+          ) : (
+            <motion.div
+              whileHover={{ scale: 1.1 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+              className="flex flex-col items-center gap-1.5"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-md shadow-md ring-1 ring-white/25">
+                {renderIcon(project.iconName)}
+              </div>
+            </motion.div>
+          )}
+
+          {/* Status Badge */}
+          {project.status && (
+            <div className="absolute top-2 right-2 flex items-center gap-1 rounded-full bg-black/50 border border-white/20 px-2 py-0.5 text-[9px] font-medium text-white/95 backdrop-blur-md">
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  project.status === 'Live'
+                    ? 'bg-emerald-400'
+                    : project.status === 'Completed'
+                    ? 'bg-blue-400'
+                    : 'bg-amber-400'
+                }`}
+              />
+              <span>{project.status}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Category & Title */}
+        <div className="space-y-1 mb-2">
+          <div className="text-[10px] font-semibold text-cyan-400 uppercase tracking-wider">
+            {project.category}
+          </div>
+          <h4 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
+            {project.name}
+          </h4>
+          <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">
+            {project.description}
+          </p>
+        </div>
+      </div>
+
+      {/* Footer: Tech Stack & Actions */}
+      <div className="pt-2 border-t border-white/10 mt-2">
+        <div className="flex flex-wrap items-center gap-1 mb-2.5">
+          {project.technologies.slice(0, 3).map((tech) => (
+            <span
+              key={tech}
+              className="text-[10px] font-medium text-slate-300 bg-white/[0.06] border border-white/10 px-2 py-0.5 rounded-md"
+            >
+              {tech}
+            </span>
+          ))}
+          {project.technologies.length > 3 && (
+            <span className="text-[9px] text-slate-400 font-medium px-1">
+              +{project.technologies.length - 3}
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between text-xs text-slate-400 group-hover:text-cyan-300 font-medium transition-colors">
+          <span>View Details</span>
+          <div className="flex items-center gap-1.5">
+            {/* Live Demo Quick Indicator (only if URL exists) */}
+            {project.links.liveDemo && (
+              <span
+                title="Live Demo Available"
+                className="flex h-5 w-5 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400"
+              >
+                <ExternalLink className="h-3 w-3" />
+              </span>
+            )}
+            <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
+};
+
+export default ProjectCard;

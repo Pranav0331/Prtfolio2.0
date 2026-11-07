@@ -168,3 +168,4 @@ export function getAssistantResponse(query: string): string {
   // Default fallback guidance
   return KNOWLEDGE_BASE_RESPONSES.fallback;
 }
+

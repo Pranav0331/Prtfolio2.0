@@ -5,6 +5,7 @@ import { DesktopCanvas } from './DesktopCanvas';
 import { MenuBar } from '../menubar';
 import { ProfileWidget } from '../../applications/Profile';
 import { AIAssistantWidget, AILabWindow } from '../../applications/AIAssistant';
+import { ProjectsWidget, ProjectsExplorer } from '../../applications/Projects';
 import type { DesktopProps } from './desktop.types';
 import type { ToastNotification } from '../menubar/menubar.types';
 
@@ -25,6 +26,27 @@ export const Desktop: React.FC<DesktopProps> = ({
     }
     return false;
   });
+
+  const [isProjectsExplorerOpen, setIsProjectsExplorerOpen] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const val = new URLSearchParams(window.location.search).get('projects');
+      const projectParam = new URLSearchParams(window.location.search).get('project');
+      return val === 'true' || !!projectParam;
+    }
+    return false;
+  });
+
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('project') || null;
+    }
+    return null;
+  });
+
+  const handleOpenProjectDetails = (projectId: string) => {
+    setSelectedProjectId(projectId);
+    setIsProjectsExplorerOpen(true);
+  };
 
   const [toast, setToast] = useState<ToastNotification | null>(() => {
     if (typeof window !== 'undefined') {
@@ -74,12 +96,18 @@ export const Desktop: React.FC<DesktopProps> = ({
 
       {/* 3. Interactive Desktop Canvas with Reserved Menu Bar & Dock Navigation Boundaries */}
       <DesktopCanvas onCanvasClick={onDesktopClick}>
-        <div className="flex flex-col lg:flex-row items-start gap-4 p-0.5 sm:p-2">
-          {/* Step 04: Main Developer Profile Widget */}
-          <ProfileWidget onConnect={handleConnect} />
+        <div className="flex flex-col items-start gap-4 p-0.5 sm:p-2">
+          {/* Top Row: Profile Widget & AI Assistant Widget */}
+          <div className="flex flex-col lg:flex-row items-start gap-4 w-full">
+            <ProfileWidget onConnect={handleConnect} />
+            <AIAssistantWidget onOpenLab={() => setIsAILabOpen(true)} />
+          </div>
 
-          {/* Step 05: Desktop AI Assistant Widget */}
-          <AIAssistantWidget onOpenLab={() => setIsAILabOpen(true)} />
+          {/* Bottom Row: Step 06 Featured Projects Widget */}
+          <ProjectsWidget
+            onViewAllProjects={() => setIsProjectsExplorerOpen(true)}
+            onSelectProject={handleOpenProjectDetails}
+          />
 
           {children}
         </div>
@@ -89,6 +117,17 @@ export const Desktop: React.FC<DesktopProps> = ({
       <AILabWindow
         isOpen={isAILabOpen}
         onClose={() => setIsAILabOpen(false)}
+      />
+
+      {/* Step 06: Finder-Style Projects Explorer Application Window */}
+      <ProjectsExplorer
+        isOpen={isProjectsExplorerOpen}
+        onClose={() => {
+          setIsProjectsExplorerOpen(false);
+          setSelectedProjectId(null);
+        }}
+        selectedProjectId={selectedProjectId}
+        onSelectProject={setSelectedProjectId}
       />
     </motion.div>
   );
