@@ -7,7 +7,9 @@ import { ProfileWidget } from '../../applications/Profile';
 import { AIAssistantWidget, AILabWindow } from '../../applications/AIAssistant';
 import { ProjectsWidget, ProjectsExplorer } from '../../applications/Projects';
 import { MusicWidget, MusicPlayer } from '../../applications/Music';
+import { NotesWidget, NotesWindow, StickyNote } from '../../applications/Notes';
 import { MusicProvider } from '../../hooks/useAudioPlayer';
+import { useStickyNotes } from '../../hooks/useStickyNotes';
 import type { DesktopProps } from './desktop.types';
 import type { ToastNotification } from '../menubar/menubar.types';
 
@@ -48,6 +50,25 @@ export const Desktop: React.FC<DesktopProps> = ({
   const [isMusicPlayerOpen, setIsMusicPlayerOpen] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const val = new URLSearchParams(window.location.search).get('music');
+      return val === 'true';
+    }
+    return false;
+  });
+
+  const {
+    notes,
+    createNote,
+    updateNote,
+    deleteNote,
+    duplicateNote,
+    togglePinNote,
+    bringToFront,
+    selectedNoteId,
+  } = useStickyNotes();
+
+  const [isNotesWindowOpen, setIsNotesWindowOpen] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const val = new URLSearchParams(window.location.search).get('notes');
       return val === 'true';
     }
     return false;
@@ -117,11 +138,34 @@ export const Desktop: React.FC<DesktopProps> = ({
               </div>
             </div>
 
-            {/* Bottom Row: Step 06 Featured Projects Widget */}
-            <ProjectsWidget
-              onViewAllProjects={() => setIsProjectsExplorerOpen(true)}
-              onSelectProject={handleOpenProjectDetails}
-            />
+            {/* Row 2: Featured Projects Widget & Sticky Notes Launcher Widget */}
+            <div className="flex flex-col xl:flex-row items-start gap-4 w-full">
+              <ProjectsWidget
+                onViewAllProjects={() => setIsProjectsExplorerOpen(true)}
+                onSelectProject={handleOpenProjectDetails}
+              />
+              <NotesWidget
+                onOpenNotesWindow={() => setIsNotesWindowOpen(true)}
+                onCreateNote={() => createNote()}
+              />
+            </div>
+
+            {/* Floating Sticky Notes on Desktop Canvas */}
+            <div className="hidden xl:block pointer-events-auto">
+              {notes.map((note) => (
+                <StickyNote
+                  key={note.id}
+                  note={note}
+                  isFloating={true}
+                  isSelected={selectedNoteId === note.id}
+                  onSelect={bringToFront}
+                  onUpdate={updateNote}
+                  onDelete={deleteNote}
+                  onDuplicate={duplicateNote}
+                  onPin={togglePinNote}
+                />
+              ))}
+            </div>
 
             {children}
           </div>
@@ -148,6 +192,12 @@ export const Desktop: React.FC<DesktopProps> = ({
         <MusicPlayer
           isOpen={isMusicPlayerOpen}
           onClose={() => setIsMusicPlayerOpen(false)}
+        />
+
+        {/* Step 08: Expanded macOS Notes Application Window */}
+        <NotesWindow
+          isOpen={isNotesWindowOpen}
+          onClose={() => setIsNotesWindowOpen(false)}
         />
       </motion.div>
     </MusicProvider>
