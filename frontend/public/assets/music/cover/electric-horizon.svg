@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="horizonBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="neonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+
+  <rect width="500" height="500" fill="url(#horizonBg)" />
+
+  <!-- Geometric Crystal / Horizon -->
+  <polygon points="250,90 370,230 250,370 130,230" fill="none" stroke="url(#neonGlow)" stroke-width="3" />
+  <polygon points="250,140 330,230 250,320 170,230" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 6" />
+  <circle cx="250" cy="230" r="40" fill="url(#neonGlow)" opacity="0.8" />
+
+  <!-- Typography -->
+  <text x="40" y="440" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="28" font-weight="700" fill="#ffffff" letter-spacing="-0.5">Electric Horizon</text>
+  <text x="40" y="468" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="14" font-weight="500" fill="#bae6fd" letter-spacing="1">PRANAV MATHUR • SYNTHWAVE CHILL</text>
+</svg>
+

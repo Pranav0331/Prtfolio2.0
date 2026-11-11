@@ -55,3 +55,4 @@ export interface ProjectDetailsProps {
   onClose: () => void;
   className?: string;
 }
+

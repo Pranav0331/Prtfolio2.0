@@ -6,6 +6,8 @@ import { MenuBar } from '../menubar';
 import { ProfileWidget } from '../../applications/Profile';
 import { AIAssistantWidget, AILabWindow } from '../../applications/AIAssistant';
 import { ProjectsWidget, ProjectsExplorer } from '../../applications/Projects';
+import { MusicWidget, MusicPlayer } from '../../applications/Music';
+import { MusicProvider } from '../../hooks/useAudioPlayer';
 import type { DesktopProps } from './desktop.types';
 import type { ToastNotification } from '../menubar/menubar.types';
 
@@ -43,6 +45,14 @@ export const Desktop: React.FC<DesktopProps> = ({
     return null;
   });
 
+  const [isMusicPlayerOpen, setIsMusicPlayerOpen] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const val = new URLSearchParams(window.location.search).get('music');
+      return val === 'true';
+    }
+    return false;
+  });
+
   const handleOpenProjectDetails = (projectId: string) => {
     setSelectedProjectId(projectId);
     setIsProjectsExplorerOpen(true);
@@ -71,65 +81,76 @@ export const Desktop: React.FC<DesktopProps> = ({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className={`relative h-[100dvh] w-full overflow-hidden bg-[var(--desktop-bg-fallback)] select-none ${className}`}
-      onClick={onDesktopClick}
-    >
-      {/* 1. Fixed macOS Top Menu Bar */}
-      <MenuBar onBrightnessChange={setBrightness} externalToast={toast} />
-
-      {/* 2. Fixed macOS Desktop Wallpaper with Dynamic Brightness Control */}
-      <div
-        className="absolute inset-0 h-full w-full transition-[filter] duration-300 pointer-events-none"
-        style={{ filter: `brightness(${brightness}%)` }}
+    <MusicProvider>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className={`relative h-[100dvh] w-full overflow-hidden bg-[var(--desktop-bg-fallback)] select-none ${className}`}
+        onClick={onDesktopClick}
       >
-        <DesktopBackground
-          wallpaperUrl={wallpaperUrl}
-          fallbackWallpaperUrl={fallbackWallpaperUrl}
-          blur={blurWallpaper}
-          dim={dimWallpaper || brightness < 60}
-        />
-      </div>
+        {/* 1. Fixed macOS Top Menu Bar */}
+        <MenuBar onBrightnessChange={setBrightness} externalToast={toast} />
 
-      {/* 3. Interactive Desktop Canvas with Reserved Menu Bar & Dock Navigation Boundaries */}
-      <DesktopCanvas onCanvasClick={onDesktopClick}>
-        <div className="flex flex-col items-start gap-4 p-0.5 sm:p-2">
-          {/* Top Row: Profile Widget & AI Assistant Widget */}
-          <div className="flex flex-col lg:flex-row items-start gap-4 w-full">
-            <ProfileWidget onConnect={handleConnect} />
-            <AIAssistantWidget onOpenLab={() => setIsAILabOpen(true)} />
-          </div>
-
-          {/* Bottom Row: Step 06 Featured Projects Widget */}
-          <ProjectsWidget
-            onViewAllProjects={() => setIsProjectsExplorerOpen(true)}
-            onSelectProject={handleOpenProjectDetails}
+        {/* 2. Fixed macOS Desktop Wallpaper with Dynamic Brightness Control */}
+        <div
+          className="absolute inset-0 h-full w-full transition-[filter] duration-300 pointer-events-none"
+          style={{ filter: `brightness(${brightness}%)` }}
+        >
+          <DesktopBackground
+            wallpaperUrl={wallpaperUrl}
+            fallbackWallpaperUrl={fallbackWallpaperUrl}
+            blur={blurWallpaper}
+            dim={dimWallpaper || brightness < 60}
           />
-
-          {children}
         </div>
-      </DesktopCanvas>
 
-      {/* Step 05: Interactive AI Lab Application Window */}
-      <AILabWindow
-        isOpen={isAILabOpen}
-        onClose={() => setIsAILabOpen(false)}
-      />
+        {/* 3. Interactive Desktop Canvas with Reserved Menu Bar & Dock Navigation Boundaries */}
+        <DesktopCanvas onCanvasClick={onDesktopClick}>
+          <div className="flex flex-col items-start gap-4 p-0.5 sm:p-2">
+            {/* Top Row: Profile Widget & AI Assistant Widget & Music Widget */}
+            <div className="flex flex-col lg:flex-row items-start gap-4 w-full">
+              <ProfileWidget onConnect={handleConnect} />
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start gap-4">
+                <AIAssistantWidget onOpenLab={() => setIsAILabOpen(true)} />
+                <MusicWidget onExpandPlayer={() => setIsMusicPlayerOpen(true)} />
+              </div>
+            </div>
 
-      {/* Step 06: Finder-Style Projects Explorer Application Window */}
-      <ProjectsExplorer
-        isOpen={isProjectsExplorerOpen}
-        onClose={() => {
-          setIsProjectsExplorerOpen(false);
-          setSelectedProjectId(null);
-        }}
-        selectedProjectId={selectedProjectId}
-        onSelectProject={setSelectedProjectId}
-      />
-    </motion.div>
+            {/* Bottom Row: Step 06 Featured Projects Widget */}
+            <ProjectsWidget
+              onViewAllProjects={() => setIsProjectsExplorerOpen(true)}
+              onSelectProject={handleOpenProjectDetails}
+            />
+
+            {children}
+          </div>
+        </DesktopCanvas>
+
+        {/* Step 05: Interactive AI Lab Application Window */}
+        <AILabWindow
+          isOpen={isAILabOpen}
+          onClose={() => setIsAILabOpen(false)}
+        />
+
+        {/* Step 06: Finder-Style Projects Explorer Application Window */}
+        <ProjectsExplorer
+          isOpen={isProjectsExplorerOpen}
+          onClose={() => {
+            setIsProjectsExplorerOpen(false);
+            setSelectedProjectId(null);
+          }}
+          selectedProjectId={selectedProjectId}
+          onSelectProject={setSelectedProjectId}
+        />
+
+        {/* Step 07: Expanded macOS Music Player Application Window */}
+        <MusicPlayer
+          isOpen={isMusicPlayerOpen}
+          onClose={() => setIsMusicPlayerOpen(false)}
+        />
+      </motion.div>
+    </MusicProvider>
   );
 };
 

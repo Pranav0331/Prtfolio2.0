@@ -157,3 +157,4 @@ export const PROJECT_CATEGORIES = [
 ] as const;
 
 export default PROJECTS_DATA;
+

@@ -80,3 +80,4 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
 };
 
 export default ProjectGallery;
+

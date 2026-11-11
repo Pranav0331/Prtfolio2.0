@@ -7,3 +7,4 @@ Place your project screenshot previews here:
 - `aftershock/preview.png`
 
 If an image is not present or cannot be loaded, the project cards automatically display high-fidelity, macOS-inspired gradient fallback cards with project icons.
+

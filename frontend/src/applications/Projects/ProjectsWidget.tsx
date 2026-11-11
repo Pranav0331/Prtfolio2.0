@@ -172,3 +172,4 @@ export const ProjectsWidget: React.FC<ProjectsWidgetProps> = ({
 };
 
 export default ProjectsWidget;
+

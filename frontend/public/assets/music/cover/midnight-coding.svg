@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="40%" stop-color="#1e1b4b" />
+      <stop offset="80%" stop-color="#312e81" />
+      <stop offset="100%" stop-color="#4338ca" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.8" />
+      <stop offset="60%" stop-color="#6366f1" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="30" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="500" height="500" fill="url(#bg)" />
+
+  <!-- Ambient Glow Blobs -->
+  <circle cx="150" cy="180" r="160" fill="#6366f1" opacity="0.4" filter="url(#blur)" />
+  <circle cx="360" cy="340" r="180" fill="#a855f7" opacity="0.35" filter="url(#blur)" />
+  <circle cx="250" cy="250" r="120" fill="url(#glow)" />
+
+  <!-- Geometric Soundwave Circles -->
+  <circle cx="250" cy="250" r="190" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" />
+  <circle cx="250" cy="250" r="150" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="6 8" />
+  <circle cx="250" cy="250" r="110" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+  <circle cx="250" cy="250" r="70" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2.5" />
+
+  <!-- Stylized Midnight Coding Graphic -->
+  <g transform="translate(250, 250)">
+    <!-- Vinyl center groove -->
+    <circle cx="0" cy="0" r="32" fill="#090d16" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+    <circle cx="0" cy="0" r="10" fill="url(#accent)" />
+    <!-- Equalizer accents -->
+    <rect x="-18" y="-4" width="4" height="8" rx="2" fill="#38bdf8" />
+    <rect x="-10" y="-12" width="4" height="24" rx="2" fill="#818cf8" />
+    <rect x="-2" y="-18" width="4" height="36" rx="2" fill="#c084fc" />
+    <rect x="6" y="-10" width="4" height="20" rx="2" fill="#f472b6" />
+    <rect x="14" y="-5" width="4" height="10" rx="2" fill="#38bdf8" />
+  </g>
+
+  <!-- Typography Badge -->
+  <text x="40" y="440" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="28" font-weight="700" fill="#ffffff" letter-spacing="-0.5">Midnight Coding</text>
+  <text x="40" y="468" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="14" font-weight="500" fill="#94a3b8" letter-spacing="1">PRANAV MATHUR • LO-FI CHILL</text>
+</svg>
+
