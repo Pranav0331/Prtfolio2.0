@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { DesktopBackground } from './DesktopBackground';
 import { DesktopCanvas } from './DesktopCanvas';
-import { MenuBar } from '../menubar';
+import { MenuBar, AboutModal } from '../menubar';
+import { Dock, TerminalModal, type DockItemId } from '../dock';
 import { ProfileWidget } from '../../applications/Profile';
 import { AIAssistantWidget, AILabWindow } from '../../applications/AIAssistant';
 import { ProjectsWidget, ProjectsExplorer } from '../../applications/Projects';
@@ -73,6 +74,102 @@ export const Desktop: React.FC<DesktopProps> = ({
     }
     return false;
   });
+
+  const [isTerminalOpen, setIsTerminalOpen] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('terminal') === 'true';
+    }
+    return false;
+  });
+
+  const [isAboutModalOpen, setIsAboutModalOpen] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('about') === 'true';
+    }
+    return false;
+  });
+
+  const handleOpenApp = (id: DockItemId) => {
+    switch (id) {
+      case 'finder':
+        setIsAboutModalOpen(true);
+        break;
+      case 'profile': {
+        const canvas = document.querySelector('[role="region"][aria-label="macOS Desktop Canvas"] > div');
+        canvas?.scrollTo({ top: 0, behavior: 'smooth' });
+        setToast({
+          id: String(Date.now()),
+          title: "Developer Profile",
+          message: "Viewing Pranav Mathur's Developer Profile widget.",
+        });
+        break;
+      }
+      case 'projects':
+        setIsProjectsExplorerOpen(true);
+        break;
+      case 'terminal':
+        setIsTerminalOpen(true);
+        break;
+      case 'aiLab':
+        setIsAILabOpen(true);
+        break;
+      case 'music':
+        setIsMusicPlayerOpen(true);
+        break;
+      case 'notes':
+        setIsNotesWindowOpen(true);
+        break;
+      case 'skills':
+        setToast({
+          id: String(Date.now()),
+          title: "Technical Skills",
+          message: "Technical skills & engineering stack will launch in upcoming steps!",
+        });
+        break;
+      case 'experience':
+        setToast({
+          id: String(Date.now()),
+          title: "Experience",
+          message: "Work experience & internship highlights module is scheduled for upcoming steps!",
+        });
+        break;
+      case 'resume':
+        setToast({
+          id: String(Date.now()),
+          title: "Resume / CV",
+          message: "Resume viewer module will launch soon! You can also connect via LinkedIn.",
+        });
+        break;
+      case 'contact':
+        handleConnect();
+        break;
+      case 'trash':
+        setToast({
+          id: String(Date.now()),
+          title: "Trash",
+          message: "Trash is currently empty.",
+        });
+        break;
+    }
+  };
+
+  const activeAppIds = useMemo<DockItemId[]>(() => {
+    const list: DockItemId[] = [];
+    if (isProjectsExplorerOpen) list.push('projects');
+    if (isAILabOpen) list.push('aiLab');
+    if (isMusicPlayerOpen) list.push('music');
+    if (isNotesWindowOpen) list.push('notes');
+    if (isTerminalOpen) list.push('terminal');
+    if (isAboutModalOpen) list.push('finder');
+    return list;
+  }, [
+    isProjectsExplorerOpen,
+    isAILabOpen,
+    isMusicPlayerOpen,
+    isNotesWindowOpen,
+    isTerminalOpen,
+    isAboutModalOpen,
+  ]);
 
   const handleOpenProjectDetails = (projectId: string) => {
     setSelectedProjectId(projectId);
@@ -198,6 +295,24 @@ export const Desktop: React.FC<DesktopProps> = ({
         <NotesWindow
           isOpen={isNotesWindowOpen}
           onClose={() => setIsNotesWindowOpen(false)}
+        />
+
+        {/* Step 09: macOS Terminal CLI Window */}
+        <TerminalModal
+          isOpen={isTerminalOpen}
+          onClose={() => setIsTerminalOpen(false)}
+        />
+
+        {/* Step 09: macOS About / Finder Modal */}
+        <AboutModal
+          isOpen={isAboutModalOpen}
+          onClose={() => setIsAboutModalOpen(false)}
+        />
+
+        {/* Step 09: Premium Interactive macOS Dock */}
+        <Dock
+          activeAppIds={activeAppIds}
+          onOpenApp={handleOpenApp}
         />
       </motion.div>
     </MusicProvider>
