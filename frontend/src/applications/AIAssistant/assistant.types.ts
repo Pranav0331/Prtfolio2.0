@@ -19,6 +19,7 @@ export interface AILabWindowProps {
   isOpen: boolean;
   onClose: () => void;
   className?: string;
+  embedded?: boolean;
 }
 
 export interface AIAssistantWidgetProps {

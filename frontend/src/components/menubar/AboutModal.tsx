@@ -5,9 +5,10 @@ import { Laptop, X, Sparkles, Code2, Cpu } from 'lucide-react';
 interface AboutModalProps {
   isOpen: boolean;
   onClose: () => void;
+  embedded?: boolean;
 }
 
-export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
+export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, embedded = false }) => {
   // Listen for Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -18,6 +19,58 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
+
+  const aboutBody = (
+    <div className="flex flex-col items-center text-center p-6 space-y-4">
+      <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 shadow-xl ring-2 ring-white/20">
+        <Laptop className="h-8 w-8 text-white" />
+        <div className="absolute -bottom-1 -right-1 rounded-full bg-purple-600 p-1 ring-2 ring-black">
+          <Sparkles className="h-3 w-3 text-white" />
+        </div>
+      </div>
+
+      <div>
+        <h3 className="text-xl font-bold tracking-tight text-white">Pranav Mathur</h3>
+        <p className="text-xs text-neutral-400 mt-0.5">macOS-Inspired Developer Portfolio</p>
+        <span className="inline-block mt-2 rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-blue-400 ring-1 ring-blue-500/20">
+          macOS Sonoma v2.0 • Window Manager
+        </span>
+      </div>
+
+      <div className="w-full space-y-2 rounded-xl bg-white/[0.04] p-3.5 text-xs text-left">
+        <div className="flex items-center justify-between text-neutral-300">
+          <span className="text-neutral-400 flex items-center gap-1.5">
+            <Code2 className="h-3.5 w-3.5 text-blue-400" /> Frontend:
+          </span>
+          <span className="font-medium text-neutral-200">React 19 + TypeScript</span>
+        </div>
+        <div className="flex items-center justify-between text-neutral-300">
+          <span className="text-neutral-400 flex items-center gap-1.5">
+            <Sparkles className="h-3.5 w-3.5 text-purple-400" /> UI Engine:
+          </span>
+          <span className="font-medium text-neutral-200">Tailwind CSS v4 + Framer Motion</span>
+        </div>
+        <div className="flex items-center justify-between text-neutral-300">
+          <span className="text-neutral-400 flex items-center gap-1.5">
+            <Cpu className="h-3.5 w-3.5 text-emerald-400" /> Window Manager:
+          </span>
+          <span className="font-medium text-neutral-200">macOS Multi-Window Context</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={onClose}
+        className="w-full cursor-pointer rounded-xl bg-blue-600/90 py-2 text-xs font-semibold text-white shadow-lg transition-colors hover:bg-blue-600 active:scale-[0.98]"
+      >
+        Done
+      </button>
+    </div>
+  );
+
+  if (embedded) {
+    return aboutBody;
+  }
 
   return (
     <AnimatePresence>

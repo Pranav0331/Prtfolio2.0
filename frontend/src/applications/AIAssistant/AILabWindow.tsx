@@ -13,6 +13,7 @@ export const AILabWindow: React.FC<AILabWindowProps> = ({
   isOpen,
   onClose,
   className = '',
+  embedded = false,
 }) => {
   const windowRef = useRef<HTMLDivElement>(null);
 
@@ -119,6 +120,34 @@ export const AILabWindow: React.FC<AILabWindowProps> = ({
       },
     ]);
   };
+
+  if (embedded) {
+    return (
+      <div className={`flex flex-col h-full w-full bg-slate-950/40 text-white overflow-hidden ${className}`}>
+        <div className="flex items-center justify-between px-3 py-1.5 border-b border-white/10 bg-slate-900/40 text-xs">
+          <span className="text-[11px] text-slate-400">
+            {messages.length} message{messages.length === 1 ? '' : 's'}
+          </span>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="text-[11px] text-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer"
+          >
+            Clear History
+          </button>
+        </div>
+        <ChatMessages
+          messages={messages}
+          isReplying={isReplying}
+          onSelectQuestion={handleSendMessage}
+        />
+        <ChatInput
+          onSendMessage={handleSendMessage}
+          disabled={isReplying}
+        />
+      </div>
+    );
+  }
 
   return (
     <AnimatePresence>

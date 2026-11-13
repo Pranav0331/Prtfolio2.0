@@ -62,6 +62,7 @@ export interface NotesWindowProps {
   isOpen: boolean;
   onClose: () => void;
   className?: string;
+  embedded?: boolean;
 }
 
 export interface ColorPickerProps {

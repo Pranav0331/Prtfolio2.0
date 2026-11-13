@@ -16,6 +16,7 @@ export const NotesWindow: React.FC<NotesWindowProps> = ({
   isOpen,
   onClose,
   className = '',
+  embedded = false,
 }) => {
   const {
     notes,
@@ -53,6 +54,82 @@ export const NotesWindow: React.FC<NotesWindowProps> = ({
     }
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
+
+  if (embedded) {
+    return (
+      <div className={`flex flex-col h-full w-full bg-slate-950/40 text-white select-none ${className}`}>
+        <NoteToolbar
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onCreateNote={() => {
+            const newNote = createNote();
+            setSelectedNoteId(newNote.id);
+            setMobileView('editor');
+          }}
+          viewMode={viewMode}
+          onViewModeChange={setViewMode}
+          sortOption={sortOption}
+          onSortChange={setSortOption}
+          totalNotes={filteredNotes.length}
+        />
+
+        <div className="flex flex-1 min-h-0 overflow-hidden">
+          <NotesSidebar
+            activeFilter={activeFilter}
+            onSelectFilter={setActiveFilter}
+            notes={notes}
+            className="hidden md:flex"
+          />
+
+          <div className="flex-1 flex min-w-0 overflow-hidden">
+            <div
+              className={`w-full sm:w-[320px] md:w-[360px] shrink-0 border-r border-white/10 flex flex-col bg-slate-900/30 ${
+                mobileView === 'editor' ? 'hidden sm:flex' : 'flex'
+              }`}
+            >
+              <div className="px-3 py-2 border-b border-white/10 text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+                <span>Notes ({filteredNotes.length})</span>
+                {activeFilter !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveFilter('all')}
+                    className="text-[10px] text-blue-400 hover:underline capitalize"
+                  >
+                    Clear filter
+                  </button>
+                )}
+              </div>
+              <NotesGrid
+                notes={filteredNotes}
+                selectedNoteId={selectedNoteId}
+                onSelectNote={(id) => {
+                  setSelectedNoteId(id);
+                  setMobileView('editor');
+                }}
+                viewMode={viewMode}
+                className="flex-1"
+              />
+            </div>
+
+            <div
+              className={`flex-1 min-w-0 flex flex-col bg-slate-900/50 ${
+                mobileView === 'list' ? 'hidden sm:flex' : 'flex'
+              }`}
+            >
+              <NotesEditor
+                note={selectedNote}
+                onUpdate={updateNote}
+                onDelete={deleteNote}
+                onDuplicate={duplicateNote}
+                onPin={togglePinNote}
+                className="flex-1"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (!isOpen) return null;
 

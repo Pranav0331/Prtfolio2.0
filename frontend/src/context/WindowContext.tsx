@@ -1,0 +1,578 @@
+import React, {
+  createContext,
+  useState,
+  useCallback,
+  useMemo,
+  useEffect,
+  useRef,
+  type ReactNode,
+} from 'react';
+import type {
+  AppId,
+  WindowState,
+  WindowPosition,
+  WindowSize,
+  WindowContextType,
+  SnapPreviewState,
+} from '../types/window.types';
+
+export const WindowContext = createContext<WindowContextType | null>(null);
+
+const MENU_BAR_HEIGHT = 32;
+const DOCK_RESERVED_HEIGHT = 76;
+const DESKTOP_MARGIN = 12;
+const BASE_Z_INDEX = 20;
+
+const DEFAULT_WINDOW_CONFIGS: Record<
+  AppId,
+  { defaultWidth: number; defaultHeight: number; defaultX: number; defaultY: number }
+> = {
+  projects: { defaultWidth: 880, defaultHeight: 620, defaultX: 180, defaultY: 60 },
+  aiLab: { defaultWidth: 580, defaultHeight: 620, defaultX: 240, defaultY: 70 },
+  music: { defaultWidth: 800, defaultHeight: 580, defaultX: 280, defaultY: 80 },
+  notes: { defaultWidth: 840, defaultHeight: 580, defaultX: 220, defaultY: 90 },
+  terminal: { defaultWidth: 640, defaultHeight: 460, defaultX: 260, defaultY: 100 },
+  finder: { defaultWidth: 540, defaultHeight: 440, defaultX: 300, defaultY: 110 },
+  profile: { defaultWidth: 680, defaultHeight: 600, defaultX: 200, defaultY: 65 },
+  skills: { defaultWidth: 660, defaultHeight: 520, defaultX: 250, defaultY: 85 },
+  experience: { defaultWidth: 700, defaultHeight: 560, defaultX: 230, defaultY: 75 },
+  resume: { defaultWidth: 680, defaultHeight: 600, defaultX: 240, defaultY: 80 },
+  contact: { defaultWidth: 520, defaultHeight: 460, defaultX: 320, defaultY: 100 },
+};
+
+const getInitialWindows = (): Record<AppId, WindowState> => {
+  const result: Partial<Record<AppId, WindowState>> = {};
+  const appIds = Object.keys(DEFAULT_WINDOW_CONFIGS) as AppId[];
+
+  // Support initial query params: ?openWindows=projects,terminal or individual flags
+  let initialOpenApps: AppId[] = [];
+  let initialMaximizedApp: AppId | null = null;
+  let initialMinimizedApp: AppId | null = null;
+
+  if (typeof window !== 'undefined') {
+    const params = new URLSearchParams(window.location.search);
+    const multiParam = params.get('openWindows');
+    if (multiParam) {
+      initialOpenApps = multiParam.split(',').map((s) => s.trim()) as AppId[];
+    } else {
+      if (params.get('projects') === 'true') initialOpenApps.push('projects');
+      if (params.get('aiLab')) initialOpenApps.push('aiLab');
+      if (params.get('notes') === 'true') initialOpenApps.push('notes');
+      if (params.get('terminal') === 'true') initialOpenApps.push('terminal');
+      if (params.get('about') === 'true') initialOpenApps.push('finder');
+    }
+
+    const maxParam = params.get('maximized');
+    if (maxParam) {
+      initialMaximizedApp = maxParam as AppId;
+      if (!initialOpenApps.includes(initialMaximizedApp)) {
+        initialOpenApps.push(initialMaximizedApp);
+      }
+    }
+
+    const minParam = params.get('minimized');
+    if (minParam) {
+      initialMinimizedApp = minParam as AppId;
+      if (!initialOpenApps.includes(initialMinimizedApp)) {
+        initialOpenApps.push(initialMinimizedApp);
+      }
+    }
+  }
+
+  appIds.forEach((id, idx) => {
+    const cfg = DEFAULT_WINDOW_CONFIGS[id];
+    const isInitiallyOpen = initialOpenApps.includes(id);
+    const isMaximized = initialMaximizedApp === id;
+    const isMinimized = initialMinimizedApp === id;
+
+    const vpW = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const vpH = typeof window !== 'undefined' ? window.innerHeight : 800;
+
+    result[id] = {
+      id,
+      isOpen: isInitiallyOpen,
+      isMinimized,
+      isMaximized,
+      position: isMaximized
+        ? { x: DESKTOP_MARGIN, y: MENU_BAR_HEIGHT + 6 }
+        : { x: cfg.defaultX, y: cfg.defaultY },
+      size: isMaximized
+        ? {
+            width: Math.max(340, vpW - DESKTOP_MARGIN * 2),
+            height: Math.max(300, vpH - MENU_BAR_HEIGHT - DOCK_RESERVED_HEIGHT - 12),
+          }
+        : { width: cfg.defaultWidth, height: cfg.defaultHeight },
+      zIndex: isInitiallyOpen ? BASE_Z_INDEX + 1 + idx : BASE_Z_INDEX,
+    };
+  });
+
+  return result as Record<AppId, WindowState>;
+};
+
+export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const [windows, setWindows] = useState<Record<AppId, WindowState>>(getInitialWindows);
+  const [activeWindowId, setActiveWindowId] = useState<AppId | null>(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const customActive = params.get('activeWindow');
+      if (customActive) return customActive as AppId;
+
+      const multiParam = params.get('openWindows');
+      if (multiParam) {
+        const list = multiParam.split(',').map((s) => s.trim()) as AppId[];
+        return list[list.length - 1] ?? null;
+      }
+
+      if (params.get('maximized')) return params.get('maximized') as AppId;
+      if (params.get('projects') === 'true') return 'projects';
+      if (params.get('aiLab')) return 'aiLab';
+      if (params.get('notes') === 'true') return 'notes';
+      if (params.get('terminal') === 'true') return 'terminal';
+      if (params.get('about') === 'true') return 'finder';
+    }
+    return null;
+  });
+  const [snapPreview, setSnapPreview] = useState<SnapPreviewState | null>(null);
+
+  const topZIndexRef = useRef<number>(BASE_Z_INDEX + 2);
+  const cascadeOffsetRef = useRef<number>(0);
+
+  // Compute active & minimized app IDs
+  const activeAppIds = useMemo<AppId[]>(() => {
+    return (Object.keys(windows) as AppId[]).filter((id) => windows[id].isOpen);
+  }, [windows]);
+
+  const minimizedAppIds = useMemo<AppId[]>(() => {
+    return (Object.keys(windows) as AppId[]).filter(
+      (id) => windows[id].isOpen && windows[id].isMinimized
+    );
+  }, [windows]);
+
+  // Bring a window to front
+  const focusWindow = useCallback((id: AppId) => {
+    topZIndexRef.current += 1;
+    const nextZ = topZIndexRef.current;
+
+    setWindows((prev) => {
+      if (!prev[id] || !prev[id].isOpen) return prev;
+      return {
+        ...prev,
+        [id]: {
+          ...prev[id],
+          isMinimized: false,
+          zIndex: nextZ,
+        },
+      };
+    });
+    setActiveWindowId(id);
+  }, []);
+
+  // Open a window
+  const openWindow = useCallback(
+    (id: AppId, options?: { focus?: boolean; position?: WindowPosition }) => {
+      topZIndexRef.current += 1;
+      const nextZ = topZIndexRef.current;
+
+      setWindows((prev) => {
+        const current = prev[id];
+        if (!current) return prev;
+
+        // If already open, just restore and bring to front
+        if (current.isOpen) {
+          return {
+            ...prev,
+            [id]: {
+              ...current,
+              isMinimized: false,
+              zIndex: nextZ,
+            },
+          };
+        }
+
+        // Calculate initial centered / cascaded position
+        let newPos = options?.position;
+        if (!newPos) {
+          if (typeof window !== 'undefined') {
+            const vpW = window.innerWidth;
+            const vpH = window.innerHeight;
+            const availW = Math.max(300, vpW - 24);
+            const availH = Math.max(300, vpH - MENU_BAR_HEIGHT - DOCK_RESERVED_HEIGHT);
+            const targetW = Math.min(current.size.width, availW);
+            const targetH = Math.min(current.size.height, availH);
+
+            const centerX = Math.max(DESKTOP_MARGIN, Math.round((vpW - targetW) / 2));
+            const centerY = Math.max(
+              MENU_BAR_HEIGHT + 10,
+              Math.round(MENU_BAR_HEIGHT + (availH - targetH) / 2)
+            );
+
+            // Cascade slightly
+            const offset = (cascadeOffsetRef.current % 5) * 24;
+            cascadeOffsetRef.current += 1;
+
+            newPos = {
+              x: Math.min(vpW - targetW - DESKTOP_MARGIN, centerX + offset),
+              y: Math.min(vpH - DOCK_RESERVED_HEIGHT - 60, centerY + offset),
+            };
+          } else {
+            newPos = current.position;
+          }
+        }
+
+        return {
+          ...prev,
+          [id]: {
+            ...current,
+            isOpen: true,
+            isMinimized: false,
+            position: newPos,
+            zIndex: nextZ,
+          },
+        };
+      });
+
+      if (options?.focus !== false) {
+        setActiveWindowId(id);
+      }
+    },
+    []
+  );
+
+  // Close a window
+  const closeWindow = useCallback((id: AppId) => {
+    setWindows((prev) => {
+      const current = prev[id];
+      if (!current || !current.isOpen) return prev;
+
+      return {
+        ...prev,
+        [id]: {
+          ...current,
+          isOpen: false,
+          isMinimized: false,
+          isMaximized: false,
+        },
+      };
+    });
+
+    // Update active window to next highest visible window
+    setActiveWindowId((prevActive): AppId | null => {
+      if (prevActive !== id) return prevActive;
+      const remaining = (Object.keys(windows) as AppId[])
+        .filter((wId) => wId !== id && windows[wId].isOpen && !windows[wId].isMinimized)
+        .sort((a, b) => windows[b].zIndex - windows[a].zIndex);
+      return remaining[0] ?? null;
+    });
+  }, [windows]);
+
+  // Minimize a window
+  const minimizeWindow = useCallback((id: AppId) => {
+    setWindows((prev) => {
+      const current = prev[id];
+      if (!current || !current.isOpen) return prev;
+
+      return {
+        ...prev,
+        [id]: {
+          ...current,
+          isMinimized: true,
+        },
+      };
+    });
+
+    // Switch focus to next highest visible window
+    setActiveWindowId((prevActive): AppId | null => {
+      if (prevActive !== id) return prevActive;
+      const remaining = (Object.keys(windows) as AppId[])
+        .filter((wId) => wId !== id && windows[wId].isOpen && !windows[wId].isMinimized)
+        .sort((a, b) => windows[b].zIndex - windows[a].zIndex);
+      return remaining[0] ?? null;
+    });
+  }, [windows]);
+
+  // Restore a minimized window
+  const restoreWindow = useCallback(
+    (id: AppId) => {
+      focusWindow(id);
+    },
+    [focusWindow]
+  );
+
+  // Maximize / Restore window
+  const maximizeWindow = useCallback((id: AppId) => {
+    setWindows((prev) => {
+      const current = prev[id];
+      if (!current || !current.isOpen) return prev;
+
+      if (current.isMaximized) {
+        // Restore to previous bounds
+        const prevBounds = current.prevBounds || {
+          position: { x: 120, y: 80 },
+          size: { width: 800, height: 560 },
+        };
+        return {
+          ...prev,
+          [id]: {
+            ...current,
+            isMaximized: false,
+            position: prevBounds.position,
+            size: prevBounds.size,
+          },
+        };
+      }
+
+      // Maximize to full available desktop area
+      const vpW = typeof window !== 'undefined' ? window.innerWidth : 1280;
+      const vpH = typeof window !== 'undefined' ? window.innerHeight : 800;
+
+      const availW = Math.max(340, vpW - DESKTOP_MARGIN * 2);
+      const availH = Math.max(300, vpH - MENU_BAR_HEIGHT - DOCK_RESERVED_HEIGHT - 12);
+
+      return {
+        ...prev,
+        [id]: {
+          ...current,
+          isMaximized: true,
+          prevBounds: {
+            position: { ...current.position },
+            size: { ...current.size },
+          },
+          position: { x: DESKTOP_MARGIN, y: MENU_BAR_HEIGHT + 6 },
+          size: { width: availW, height: availH },
+        },
+      };
+    });
+
+    focusWindow(id);
+  }, [focusWindow]);
+
+  // Toggle window from Dock or shortcuts
+  const toggleWindow = useCallback(
+    (id: AppId) => {
+      const current = windows[id];
+      if (!current || !current.isOpen) {
+        openWindow(id);
+        return;
+      }
+
+      if (current.isMinimized) {
+        restoreWindow(id);
+        return;
+      }
+
+      if (activeWindowId === id) {
+        // Active window clicking Dock minimizes it
+        minimizeWindow(id);
+      } else {
+        // Inactive window brings to front
+        focusWindow(id);
+      }
+    },
+    [windows, activeWindowId, openWindow, restoreWindow, minimizeWindow, focusWindow]
+  );
+
+  // Update position
+  const updateWindowPosition = useCallback((id: AppId, pos: WindowPosition) => {
+    setWindows((prev) => {
+      const current = prev[id];
+      if (!current) return prev;
+      return {
+        ...prev,
+        [id]: {
+          ...current,
+          position: pos,
+          isMaximized: false,
+        },
+      };
+    });
+  }, []);
+
+  // Update size
+  const updateWindowSize = useCallback((id: AppId, size: WindowSize) => {
+    setWindows((prev) => {
+      const current = prev[id];
+      if (!current) return prev;
+      return {
+        ...prev,
+        [id]: {
+          ...current,
+          size,
+          isMaximized: false,
+        },
+      };
+    });
+  }, []);
+
+  // Snap window to half or full
+  const snapWindow = useCallback(
+    (id: AppId, zone: 'left' | 'right' | 'maximize') => {
+      if (zone === 'maximize') {
+        maximizeWindow(id);
+        setSnapPreview(null);
+        return;
+      }
+
+      const vpW = typeof window !== 'undefined' ? window.innerWidth : 1280;
+      const vpH = typeof window !== 'undefined' ? window.innerHeight : 800;
+
+      const availH = Math.max(300, vpH - MENU_BAR_HEIGHT - DOCK_RESERVED_HEIGHT - 12);
+      const halfW = Math.round((vpW - DESKTOP_MARGIN * 2 - 8) / 2);
+
+      setWindows((prev) => {
+        const current = prev[id];
+        if (!current) return prev;
+
+        const newX = zone === 'left' ? DESKTOP_MARGIN : DESKTOP_MARGIN + halfW + 8;
+        const newY = MENU_BAR_HEIGHT + 6;
+
+        return {
+          ...prev,
+          [id]: {
+            ...current,
+            isMaximized: false,
+            prevBounds: current.prevBounds || {
+              position: { ...current.position },
+              size: { ...current.size },
+            },
+            position: { x: newX, y: newY },
+            size: { width: halfW, height: availH },
+          },
+        };
+      });
+
+      focusWindow(id);
+      setSnapPreview(null);
+    },
+    [maximizeWindow, focusWindow]
+  );
+
+  // Helper queries
+  const isWindowOpen = useCallback((id: AppId) => Boolean(windows[id]?.isOpen), [windows]);
+  const isWindowActive = useCallback((id: AppId) => activeWindowId === id, [activeWindowId]);
+  const isWindowMinimized = useCallback(
+    (id: AppId) => Boolean(windows[id]?.isMinimized),
+    [windows]
+  );
+
+  // Keyboard Shortcuts: Esc, Cmd/Ctrl+W, Cmd/Ctrl+M, Cmd/Ctrl+Shift+M, Cmd/Ctrl+Shift+F
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable)
+      ) {
+        // Do not intercept keystrokes in active input fields
+        return;
+      }
+
+      const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgent);
+      const modifier = isMac ? e.metaKey : e.ctrlKey;
+
+      // Cmd/Ctrl + W: Close active window
+      if (modifier && e.key.toLowerCase() === 'w' && !e.shiftKey) {
+        if (activeWindowId) {
+          e.preventDefault();
+          closeWindow(activeWindowId);
+        }
+        return;
+      }
+
+      // Cmd/Ctrl + M: Minimize active window
+      if (modifier && e.key.toLowerCase() === 'm' && !e.shiftKey) {
+        if (activeWindowId) {
+          e.preventDefault();
+          minimizeWindow(activeWindowId);
+        }
+        return;
+      }
+
+      // Cmd/Ctrl + Shift + M: Restore most recently minimized window
+      if (modifier && e.shiftKey && e.key.toLowerCase() === 'm') {
+        if (minimizedAppIds.length > 0) {
+          e.preventDefault();
+          const toRestore = minimizedAppIds[minimizedAppIds.length - 1];
+          if (toRestore) {
+            restoreWindow(toRestore);
+          }
+        }
+        return;
+      }
+
+      // Cmd/Ctrl + Shift + F: Maximize / restore active window
+      if (modifier && e.shiftKey && e.key.toLowerCase() === 'f') {
+        if (activeWindowId) {
+          e.preventDefault();
+          maximizeWindow(activeWindowId);
+        }
+        return;
+      }
+
+      // Escape: Close active window
+      if (e.key === 'Escape') {
+        if (activeWindowId) {
+          closeWindow(activeWindowId);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [
+    activeWindowId,
+    minimizedAppIds,
+    closeWindow,
+    minimizeWindow,
+    restoreWindow,
+    maximizeWindow,
+  ]);
+
+  const value = useMemo<WindowContextType>(
+    () => ({
+      windows,
+      activeWindowId,
+      activeAppIds,
+      minimizedAppIds,
+      snapPreview,
+      openWindow,
+      closeWindow,
+      minimizeWindow,
+      maximizeWindow,
+      restoreWindow,
+      focusWindow,
+      toggleWindow,
+      updateWindowPosition,
+      updateWindowSize,
+      setSnapPreview,
+      snapWindow,
+      isWindowOpen,
+      isWindowActive,
+      isWindowMinimized,
+    }),
+    [
+      windows,
+      activeWindowId,
+      activeAppIds,
+      minimizedAppIds,
+      snapPreview,
+      openWindow,
+      closeWindow,
+      minimizeWindow,
+      maximizeWindow,
+      restoreWindow,
+      focusWindow,
+      toggleWindow,
+      updateWindowPosition,
+      updateWindowSize,
+      setSnapPreview,
+      snapWindow,
+      isWindowOpen,
+      isWindowActive,
+      isWindowMinimized,
+    ]
+  );
+
+  return <WindowContext.Provider value={value}>{children}</WindowContext.Provider>;
+};

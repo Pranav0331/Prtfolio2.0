@@ -20,6 +20,7 @@ export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
   selectedProjectId: initialSelectedId = null,
   onSelectProject,
   className = '',
+  embedded = false,
 }) => {
   const [activeCategory, setActiveCategory] =
     useState<ProjectCategorySlug>('all');
@@ -101,6 +102,54 @@ export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
       onSelectProject(null);
     }
   };
+
+  if (embedded) {
+    return (
+      <div className={`flex flex-col h-full w-full bg-slate-950/40 text-white select-none ${className}`}>
+        <ProjectToolbar
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          viewMode={viewMode}
+          onViewModeChange={setViewMode}
+          sortOption={sortOption}
+          onSortChange={setSortOption}
+          totalCount={filteredProjects.length}
+          canGoBack={activeCategory !== 'all' || !!searchQuery}
+          onBack={() => {
+            setActiveCategory('all');
+            setSearchQuery('');
+          }}
+        />
+
+        <div className="flex flex-col sm:flex-row flex-1 min-h-0 overflow-hidden relative">
+          <ProjectSidebar
+            activeCategory={activeCategory}
+            onSelectCategory={setActiveCategory}
+          />
+          <div className="flex-1 min-w-0 flex flex-col bg-slate-900/40">
+            <ProjectGallery
+              projects={filteredProjects}
+              viewMode={viewMode}
+              onSelectProject={handleSelectProject}
+              onResetFilters={() => {
+                setActiveCategory('all');
+                setSearchQuery('');
+              }}
+              className="flex-1"
+            />
+          </div>
+        </div>
+
+        {activeProject && (
+          <ProjectDetails
+            project={activeProject}
+            isOpen={!!activeProject}
+            onClose={handleCloseDetails}
+          />
+        )}
+      </div>
+    );
+  }
 
   return (
     <>

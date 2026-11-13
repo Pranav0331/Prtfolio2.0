@@ -47,6 +47,7 @@ export interface ProjectsExplorerProps {
   selectedProjectId?: string | null;
   onSelectProject?: (projectId: string | null) => void;
   className?: string;
+  embedded?: boolean;
 }
 
 export interface ProjectDetailsProps {

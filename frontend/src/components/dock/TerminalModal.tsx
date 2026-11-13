@@ -6,6 +6,7 @@ interface TerminalModalProps {
   isOpen: boolean;
   onClose: () => void;
   className?: string;
+  embedded?: boolean;
 }
 
 interface CommandHistoryItem {
@@ -17,6 +18,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
   isOpen,
   onClose,
   className = '',
+  embedded = false,
 }) => {
   const [inputVal, setInputVal] = useState('');
   const [history, setHistory] = useState<CommandHistoryItem[]>([
@@ -105,6 +107,49 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
       setInputVal('');
     }
   };
+
+  if (embedded) {
+    return (
+      <div
+        ref={scrollRef}
+        onClick={() => inputRef.current?.focus()}
+        className={`flex-1 h-full overflow-y-auto p-4 space-y-2.5 text-xs font-mono leading-relaxed cursor-text select-text bg-slate-950/80 text-slate-100 ${className}`}
+      >
+        {history.map((item, idx) => (
+          <div key={idx} className="space-y-1">
+            <div className="flex items-center gap-2 text-emerald-400">
+              <span className="text-slate-500">➜</span>
+              <span className="text-cyan-400">~</span>
+              <span className="text-white">{item.command}</span>
+            </div>
+            {item.output && (
+              <div className="text-slate-300 pl-4 whitespace-pre-wrap">
+                {item.output}
+              </div>
+            )}
+          </div>
+        ))}
+
+        {/* Live Prompt Line */}
+        <div className="flex items-center gap-2 text-emerald-400">
+          <span className="text-slate-500">➜</span>
+          <span className="text-cyan-400">~</span>
+          <input
+            ref={inputRef}
+            type="text"
+            value={inputVal}
+            onChange={(e) => setInputVal(e.target.value)}
+            onKeyDown={handleKeyDown}
+            aria-label="Terminal command input"
+            spellCheck={false}
+            autoComplete="off"
+            className="flex-1 bg-transparent text-white outline-none border-none font-mono text-xs focus:ring-0"
+            autoFocus
+          />
+        </div>
+      </div>
+    );
+  }
 
   if (!isOpen) return null;
 

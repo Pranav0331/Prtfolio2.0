@@ -51,6 +51,7 @@ export interface MusicPlayerModalProps {
   isOpen: boolean;
   onClose: () => void;
   className?: string;
+  embedded?: boolean;
 }
 
 export interface EqualizerProps {
