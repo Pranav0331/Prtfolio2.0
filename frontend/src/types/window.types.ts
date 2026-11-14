@@ -2,6 +2,7 @@ import React from 'react';
 
 export type AppId =
   | 'finder'
+  | 'about'
   | 'profile'
   | 'projects'
   | 'terminal'

@@ -16,8 +16,6 @@ import {
   ExternalLink,
   GraduationCap,
   Award,
-  Sparkles,
-  Code2,
 } from 'lucide-react';
 import type { AppRegistration, WindowContentProps, AppId } from '../../types/window.types';
 import { ProjectsExplorer } from '../../applications/Projects/ProjectsExplorer';
@@ -25,7 +23,8 @@ import { AILabWindow } from '../../applications/AIAssistant/AILabWindow';
 import { MusicPlayer } from '../../applications/Music/MusicPlayer';
 import { NotesWindow } from '../../applications/Notes/NotesWindow';
 import { TerminalModal } from '../dock/TerminalModal';
-import { AboutModal } from '../menubar/AboutModal';
+import { AboutApp } from '../../applications/About';
+import { SkillsApp } from '../../applications/Skills';
 import { PROFILE_DATA } from '../../data/profile';
 
 // 1. Projects App Content
@@ -53,9 +52,14 @@ const TerminalContent: React.FC<WindowContentProps> = ({ onClose }) => {
   return <TerminalModal isOpen={true} onClose={onClose} embedded={true} />;
 };
 
-// 6. Finder / About App Content
+// 6. About App Content (Step 11)
+const AboutContent: React.FC<WindowContentProps> = ({ onClose }) => {
+  return <AboutApp isOpen={true} onClose={onClose} embedded={true} />;
+};
+
+// Finder Content points to About Me
 const FinderContent: React.FC<WindowContentProps> = ({ onClose }) => {
-  return <AboutModal isOpen={true} onClose={onClose} embedded={true} />;
+  return <AboutApp isOpen={true} onClose={onClose} embedded={true} />;
 };
 
 // 7. Profile App Content
@@ -111,48 +115,9 @@ const ProfileContent: React.FC<WindowContentProps> = () => {
   );
 };
 
-// 8. Skills Placeholder Content (Step 11 Preview)
-const SkillsContent: React.FC<WindowContentProps> = () => {
-  return (
-    <div className="p-6 space-y-5 text-white overflow-y-auto max-h-full">
-      <div className="flex items-center justify-between pb-3 border-b border-white/10">
-        <div>
-          <h2 className="text-base font-bold">Technical Competencies & Engineering Stack</h2>
-          <p className="text-xs text-slate-400">Step 11 Interactive Preview</p>
-        </div>
-        <span className="text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded-full ring-1 ring-emerald-500/20">
-          Step 11 Module
-        </span>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-        <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
-          <div className="flex items-center gap-2 text-cyan-400 font-semibold">
-            <Code2 className="h-4 w-4" />
-            <span>Frontend & Interactive UI</span>
-          </div>
-          <p className="text-slate-300">
-            React 19, TypeScript, Tailwind CSS v4, Framer Motion, Next.js, WebGL, Vite.
-          </p>
-        </div>
-
-        <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
-          <div className="flex items-center gap-2 text-purple-400 font-semibold">
-            <Cpu className="h-4 w-4" />
-            <span>Backend, AI & Systems</span>
-          </div>
-          <p className="text-slate-300">
-            Node.js, Express, Python, MongoDB, RESTful APIs, LLM Agents, Microservices.
-          </p>
-        </div>
-      </div>
-
-      <div className="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-blue-300 flex items-center gap-2">
-        <Sparkles className="h-4 w-4 shrink-0 text-blue-400" />
-        <span>Full interactive Skills Matrix and radar analytics launching in Step 11!</span>
-      </div>
-    </div>
-  );
+// 8. Skills App Content (Step 11)
+const SkillsContent: React.FC<WindowContentProps> = ({ onClose }) => {
+  return <SkillsApp isOpen={true} onClose={onClose} embedded={true} />;
 };
 
 // 9. Experience Placeholder Content (Step 11 Preview)
@@ -306,16 +271,29 @@ const ContactContent: React.FC<WindowContentProps> = () => {
 };
 
 export const APP_REGISTRY: Record<AppId, AppRegistration> = {
-  finder: {
-    id: 'finder',
-    title: 'Finder',
-    subtitle: 'About Pranav Mathur & System',
+  about: {
+    id: 'about',
+    title: 'About Me',
+    subtitle: 'Pranav Mathur — Engineering Student & Developer',
     icon: Compass,
     iconBgColor: 'bg-sky-500/20 text-sky-400 ring-sky-500/30',
-    defaultWidth: 540,
-    defaultHeight: 440,
-    minWidth: 420,
-    minHeight: 340,
+    defaultWidth: 840,
+    defaultHeight: 600,
+    minWidth: 520,
+    minHeight: 400,
+    resizable: true,
+    content: AboutContent,
+  },
+  finder: {
+    id: 'finder',
+    title: 'About Me',
+    subtitle: 'Pranav Mathur — Engineering Student & Developer',
+    icon: Compass,
+    iconBgColor: 'bg-sky-500/20 text-sky-400 ring-sky-500/30',
+    defaultWidth: 840,
+    defaultHeight: 600,
+    minWidth: 520,
+    minHeight: 400,
     resizable: true,
     content: FinderContent,
   },
@@ -399,14 +377,14 @@ export const APP_REGISTRY: Record<AppId, AppRegistration> = {
   },
   skills: {
     id: 'skills',
-    title: 'Technical Skills',
-    subtitle: 'Engineering Stack (Step 11 Preview)',
+    title: 'Skills',
+    subtitle: 'Technical Competencies & Technology Stack',
     icon: Cpu,
     iconBgColor: 'bg-emerald-500/20 text-emerald-400 ring-emerald-500/30',
-    defaultWidth: 660,
-    defaultHeight: 480,
-    minWidth: 460,
-    minHeight: 340,
+    defaultWidth: 900,
+    defaultHeight: 620,
+    minWidth: 540,
+    minHeight: 420,
     resizable: true,
     content: SkillsContent,
   },

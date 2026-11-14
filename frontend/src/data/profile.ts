@@ -6,6 +6,7 @@ export const PROFILE_DATA: ProfileData = {
   education: {
     institution: 'ABES Engineering College',
     branch: 'Electrical and Computer Engineering (ELCE)',
+    degree: 'Engineering',
   },
   intro: {
     greeting: "Hey, I'm Pranav Mathur.",

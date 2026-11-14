@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { DesktopBackground } from './DesktopBackground';
 import { DesktopCanvas } from './DesktopCanvas';
@@ -60,6 +60,18 @@ const DesktopInner: React.FC<DesktopProps> = ({
     return null;
   });
 
+  // Map open window IDs to dock indicators (e.g. 'about' maps to 'finder' in dock)
+  const dockActiveAppIds = useMemo<DockItemId[]>(() => {
+    const list: DockItemId[] = [];
+    activeAppIds.forEach((id) => {
+      if (id === 'about') {
+        list.push('finder');
+      }
+      list.push(id as DockItemId);
+    });
+    return list;
+  }, [activeAppIds]);
+
   const handleOpenApp = (id: DockItemId) => {
     if (id === 'trash') {
       setToast({
@@ -67,6 +79,11 @@ const DesktopInner: React.FC<DesktopProps> = ({
         title: "Trash",
         message: "Trash is currently empty.",
       });
+      return;
+    }
+
+    if (id === 'finder') {
+      toggleWindow('about');
       return;
     }
 
@@ -156,7 +173,7 @@ const DesktopInner: React.FC<DesktopProps> = ({
 
       {/* Step 09: Premium Interactive macOS Dock */}
       <Dock
-        activeAppIds={activeAppIds}
+        activeAppIds={dockActiveAppIds}
         onOpenApp={handleOpenApp}
       />
     </motion.div>

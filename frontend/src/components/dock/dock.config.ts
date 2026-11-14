@@ -45,10 +45,9 @@ export const DOCK_ITEMS: DockItemConfig[] = [
   },
   {
     id: 'skills',
-    title: 'Technical Skills',
+    title: 'Skills',
     iconName: 'Cpu',
     gradient: 'from-emerald-500 via-teal-600 to-cyan-700',
-    isPlaceholder: true,
   },
   {
     id: 'experience',

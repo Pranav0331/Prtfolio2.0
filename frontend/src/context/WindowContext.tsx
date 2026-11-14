@@ -27,14 +27,15 @@ const DEFAULT_WINDOW_CONFIGS: Record<
   AppId,
   { defaultWidth: number; defaultHeight: number; defaultX: number; defaultY: number }
 > = {
+  about: { defaultWidth: 800, defaultHeight: 580, defaultX: 140, defaultY: 55 },
+  skills: { defaultWidth: 860, defaultHeight: 600, defaultX: 420, defaultY: 85 },
   projects: { defaultWidth: 880, defaultHeight: 620, defaultX: 180, defaultY: 60 },
   aiLab: { defaultWidth: 580, defaultHeight: 620, defaultX: 240, defaultY: 70 },
   music: { defaultWidth: 800, defaultHeight: 580, defaultX: 280, defaultY: 80 },
   notes: { defaultWidth: 840, defaultHeight: 580, defaultX: 220, defaultY: 90 },
   terminal: { defaultWidth: 640, defaultHeight: 460, defaultX: 260, defaultY: 100 },
-  finder: { defaultWidth: 540, defaultHeight: 440, defaultX: 300, defaultY: 110 },
+  finder: { defaultWidth: 840, defaultHeight: 600, defaultX: 200, defaultY: 60 },
   profile: { defaultWidth: 680, defaultHeight: 600, defaultX: 200, defaultY: 65 },
-  skills: { defaultWidth: 660, defaultHeight: 520, defaultX: 250, defaultY: 85 },
   experience: { defaultWidth: 700, defaultHeight: 560, defaultX: 230, defaultY: 75 },
   resume: { defaultWidth: 680, defaultHeight: 600, defaultX: 240, defaultY: 80 },
   contact: { defaultWidth: 520, defaultHeight: 460, defaultX: 320, defaultY: 100 },
@@ -55,11 +56,13 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
     if (multiParam) {
       initialOpenApps = multiParam.split(',').map((s) => s.trim()) as AppId[];
     } else {
+      if (params.get('about') === 'true' || params.get('app') === 'about') initialOpenApps.push('about');
+      if (params.get('skills') === 'true' || params.get('app') === 'skills') initialOpenApps.push('skills');
       if (params.get('projects') === 'true') initialOpenApps.push('projects');
       if (params.get('aiLab')) initialOpenApps.push('aiLab');
       if (params.get('notes') === 'true') initialOpenApps.push('notes');
       if (params.get('terminal') === 'true') initialOpenApps.push('terminal');
-      if (params.get('about') === 'true') initialOpenApps.push('finder');
+      if (params.get('finder') === 'true') initialOpenApps.push('about');
     }
 
     const maxParam = params.get('maximized');
@@ -124,11 +127,13 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       }
 
       if (params.get('maximized')) return params.get('maximized') as AppId;
+      if (params.get('about') === 'true' || params.get('app') === 'about') return 'about';
+      if (params.get('skills') === 'true' || params.get('app') === 'skills') return 'skills';
       if (params.get('projects') === 'true') return 'projects';
       if (params.get('aiLab')) return 'aiLab';
       if (params.get('notes') === 'true') return 'notes';
       if (params.get('terminal') === 'true') return 'terminal';
-      if (params.get('about') === 'true') return 'finder';
+      if (params.get('finder') === 'true') return 'about';
     }
     return null;
   });
