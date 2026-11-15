@@ -39,7 +39,7 @@ const DEFAULT_WINDOW_CONFIGS: Record<
   experience: { defaultWidth: 780, defaultHeight: 580, defaultX: 160, defaultY: 60 },
   achievements: { defaultWidth: 860, defaultHeight: 600, defaultX: 380, defaultY: 80 },
   resume: { defaultWidth: 880, defaultHeight: 640, defaultX: 200, defaultY: 65 },
-  contact: { defaultWidth: 520, defaultHeight: 460, defaultX: 320, defaultY: 100 },
+  contact: { defaultWidth: 920, defaultHeight: 620, defaultX: 200, defaultY: 65 },
 };
 
 const getInitialWindows = (): Record<AppId, WindowState> => {
@@ -62,6 +62,7 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
       if (params.get('experience') === 'true' || params.get('app') === 'experience') initialOpenApps.push('experience');
       if (params.get('achievements') === 'true' || params.get('app') === 'achievements') initialOpenApps.push('achievements');
       if (params.get('resume') === 'true' || params.get('app') === 'resume') initialOpenApps.push('resume');
+      if (params.get('contact') === 'true' || params.get('app') === 'contact') initialOpenApps.push('contact');
       if (params.get('projects') === 'true') initialOpenApps.push('projects');
       if (params.get('aiLab')) initialOpenApps.push('aiLab');
       if (params.get('notes') === 'true') initialOpenApps.push('notes');
@@ -136,6 +137,7 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       if (params.get('experience') === 'true' || params.get('app') === 'experience') return 'experience';
       if (params.get('achievements') === 'true' || params.get('app') === 'achievements') return 'achievements';
       if (params.get('resume') === 'true' || params.get('app') === 'resume') return 'resume';
+      if (params.get('contact') === 'true' || params.get('app') === 'contact') return 'contact';
       if (params.get('projects') === 'true') return 'projects';
       if (params.get('aiLab')) return 'aiLab';
       if (params.get('notes') === 'true') return 'notes';

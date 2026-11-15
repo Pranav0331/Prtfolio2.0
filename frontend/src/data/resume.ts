@@ -17,3 +17,4 @@ export const RESUME_CONFIG: ResumeConfig = {
   lastUpdated: 'November 2026',
   sampleFileUrl: '/assets/resume/sample.pdf',
 };
+

@@ -112,3 +112,4 @@ export const ResumeSidebar: React.FC<ResumeSidebarProps> = ({
     </aside>
   );
 };
+

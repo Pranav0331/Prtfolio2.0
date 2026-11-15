@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Compass,
   UserCheck,
@@ -11,9 +11,6 @@ import {
   Briefcase,
   FileText,
   Mail,
-  Copy,
-  Check,
-  ExternalLink,
   GraduationCap,
   Award,
 } from 'lucide-react';
@@ -28,6 +25,7 @@ import { SkillsApp } from '../../applications/Skills';
 import { ExperienceApp } from '../../applications/Experience';
 import { AchievementsApp } from '../../applications/Achievements';
 import { ResumeApp } from '../../applications/Resume';
+import { ContactApp } from '../../applications/Contact';
 import { PROFILE_DATA } from '../../data/profile';
 
 // 1. Projects App Content
@@ -138,72 +136,9 @@ const ResumeContent: React.FC<WindowContentProps> = ({ onClose }) => {
   return <ResumeApp isOpen={true} onClose={onClose} embedded={true} />;
 };
 
-// 11. Contact App Content
-const ContactContent: React.FC<WindowContentProps> = () => {
-  const [copied, setCopied] = useState(false);
-  const email = 'pranavmathur0331@gmail.com';
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const githubUrl =
-    PROFILE_DATA.socialLinks.find((s) => s.id === 'github')?.url || 'https://github.com/Pranav0331';
-  const linkedinUrl =
-    PROFILE_DATA.socialLinks.find((s) => s.id === 'linkedin')?.url || 'https://linkedin.com/in/pranav-mathur';
-
-  return (
-    <div className="p-6 space-y-5 text-white overflow-y-auto max-h-full">
-      <div className="text-center space-y-1">
-        <div className="h-12 w-12 mx-auto rounded-2xl bg-blue-600/20 text-blue-400 ring-1 ring-blue-500/30 flex items-center justify-center">
-          <Mail className="h-6 w-6" />
-        </div>
-        <h2 className="text-lg font-bold">Let's Connect</h2>
-        <p className="text-xs text-slate-400">
-          Interested in working together or have an opportunity? Reach out anytime!
-        </p>
-      </div>
-
-      <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
-        <div className="flex items-center justify-between text-xs">
-          <span className="text-slate-400">Direct Email:</span>
-          <span className="font-mono text-cyan-400 font-semibold">{email}</span>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="w-full flex items-center justify-center gap-2 py-2 rounded-lg bg-blue-600/30 hover:bg-blue-600/50 text-blue-300 border border-blue-500/30 text-xs font-medium transition-colors cursor-pointer"
-        >
-          {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-          <span>{copied ? 'Copied to Clipboard!' : 'Copy Email Address'}</span>
-        </button>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 text-xs">
-        <a
-          href={githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-white border border-white/10 transition-colors"
-        >
-          <span>GitHub</span>
-          <ExternalLink className="h-3 w-3 text-slate-400" />
-        </a>
-        <a
-          href={linkedinUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-white border border-white/10 transition-colors"
-        >
-          <span>LinkedIn</span>
-          <ExternalLink className="h-3 w-3 text-slate-400" />
-        </a>
-      </div>
-    </div>
-  );
+// 12. Contact Mail App Content (Step 14)
+const ContactContent: React.FC<WindowContentProps> = ({ onClose }) => {
+  return <ContactApp isOpen={true} onClose={onClose} embedded={true} />;
 };
 
 export const APP_REGISTRY: Record<AppId, AppRegistration> = {
@@ -365,14 +300,14 @@ export const APP_REGISTRY: Record<AppId, AppRegistration> = {
   },
   contact: {
     id: 'contact',
-    title: "Let's Connect",
-    subtitle: 'Contact Coordinates',
+    title: 'Mail',
+    subtitle: 'Compose Message — Pranav Mathur',
     icon: Mail,
     iconBgColor: 'bg-blue-500/20 text-blue-400 ring-blue-500/30',
-    defaultWidth: 520,
-    defaultHeight: 440,
-    minWidth: 400,
-    minHeight: 320,
+    defaultWidth: 920,
+    defaultHeight: 620,
+    minWidth: 540,
+    minHeight: 420,
     resizable: true,
     content: ContactContent,
   },

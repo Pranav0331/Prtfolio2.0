@@ -211,3 +211,4 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
     </div>
   );
 };
+
