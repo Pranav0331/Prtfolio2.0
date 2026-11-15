@@ -11,6 +11,7 @@ export type AppId =
   | 'notes'
   | 'skills'
   | 'experience'
+  | 'achievements'
   | 'resume'
   | 'contact';
 

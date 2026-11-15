@@ -88,3 +88,4 @@ export const SkillsSidebar: React.FC<SkillsSidebarProps> = ({
 };
 
 export default SkillsSidebar;
+

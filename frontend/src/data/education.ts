@@ -14,3 +14,4 @@ export const EDUCATION_DATA: EducationItem = {
 };
 
 export default EDUCATION_DATA;
+

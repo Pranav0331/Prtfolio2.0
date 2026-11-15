@@ -36,7 +36,8 @@ const DEFAULT_WINDOW_CONFIGS: Record<
   terminal: { defaultWidth: 640, defaultHeight: 460, defaultX: 260, defaultY: 100 },
   finder: { defaultWidth: 840, defaultHeight: 600, defaultX: 200, defaultY: 60 },
   profile: { defaultWidth: 680, defaultHeight: 600, defaultX: 200, defaultY: 65 },
-  experience: { defaultWidth: 700, defaultHeight: 560, defaultX: 230, defaultY: 75 },
+  experience: { defaultWidth: 780, defaultHeight: 580, defaultX: 160, defaultY: 60 },
+  achievements: { defaultWidth: 860, defaultHeight: 600, defaultX: 380, defaultY: 80 },
   resume: { defaultWidth: 680, defaultHeight: 600, defaultX: 240, defaultY: 80 },
   contact: { defaultWidth: 520, defaultHeight: 460, defaultX: 320, defaultY: 100 },
 };
@@ -58,6 +59,8 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
     } else {
       if (params.get('about') === 'true' || params.get('app') === 'about') initialOpenApps.push('about');
       if (params.get('skills') === 'true' || params.get('app') === 'skills') initialOpenApps.push('skills');
+      if (params.get('experience') === 'true' || params.get('app') === 'experience') initialOpenApps.push('experience');
+      if (params.get('achievements') === 'true' || params.get('app') === 'achievements') initialOpenApps.push('achievements');
       if (params.get('projects') === 'true') initialOpenApps.push('projects');
       if (params.get('aiLab')) initialOpenApps.push('aiLab');
       if (params.get('notes') === 'true') initialOpenApps.push('notes');
@@ -129,6 +132,8 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       if (params.get('maximized')) return params.get('maximized') as AppId;
       if (params.get('about') === 'true' || params.get('app') === 'about') return 'about';
       if (params.get('skills') === 'true' || params.get('app') === 'skills') return 'skills';
+      if (params.get('experience') === 'true' || params.get('app') === 'experience') return 'experience';
+      if (params.get('achievements') === 'true' || params.get('app') === 'achievements') return 'achievements';
       if (params.get('projects') === 'true') return 'projects';
       if (params.get('aiLab')) return 'aiLab';
       if (params.get('notes') === 'true') return 'notes';

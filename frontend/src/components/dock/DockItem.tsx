@@ -13,6 +13,7 @@ import {
   FileText,
   Mail,
   Trash2,
+  Award,
 } from 'lucide-react';
 import { useDockMagnification } from './useDockMagnification';
 import { DockTooltip } from './DockTooltip';
@@ -64,6 +65,8 @@ export const DockItem: React.FC<DockItemProps> = ({
         return <Cpu className={iconClass} />;
       case 'Briefcase':
         return <Briefcase className={iconClass} />;
+      case 'Award':
+        return <Award className={iconClass} />;
       case 'FileText':
         return <FileText className={iconClass} />;
       case 'Mail':

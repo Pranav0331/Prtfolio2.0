@@ -54,3 +54,4 @@ export const SkillSearch: React.FC<SkillSearchProps> = ({
 };
 
 export default SkillSearch;
+

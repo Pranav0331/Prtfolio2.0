@@ -79,3 +79,4 @@ export const InterestsSection: React.FC = () => {
 };
 
 export default InterestsSection;
+

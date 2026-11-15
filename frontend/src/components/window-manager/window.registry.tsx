@@ -25,6 +25,8 @@ import { NotesWindow } from '../../applications/Notes/NotesWindow';
 import { TerminalModal } from '../dock/TerminalModal';
 import { AboutApp } from '../../applications/About';
 import { SkillsApp } from '../../applications/Skills';
+import { ExperienceApp } from '../../applications/Experience';
+import { AchievementsApp } from '../../applications/Achievements';
 import { PROFILE_DATA } from '../../data/profile';
 
 // 1. Projects App Content
@@ -120,43 +122,14 @@ const SkillsContent: React.FC<WindowContentProps> = ({ onClose }) => {
   return <SkillsApp isOpen={true} onClose={onClose} embedded={true} />;
 };
 
-// 9. Experience Placeholder Content (Step 11 Preview)
-const ExperienceContent: React.FC<WindowContentProps> = () => {
-  return (
-    <div className="p-6 space-y-5 text-white overflow-y-auto max-h-full">
-      <div className="flex items-center justify-between pb-3 border-b border-white/10">
-        <div>
-          <h2 className="text-base font-bold">Career & Academic Milestones</h2>
-          <p className="text-xs text-slate-400">Step 11 Interactive Preview</p>
-        </div>
-        <span className="text-[10px] font-semibold uppercase tracking-wider bg-purple-500/10 text-purple-400 px-2.5 py-1 rounded-full ring-1 ring-purple-500/20">
-          Step 11 Module
-        </span>
-      </div>
+// 9. Experience App Content (Step 12)
+const ExperienceContent: React.FC<WindowContentProps> = ({ onClose }) => {
+  return <ExperienceApp isOpen={true} onClose={onClose} embedded={true} />;
+};
 
-      <div className="space-y-3">
-        <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1 text-xs">
-          <div className="flex items-center justify-between">
-            <h3 className="font-bold text-white">Full Stack & AI Engineer</h3>
-            <span className="text-[11px] text-slate-400">2023 – Present</span>
-          </div>
-          <p className="text-slate-300">
-            Developing desktop-grade web applications, NLP sentiment pipelines, and macOS user interfaces.
-          </p>
-        </div>
-
-        <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1 text-xs">
-          <div className="flex items-center justify-between">
-            <h3 className="font-bold text-white">B.Tech in Electrical & Computer Engineering</h3>
-            <span className="text-[11px] text-slate-400">ABES Engineering College</span>
-          </div>
-          <p className="text-slate-300">
-            Smart India Hackathon College Selection • Cognitive Chaos Hackathon Runner-up.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
+// 10. Achievements App Content (Step 12)
+const AchievementsContent: React.FC<WindowContentProps> = ({ onClose }) => {
+  return <AchievementsApp isOpen={true} onClose={onClose} embedded={true} />;
 };
 
 // 10. Resume Placeholder Content (Step 11 Preview)
@@ -391,15 +364,28 @@ export const APP_REGISTRY: Record<AppId, AppRegistration> = {
   experience: {
     id: 'experience',
     title: 'Experience',
-    subtitle: 'Career & Milestones (Step 11 Preview)',
+    subtitle: 'Career Timeline & Software Internships',
     icon: Briefcase,
-    iconBgColor: 'bg-indigo-500/20 text-indigo-400 ring-indigo-500/30',
-    defaultWidth: 680,
-    defaultHeight: 500,
-    minWidth: 460,
-    minHeight: 340,
+    iconBgColor: 'bg-violet-500/20 text-violet-400 ring-violet-500/30',
+    defaultWidth: 780,
+    defaultHeight: 580,
+    minWidth: 500,
+    minHeight: 380,
     resizable: true,
     content: ExperienceContent,
+  },
+  achievements: {
+    id: 'achievements',
+    title: 'Achievements',
+    subtitle: 'Recognitions, Hackathons & Honors',
+    icon: Award,
+    iconBgColor: 'bg-amber-500/20 text-amber-400 ring-amber-500/30',
+    defaultWidth: 860,
+    defaultHeight: 600,
+    minWidth: 540,
+    minHeight: 400,
+    resizable: true,
+    content: AchievementsContent,
   },
   resume: {
     id: 'resume',

@@ -62,3 +62,4 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
 ];
 
 export default JOURNEY_MILESTONES;
+

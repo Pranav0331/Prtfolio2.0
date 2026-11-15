@@ -54,7 +54,12 @@ export const DOCK_ITEMS: DockItemConfig[] = [
     title: 'Experience',
     iconName: 'Briefcase',
     gradient: 'from-violet-600 via-purple-700 to-indigo-800',
-    isPlaceholder: true,
+  },
+  {
+    id: 'achievements',
+    title: 'Achievements',
+    iconName: 'Award',
+    gradient: 'from-amber-500 via-orange-500 to-yellow-600',
   },
   {
     id: 'resume',

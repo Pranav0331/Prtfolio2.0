@@ -77,3 +77,4 @@ export const JourneyTimeline: React.FC = () => {
 };
 
 export default JourneyTimeline;
+

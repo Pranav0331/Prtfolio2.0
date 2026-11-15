@@ -6,3 +6,4 @@ export interface EducationItem {
   location?: string;
   highlights?: string[];
 }
+

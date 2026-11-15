@@ -30,3 +30,4 @@ export interface SkillCategoryFilter {
   shortLabel: string;
   count: number;
 }
+

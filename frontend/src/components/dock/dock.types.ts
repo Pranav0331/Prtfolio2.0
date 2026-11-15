@@ -10,6 +10,7 @@ export type DockItemId =
   | 'notes'
   | 'skills'
   | 'experience'
+  | 'achievements'
   | 'resume'
   | 'contact'
   | 'trash';
