@@ -155,3 +155,4 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({ achievement })
     </motion.div>
   );
 };
+

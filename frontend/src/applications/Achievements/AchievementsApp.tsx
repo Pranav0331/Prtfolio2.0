@@ -130,3 +130,4 @@ export const AchievementsApp: React.FC<AchievementsAppProps> = ({ className = ''
     </div>
   );
 };
+

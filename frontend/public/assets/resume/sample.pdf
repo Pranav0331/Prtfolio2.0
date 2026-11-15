@@ -1,0 +1,60 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 7 0 R >> >> >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 7 0 R >> >> >> endobj
+5 0 obj << /Length 412 >> stream
+0 g 0 G
+BT
+/F1 22 Tf
+50 720 Td
+(Pranav Mathur - Software Developer) Tj
+/F1 13 Tf
+0 -32 Td
+(macOS Preview PDF Viewer - Document Page 1 of 2) Tj
+0 -26 Td
+(Verified Developer Resume Engine) Tj
+/F1 11 Tf
+0 -28 Td
+(Drop your official resume PDF into:) Tj
+0 -18 Td
+(frontend/public/assets/resume/resume.pdf) Tj
+0 -28 Td
+(Features: Smooth Zooming, Fit Width, High-DPI Rendering, Page Thumbnails, Print, Download.) Tj
+ET
+endstream
+endobj
+6 0 obj << /Length 416 >> stream
+0 g 0 G
+BT
+/F1 22 Tf
+50 720 Td
+(Pranav Mathur - Technical Competencies) Tj
+/F1 13 Tf
+0 -32 Td
+(macOS Preview PDF Viewer - Document Page 2 of 2) Tj
+/F1 11 Tf
+0 -28 Td
+(Full-Stack Engineering: React, TypeScript, Node.js, Express, MongoDB, Tailwind CSS) Tj
+0 -20 Td
+(Competitive Programming & Algorithms: C++, Python, Data Structures) Tj
+0 -20 Td
+(macOS Desktop Window Management: Centralized Window Architecture) Tj
+ET
+endstream
+endobj
+7 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000123 00000 n 
+0000000236 00000 n 
+0000000349 00000 n 
+0000000800 00000 n 
+0000001250 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+1350
+%%EOF

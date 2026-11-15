@@ -26,3 +26,4 @@ export interface ExperienceItem {
   isConfigured: boolean;
   highlights?: string[];
 }
+

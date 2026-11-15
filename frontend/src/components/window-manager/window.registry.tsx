@@ -27,6 +27,7 @@ import { AboutApp } from '../../applications/About';
 import { SkillsApp } from '../../applications/Skills';
 import { ExperienceApp } from '../../applications/Experience';
 import { AchievementsApp } from '../../applications/Achievements';
+import { ResumeApp } from '../../applications/Resume';
 import { PROFILE_DATA } from '../../data/profile';
 
 // 1. Projects App Content
@@ -132,47 +133,9 @@ const AchievementsContent: React.FC<WindowContentProps> = ({ onClose }) => {
   return <AchievementsApp isOpen={true} onClose={onClose} embedded={true} />;
 };
 
-// 10. Resume Placeholder Content (Step 11 Preview)
-const ResumeContent: React.FC<WindowContentProps> = () => {
-  return (
-    <div className="p-6 space-y-5 text-white overflow-y-auto max-h-full text-center">
-      <div className="h-14 w-14 mx-auto rounded-2xl bg-amber-500/20 text-amber-400 ring-1 ring-amber-500/30 flex items-center justify-center">
-        <FileText className="h-7 w-7" />
-      </div>
-
-      <div>
-        <h2 className="text-lg font-bold">Pranav Mathur — Resume & CV</h2>
-        <p className="text-xs text-slate-400 mt-1">Full Stack Developer & AI Engineer</p>
-      </div>
-
-      <div className="max-w-md mx-auto p-4 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-slate-300 space-y-2 text-left">
-        <div className="flex justify-between border-b border-white/5 pb-1.5">
-          <span className="text-slate-400">Education:</span>
-          <span className="font-medium text-white">B.Tech (ELCE) — ABES EC</span>
-        </div>
-        <div className="flex justify-between border-b border-white/5 pb-1.5">
-          <span className="text-slate-400">Primary Stack:</span>
-          <span className="font-medium text-white">React, TypeScript, Node.js, Express</span>
-        </div>
-        <div className="flex justify-between">
-          <span className="text-slate-400">Specialization:</span>
-          <span className="font-medium text-white">Interactive Web Applications & AI</span>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-center gap-3 pt-2">
-        <a
-          href={PROFILE_DATA.socialLinks.find((s) => s.id === 'linkedin')?.url || 'https://linkedin.com/in/pranav-mathur'}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-lg transition-colors"
-        >
-          <span>View on LinkedIn</span>
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
-      </div>
-    </div>
-  );
+// 11. Resume Preview App Content (Step 13)
+const ResumeContent: React.FC<WindowContentProps> = ({ onClose }) => {
+  return <ResumeApp isOpen={true} onClose={onClose} embedded={true} />;
 };
 
 // 11. Contact App Content
@@ -389,14 +352,14 @@ export const APP_REGISTRY: Record<AppId, AppRegistration> = {
   },
   resume: {
     id: 'resume',
-    title: 'Resume / CV',
-    subtitle: 'Pranav Mathur (Step 11 Preview)',
+    title: 'Preview',
+    subtitle: 'Pranav_Mathur_Resume.pdf',
     icon: FileText,
-    iconBgColor: 'bg-amber-500/20 text-amber-400 ring-amber-500/30',
-    defaultWidth: 640,
-    defaultHeight: 520,
-    minWidth: 440,
-    minHeight: 360,
+    iconBgColor: 'bg-rose-500/20 text-rose-400 ring-rose-500/30',
+    defaultWidth: 880,
+    defaultHeight: 640,
+    minWidth: 540,
+    minHeight: 420,
     resizable: true,
     content: ResumeContent,
   },

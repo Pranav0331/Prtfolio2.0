@@ -19,3 +19,4 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({ items })
     </div>
   );
 };
+

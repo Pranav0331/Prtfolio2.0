@@ -50,3 +50,4 @@ export const AchievementGrid: React.FC<AchievementGridProps> = ({
     </div>
   );
 };
+

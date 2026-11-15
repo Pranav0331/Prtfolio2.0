@@ -63,10 +63,9 @@ export const DOCK_ITEMS: DockItemConfig[] = [
   },
   {
     id: 'resume',
-    title: 'Resume / CV',
+    title: 'Resume',
     iconName: 'FileText',
-    gradient: 'from-slate-600 via-slate-700 to-slate-800',
-    isPlaceholder: true,
+    gradient: 'from-rose-500 via-pink-600 to-rose-700',
   },
   {
     id: 'contact',

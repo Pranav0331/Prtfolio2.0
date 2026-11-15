@@ -1,0 +1,213 @@
+import React from 'react';
+import {
+  ZoomIn,
+  ZoomOut,
+  Maximize2,
+  Minimize2,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Printer,
+  PanelLeftClose,
+  PanelLeft,
+  FileText,
+  Scan,
+} from 'lucide-react';
+import type { ViewerZoomMode } from '../../types/resume.types';
+
+interface ResumeToolbarProps {
+  fileName: string;
+  currentPage: number;
+  numPages: number;
+  scale: number;
+  zoomMode: ViewerZoomMode;
+  isSidebarOpen: boolean;
+  isFullscreen: boolean;
+  onPageChange: (page: number) => void;
+  onZoomIn: () => void;
+  onZoomOut: () => void;
+  onFitWidth: () => void;
+  onFitPage: () => void;
+  onToggleSidebar: () => void;
+  onToggleFullscreen: () => void;
+  onDownload: () => void;
+  onPrint: () => void;
+  disabled?: boolean;
+}
+
+export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
+  fileName,
+  currentPage,
+  numPages,
+  scale,
+  isSidebarOpen,
+  isFullscreen,
+  onPageChange,
+  onZoomIn,
+  onZoomOut,
+  onFitWidth,
+  onFitPage,
+  onToggleSidebar,
+  onToggleFullscreen,
+  onDownload,
+  onPrint,
+  disabled = false,
+}) => {
+  const zoomPercent = Math.round(scale * 100);
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-white/10 bg-slate-900/80 backdrop-blur-md shrink-0 text-slate-200 select-none text-xs">
+      {/* Left: Sidebar Toggle & File Metadata */}
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          title={isSidebarOpen ? 'Hide Thumbnails' : 'Show Thumbnails'}
+          disabled={disabled}
+          className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/5 transition-colors disabled:opacity-40 cursor-pointer"
+        >
+          {isSidebarOpen ? (
+            <PanelLeftClose className="h-3.5 w-3.5" />
+          ) : (
+            <PanelLeft className="h-3.5 w-3.5" />
+          )}
+        </button>
+
+        <div className="flex items-center gap-1.5 pl-1">
+          <FileText className="h-3.5 w-3.5 text-rose-400 shrink-0" />
+          <span className="font-semibold text-white truncate max-w-[140px] sm:max-w-[220px]">
+            {fileName}
+          </span>
+          <span className="hidden sm:inline-block text-[10px] px-1.5 py-0.2 rounded bg-white/[0.06] text-slate-400 font-mono">
+            PDF
+          </span>
+        </div>
+      </div>
+
+      {/* Middle: Page Navigation & Zoom Controls */}
+      <div className="flex items-center gap-1 sm:gap-2">
+        {/* Page Navigation */}
+        <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-white/[0.03] border border-white/5">
+          <button
+            type="button"
+            onClick={() => onPageChange(currentPage - 1)}
+            disabled={disabled || currentPage <= 1}
+            title="Previous Page"
+            className="flex h-6 w-6 items-center justify-center rounded hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+          </button>
+          <span className="px-1 font-mono text-[11px] text-slate-300 whitespace-nowrap">
+            {currentPage} <span className="text-slate-500">/</span> {numPages || 1}
+          </span>
+          <button
+            type="button"
+            onClick={() => onPageChange(currentPage + 1)}
+            disabled={disabled || currentPage >= numPages}
+            title="Next Page"
+            className="flex h-6 w-6 items-center justify-center rounded hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
+          >
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        <div className="h-4 w-[1px] bg-white/10 hidden sm:block" />
+
+        {/* Zoom Controls */}
+        <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-white/[0.03] border border-white/5">
+          <button
+            type="button"
+            onClick={onZoomOut}
+            disabled={disabled || scale <= 0.5}
+            title="Zoom Out"
+            className="flex h-6 w-6 items-center justify-center rounded hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
+          >
+            <ZoomOut className="h-3.5 w-3.5" />
+          </button>
+          <span className="w-11 text-center font-mono text-[11px] text-slate-300">
+            {zoomPercent}%
+          </span>
+          <button
+            type="button"
+            onClick={onZoomIn}
+            disabled={disabled || scale >= 2.5}
+            title="Zoom In"
+            className="flex h-6 w-6 items-center justify-center rounded hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
+          >
+            <ZoomIn className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        {/* Fit Width & Fit Page */}
+        <div className="hidden md:flex items-center gap-1">
+          <button
+            type="button"
+            onClick={onFitWidth}
+            disabled={disabled}
+            title="Fit to Width"
+            className="flex h-7 px-2 items-center gap-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/5 text-[11px] transition-colors cursor-pointer"
+          >
+            <Scan className="h-3 w-3" />
+            <span>Fit Width</span>
+          </button>
+          <button
+            type="button"
+            onClick={onFitPage}
+            disabled={disabled}
+            title="Fit to Page"
+            className="flex h-7 px-2 items-center gap-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/5 text-[11px] transition-colors cursor-pointer"
+          >
+            <Maximize2 className="h-3 w-3" />
+            <span>Fit Page</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Right: Fullscreen Viewer Toggle, Print & Download Buttons */}
+      <div className="flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={onToggleFullscreen}
+          title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen Document'}
+          disabled={disabled}
+          className={`flex h-7 px-2 items-center gap-1 rounded-lg border transition-colors cursor-pointer ${
+            isFullscreen
+              ? 'bg-blue-600/30 border-blue-500/40 text-blue-300'
+              : 'bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border-white/5'
+          }`}
+        >
+          {isFullscreen ? (
+            <Minimize2 className="h-3.5 w-3.5" />
+          ) : (
+            <Maximize2 className="h-3.5 w-3.5" />
+          )}
+          <span className="hidden lg:inline text-[11px]">
+            {isFullscreen ? 'Exit' : 'Fullscreen'}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onPrint}
+          disabled={disabled}
+          title="Print Document"
+          className="flex h-7 px-2.5 items-center gap-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/5 transition-colors cursor-pointer disabled:opacity-40"
+        >
+          <Printer className="h-3.5 w-3.5 text-slate-300" />
+          <span className="hidden sm:inline text-[11px]">Print</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onDownload}
+          disabled={disabled}
+          title="Download Resume PDF"
+          className="flex h-7 px-3 items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium shadow-md transition-all cursor-pointer disabled:opacity-40"
+        >
+          <Download className="h-3.5 w-3.5" />
+          <span className="text-[11px]">Download</span>
+        </button>
+      </div>
+    </div>
+  );
+};

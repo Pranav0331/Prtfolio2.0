@@ -42,3 +42,4 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     ],
   },
 ];
+
