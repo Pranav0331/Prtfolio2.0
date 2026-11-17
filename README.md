@@ -16,9 +16,9 @@ A browser-based personal desktop environment inspired by modern macOS design pri
 ### Backend
 - **Runtime**: Node.js (v20+)
 - **Framework**: Express.js + TypeScript (Strict Mode)
+- **Security & Middleware**: Helmet, CORS, Express-Rate-Limit, Morgan
 - **TypeScript Runner**: TSX (fast TypeScript execution)
-- **Database (Atlas)**: Mongoose / MongoDB Atlas
-- **Email Service**: Resend
+- **Architecture**: Modular REST API with clean controller, route, and middleware separation
 
 ### Deployment Targets
 - **Frontend**: Vercel
@@ -36,7 +36,7 @@ pranav-portfolio/
 │   │   ├── icons/
 │   │   └── wallpapers/
 │   ├── src/
-│   │   ├── applications/      # App window views (Terminal, Finder, etc.)
+│   │   ├── applications/      # App window views (Terminal, Finder, Contact, Resume, etc.)
 │   │   ├── components/        # Reusable UI primitives (Window, Dock, MenuBar)
 │   │   ├── context/           # React context providers (Window Manager)
 │   │   ├── data/              # Static content & portfolio metadata
@@ -58,14 +58,14 @@ pranav-portfolio/
 │
 ├── backend/
 │   ├── src/
-│   │   ├── config/            # Environment & database configuration
-│   │   ├── controllers/       # Route controllers (Health, Contact, etc.)
-│   │   ├── middleware/        # Express middleware (CORS, error, 404)
-│   │   ├── models/            # Mongoose schemas & data models
-│   │   ├── routes/            # Express route definitions
-│   │   ├── services/          # Business logic & email services
-│   │   ├── validators/        # Request payload validators
-│   │   └── server.ts          # Server entrypoint & lifecycle
+│   │   ├── config/            # Environment & config loader (env.ts)
+│   │   ├── controllers/       # Route controllers (healthController.ts)
+│   │   ├── middleware/        # Express middleware (errorHandler.ts, notFoundHandler.ts)
+│   │   ├── routes/            # Versioned API routes (/api/health, /api/v1)
+│   │   ├── services/          # Business logic (service layer)
+│   │   ├── utils/             # Utilities (logger.ts, apiResponse.ts)
+│   │   ├── app.ts             # Express app instance, security, CORS, & middleware
+│   │   └── server.ts          # Server entrypoint, process listener & graceful shutdown
 │   ├── .env.example
 │   ├── .gitignore
 │   ├── package.json
@@ -122,7 +122,7 @@ pranav-portfolio/
 
 ### 2. Backend Setup
 
-1. Open a new terminal and navigate to the `backend/` directory:
+1. Open a terminal and navigate to the `backend/` directory:
    ```bash
    cd backend
    ```
@@ -139,56 +139,67 @@ pranav-portfolio/
 
 4. Configure the environment variables in `backend/.env`:
    ```env
-   PORT=5001
+   PORT=5000
    NODE_ENV=development
+   FRONTEND_URL=http://localhost:5173
    CORS_ORIGIN=http://localhost:5173
-   MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/portfolio?retryWrites=true&w=majority
-   RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
-   CONTACT_EMAIL_RECIPIENT=your-email@example.com
    ```
 
-5. Start the backend development server:
+5. Available Backend Scripts:
+   - `npm run dev`: Starts the development server with live reload via TSX watch.
+   - `npm run build`: Compiles TypeScript strictly into the `dist/` directory.
+   - `npm start`: Executes the compiled production server (`node dist/server.js`).
+
+6. Start the backend development server:
    ```bash
    npm run dev
    ```
-   The backend server will run on: `http://localhost:5001`
+   The backend server will run on: `http://localhost:5000` (or `PORT` specified in `.env`).
 
-6. Verify the server health check endpoint:
-   ```bash
-   curl http://localhost:5001/api/health
-   ```
-   Expected response:
-   ```json
-   {
-     "success": true,
-     "message": "Backend server is healthy and operational",
-     "data": {
-       "status": "ok",
-       "service": "pranav-portfolio-backend",
-       "timestamp": "2026-11-07T17:51:44.043Z",
-       "uptime": 9,
-       "environment": "development"
-     }
-   }
-   ```
+---
 
-7. Build backend for production:
-   ```bash
-   npm run build
-   ```
+## 🔌 API Endpoints & Routes
 
-8. Run production build:
-   ```bash
-   npm start
-   ```
+| Method | Endpoint | Description | Rate Limited |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | Primary health check returning status, uptime, and timestamp | No (Bypassed) |
+| `GET` | `/api/v1/health` | Version 1 health check endpoint | Yes (100 req / 15m) |
+| `ALL` | `*` (invalid routes) | Standardized 404 JSON error response | Yes |
+
+### Health Check Response (`GET /api/health`):
+```json
+{
+  "status": "healthy",
+  "message": "Portfolio backend API is operational",
+  "timestamp": "2026-11-17T17:31:01.262Z",
+  "environment": "development",
+  "uptime": 1875,
+  "service": "pranav-portfolio-backend",
+  "version": "1.0.0"
+}
+```
+
+### Invalid Route Response (404 Not Found):
+```json
+{
+  "success": false,
+  "message": "Cannot GET /api/invalid-endpoint - Route not found",
+  "error": {
+    "message": "Cannot GET /api/invalid-endpoint - Route not found",
+    "statusCode": 404
+  },
+  "timestamp": "2026-11-17T17:37:32.134Z"
+}
+```
 
 ---
 
 ## 🔒 Security & Best Practices
 
 - **Strict TypeScript**: Both frontend and backend compile with strict type-checking enabled (`strict: true`, `noImplicitAny: true`, etc.).
-- **Zero Secret Leakage**: No database connection strings, credentials, or API keys are exposed to the client bundle.
-- **Dynamic CORS**: The backend only accepts requests from origins specified in `CORS_ORIGIN`.
-- **Decoupled Architecture**: Frontend and backend run and build independently.
-- **Environment Driven**: API endpoints, ports, and database URIs are configured exclusively via environment variables without hardcoded production URLs.
-
+- **Security Headers (Helmet)**: Comprehensive CSP, frameguard, XSS protection, and referer policies.
+- **Dynamic CORS**: Driven by `FRONTEND_URL` and `CORS_ORIGIN` environment variables with origin validation and preflight handling.
+- **Rate Limiting**: Built-in protection against brute-force and spam with standard `RateLimit-*` headers.
+- **Request Logging**: Morgan HTTP logger for development tracing and production telemetry.
+- **Graceful Shutdown**: Intercepts `SIGTERM` and `SIGINT` to close active HTTP connections cleanly with a 10s fallback watchdog.
+- **Safe Error Handling**: Internal stack traces are suppressed in production mode (`NODE_ENV === 'production'`).

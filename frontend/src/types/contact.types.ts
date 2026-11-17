@@ -40,3 +40,4 @@ export interface ContactConfig {
   availabilityStatus: string;
   limits: ContactLimits;
 }
+

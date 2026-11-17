@@ -1,48 +1,46 @@
-import express from 'express';
-import cors from 'cors';
+import type { Server } from 'node:http';
+import app from './app.js';
 import config from './config/env.js';
-import apiRouter from './routes/index.js';
-import { notFoundHandler } from './middleware/notFoundHandler.js';
-import { errorHandler } from './middleware/errorHandler.js';
+import logger from './utils/logger.js';
 
-const app = express();
+let server: Server | null = null;
 
-// CORS configuration dynamically driven by environment variables
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow requests with no origin (e.g., mobile apps, curl, server-to-server)
-      if (!origin) return callback(null, true);
-
-      if (config.corsOrigins.includes('*') || config.corsOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-
-      return callback(new Error(`CORS blocked for origin: ${origin}`));
-    },
-    credentials: true,
-  })
-);
-
-// Standard JSON body parsing
-app.use(express.json());
-
-// API Base Routes
-app.use('/api', apiRouter);
-
-// Fallback handlers
-app.use(notFoundHandler);
-app.use(errorHandler);
-
-// Start server if not running inside test runner
-if (process.env.NODE_ENV !== 'test') {
-  app.listen(config.port, () => {
-    // eslint-disable-next-line no-console
-    console.log(`[server]: Portfolio backend listening on http://localhost:${config.port}`);
-    // eslint-disable-next-line no-console
-    console.log(`[server]: Health check endpoint available at http://localhost:${config.port}/api/health`);
+// Start HTTP server unless running in a test suite
+if (config.nodeEnv !== 'test') {
+  server = app.listen(config.port, () => {
+    logger.info(`Portfolio backend running in [${config.nodeEnv}] mode`);
+    logger.info(`Listening on http://localhost:${config.port}`);
+    logger.info(`Health check available at http://localhost:${config.port}/api/health`);
+    logger.info(`Allowed CORS origins: ${config.corsOrigins.join(', ')}`);
   });
 }
 
-export default app;
+// Graceful Shutdown Handling
+const handleGracefulShutdown = (signal: string): void => {
+  logger.info(`Received ${signal}. Initiating graceful shutdown...`);
 
+  if (server) {
+    server.close((err) => {
+      if (err) {
+        logger.error('Error occurred during server close:', err);
+        process.exit(1);
+      }
+      logger.info('HTTP server closed cleanly.');
+      process.exit(0);
+    });
+
+    // Force exit if graceful cleanup exceeds timeout
+    setTimeout(() => {
+      logger.error('Shutdown timeout exceeded (10s). Forcing termination.');
+      process.exit(1);
+    }, 10000).unref();
+  } else {
+    process.exit(0);
+  }
+};
+
+process.on('SIGTERM', () => handleGracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => handleGracefulShutdown('SIGINT'));
+
+export { server, app };
+export default app;

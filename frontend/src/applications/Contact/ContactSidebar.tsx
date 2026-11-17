@@ -105,3 +105,4 @@ export const ContactSidebar: React.FC<ContactSidebarProps> = ({
     </aside>
   );
 };
+

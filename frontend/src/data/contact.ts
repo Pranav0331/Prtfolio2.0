@@ -25,3 +25,4 @@ export const CONTACT_MAILBOXES = [
   { id: 'inbox', label: 'Direct Channels', icon: 'Inbox', count: 3 },
   { id: 'opportunities', label: 'Opportunities', icon: 'Briefcase', count: 1 },
 ] as const;
+

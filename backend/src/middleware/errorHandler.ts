@@ -1,7 +1,9 @@
 import type { Request, Response, NextFunction } from 'express';
+import config from '../config/env.js';
 
 export interface AppError extends Error {
   statusCode?: number;
+  details?: unknown;
 }
 
 export const errorHandler = (
@@ -16,8 +18,15 @@ export const errorHandler = (
 
   res.status(statusCode).json({
     success: false,
-    error: message,
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+    message,
+    error: {
+      message,
+      statusCode,
+      ...(err.details ? { details: err.details } : {}),
+    },
+    timestamp: new Date().toISOString(),
+    ...(config.nodeEnv === 'development' && { stack: err.stack }),
   });
 };
 
+export default errorHandler;
