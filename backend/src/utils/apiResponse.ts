@@ -47,3 +47,4 @@ export class ApiResponse {
     return res.status(statusCode).json(payload);
   }
 }
+

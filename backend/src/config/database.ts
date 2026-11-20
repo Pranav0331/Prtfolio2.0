@@ -1,0 +1,137 @@
+import mongoose from 'mongoose';
+import config from './env.js';
+import logger from '../utils/logger.js';
+
+export type DatabaseStatus =
+  | 'connected'
+  | 'connecting'
+  | 'disconnected'
+  | 'disconnecting'
+  | 'unconfigured';
+
+export interface DatabaseHealthInfo {
+  status: DatabaseStatus;
+  isHealthy: boolean;
+  name?: string;
+  host?: string;
+}
+
+/**
+ * Returns human-readable status for Mongoose connection state.
+ */
+export const getDatabaseStatus = (): DatabaseStatus => {
+  if (!config.mongoUri || !config.mongoUri.trim()) {
+    return 'unconfigured';
+  }
+
+  switch (mongoose.connection.readyState) {
+    case 1:
+      return 'connected';
+    case 2:
+      return 'connecting';
+    case 3:
+      return 'disconnecting';
+    case 0:
+    default:
+      return 'disconnected';
+  }
+};
+
+/**
+ * Returns sanitized database health info without credentials or sensitive data.
+ */
+export const getDatabaseHealthInfo = (): DatabaseHealthInfo => {
+  const status = getDatabaseStatus();
+  const isHealthy = status === 'connected';
+
+  if (status === 'connected') {
+    return {
+      status,
+      isHealthy,
+      name: mongoose.connection.name || config.databaseName,
+      host: mongoose.connection.host ? 'MongoDB Atlas Cluster' : undefined,
+    };
+  }
+
+  return {
+    status,
+    isHealthy,
+    name: config.databaseName,
+  };
+};
+
+/**
+ * Connects to MongoDB Atlas using Mongoose with timeouts and retry mechanism.
+ */
+export const connectDatabase = async (maxRetries = 1): Promise<boolean> => {
+  if (!config.mongoUri || !config.mongoUri.trim()) {
+    logger.warn('MONGODB_URI is not set in environment. Running in disconnected/unconfigured mode.');
+    return false;
+  }
+
+  // If already connected, no-op
+  if (mongoose.connection.readyState === 1) {
+    return true;
+  }
+
+  let attempt = 0;
+  while (attempt <= maxRetries) {
+    attempt++;
+    try {
+      logger.info(`Connecting to MongoDB Atlas (attempt ${attempt}/${maxRetries + 1})...`);
+
+      await mongoose.connect(config.mongoUri, {
+        dbName: config.databaseName,
+        serverSelectionTimeoutMS: 3000,
+        connectTimeoutMS: 5000,
+      });
+
+      logger.info(`MongoDB Atlas connected successfully to database: [${mongoose.connection.name || config.databaseName}]`);
+      return true;
+    } catch (error: unknown) {
+      const errorMsg = error instanceof Error ? error.message : String(error);
+      logger.error(`MongoDB connection attempt ${attempt} failed: ${errorMsg}`);
+
+      if (attempt <= maxRetries) {
+        const backoffMs = attempt * 1000;
+        logger.info(`Retrying MongoDB connection in ${backoffMs}ms...`);
+        await new Promise((resolve) => setTimeout(resolve, backoffMs));
+      }
+    }
+  }
+
+  logger.error('Could not establish initial MongoDB connection after multiple attempts.');
+  return false;
+};
+
+/**
+ * Gracefully disconnects from MongoDB during application shutdown.
+ */
+export const disconnectDatabase = async (): Promise<void> => {
+  if (mongoose.connection.readyState !== 0) {
+    try {
+      logger.info('Closing MongoDB Atlas connection...');
+      await mongoose.connection.close();
+      logger.info('MongoDB Atlas connection closed cleanly.');
+    } catch (err: unknown) {
+      const errorMsg = err instanceof Error ? err.message : String(err);
+      logger.error(`Error during MongoDB disconnection: ${errorMsg}`);
+    }
+  }
+};
+
+// Listen for unexpected connection lifecycle events
+mongoose.connection.on('disconnected', () => {
+  logger.warn('MongoDB connection disconnected.');
+});
+
+mongoose.connection.on('error', (err) => {
+  logger.error(`MongoDB connection runtime error: ${err.message}`);
+});
+
+export default {
+  connectDatabase,
+  disconnectDatabase,
+  getDatabaseStatus,
+  getDatabaseHealthInfo,
+};

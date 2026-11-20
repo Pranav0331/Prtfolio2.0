@@ -7,3 +7,4 @@ const v1Router = Router();
 v1Router.use('/health', healthRoutes);
 
 export default v1Router;
+

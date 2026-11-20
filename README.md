@@ -16,9 +16,10 @@ A browser-based personal desktop environment inspired by modern macOS design pri
 ### Backend
 - **Runtime**: Node.js (v20+)
 - **Framework**: Express.js + TypeScript (Strict Mode)
+- **Database**: MongoDB Atlas + Mongoose ODM (Strict Schemas & Indexes)
 - **Security & Middleware**: Helmet, CORS, Express-Rate-Limit, Morgan
 - **TypeScript Runner**: TSX (fast TypeScript execution)
-- **Architecture**: Modular REST API with clean controller, route, and middleware separation
+- **Architecture**: Modular REST API with controller, route, model, and middleware separation
 
 ### Deployment Targets
 - **Frontend**: Vercel
@@ -58,14 +59,16 @@ pranav-portfolio/
 │
 ├── backend/
 │   ├── src/
-│   │   ├── config/            # Environment & config loader (env.ts)
+│   │   ├── config/            # Environment (env.ts) & Database connection (database.ts)
 │   │   ├── controllers/       # Route controllers (healthController.ts)
 │   │   ├── middleware/        # Express middleware (errorHandler.ts, notFoundHandler.ts)
+│   │   ├── models/            # Mongoose schemas & data models (ContactMessage.ts)
 │   │   ├── routes/            # Versioned API routes (/api/health, /api/v1)
 │   │   ├── services/          # Business logic (service layer)
 │   │   ├── utils/             # Utilities (logger.ts, apiResponse.ts)
 │   │   ├── app.ts             # Express app instance, security, CORS, & middleware
-│   │   └── server.ts          # Server entrypoint, process listener & graceful shutdown
+│   │   ├── server.ts          # Server entrypoint, process listener & graceful shutdown
+│   │   └── test-db-integration.ts # Database & schema validation test suite
 │   ├── .env.example
 │   ├── .gitignore
 │   ├── package.json
@@ -82,6 +85,7 @@ pranav-portfolio/
 ### Prerequisites
 - **Node.js**: v20.0.0 or higher (`node -v`)
 - **npm**: v10.0.0 or higher (`npm -v`)
+- **MongoDB Atlas**: Free M0 cluster or local MongoDB instance
 
 ---
 
@@ -120,7 +124,7 @@ pranav-portfolio/
 
 ---
 
-### 2. Backend Setup
+### 2. Backend Setup & MongoDB Integration
 
 1. Open a terminal and navigate to the `backend/` directory:
    ```bash
@@ -143,12 +147,15 @@ pranav-portfolio/
    NODE_ENV=development
    FRONTEND_URL=http://localhost:5173
    CORS_ORIGIN=http://localhost:5173
+   MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<database>?retryWrites=true&w=majority
+   DATABASE_NAME=portfolio
    ```
 
 5. Available Backend Scripts:
    - `npm run dev`: Starts the development server with live reload via TSX watch.
    - `npm run build`: Compiles TypeScript strictly into the `dist/` directory.
    - `npm start`: Executes the compiled production server (`node dist/server.js`).
+   - `npm run test:db`: Runs the database connection and schema validation test suite.
 
 6. Start the backend development server:
    ```bash
@@ -158,48 +165,76 @@ pranav-portfolio/
 
 ---
 
+## 🗄 MongoDB Atlas Setup & Configuration
+
+### 1. Create a Free MongoDB Atlas Cluster
+1. Sign up or log in to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
+2. Create a new shared cluster (M0 Free Tier).
+3. Under **Database Access**, create a database user with `readWriteAnyDatabase` or scoped read/write permissions.
+4. Under **Network Access**, add an IP Access entry:
+   - For local development: Click **Add Current IP Address** or allow access from anywhere (`0.0.0.0/0` with secure password).
+   - For production (e.g. Render): Add `0.0.0.0/0`.
+5. Under **Database > Connect**, select **Drivers** (Node.js) and copy the connection string.
+6. Replace `<username>` and `<password>` with your database user credentials in `backend/.env`.
+
+### 2. Database Models
+
+#### `ContactMessage` Schema
+Defined in `backend/src/models/ContactMessage.ts`:
+| Field | Type | Required | Constraints | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `name` | `String` | Yes | 2–80 characters, trimmed | Full name of the sender |
+| `email` | `String` | Yes | Max 120 chars, lowercase, RFC 5322 regex | Sender email address |
+| `subject` | `String` | Yes | 3–120 characters, trimmed | Subject line of message |
+| `message` | `String` | Yes | 10–2000 characters, trimmed | Message content |
+| `createdAt`| `Date` | Auto | Indexed (`{ createdAt: -1 }`) | Timestamp of creation |
+| `updatedAt`| `Date` | Auto | Mongoose timestamps | Timestamp of last update |
+
+### 3. Connection Troubleshooting
+- **`querySrv ENOTFOUND`**: The cluster hostname in `MONGODB_URI` does not exist or has been paused/deleted in MongoDB Atlas. Check your cluster name in Atlas.
+- **`MongoServerSelectionError` / `IP not whitelisted`**: Go to Atlas **Network Access**, ensure your current IP or `0.0.0.0/0` is active.
+- **`MongoServerError: bad auth`**: Verify the username and password in the connection string. Special characters in passwords must be URL-encoded.
+- **Graceful Degraded Mode**: If `MONGODB_URI` is missing or the cluster is temporarily unreachable, the backend boots up and marks the database as `disconnected`, allowing non-database endpoints (like health checks) to remain operational.
+
+---
+
 ## 🔌 API Endpoints & Routes
 
 | Method | Endpoint | Description | Rate Limited |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/health` | Primary health check returning status, uptime, and timestamp | No (Bypassed) |
-| `GET` | `/api/v1/health` | Version 1 health check endpoint | Yes (100 req / 15m) |
+| `GET` | `/api/health` | Primary health check returning status, database health, uptime, and timestamp | No (Bypassed) |
+| `GET` | `/api/v1/health` | Version 1 health check endpoint with rate limit headers | Yes (100 req / 15m) |
 | `ALL` | `*` (invalid routes) | Standardized 404 JSON error response | Yes |
 
 ### Health Check Response (`GET /api/health`):
 ```json
 {
   "status": "healthy",
-  "message": "Portfolio backend API is operational",
-  "timestamp": "2026-11-17T17:31:01.262Z",
+  "message": "Portfolio backend API is operational and connected to MongoDB Atlas",
+  "timestamp": "2026-11-20T10:40:01.432Z",
   "environment": "development",
-  "uptime": 1875,
+  "database": {
+    "status": "connected",
+    "connected": true,
+    "name": "portfolio"
+  },
+  "uptime": 120,
   "service": "pranav-portfolio-backend",
   "version": "1.0.0"
 }
 ```
 
-### Invalid Route Response (404 Not Found):
-```json
-{
-  "success": false,
-  "message": "Cannot GET /api/invalid-endpoint - Route not found",
-  "error": {
-    "message": "Cannot GET /api/invalid-endpoint - Route not found",
-    "statusCode": 404
-  },
-  "timestamp": "2026-11-17T17:37:32.134Z"
-}
-```
+*Note: If the database is disconnected, `status` returns `"degraded"`, `connected` returns `false`, and zero sensitive credentials are leaked.*
 
 ---
 
 ## 🔒 Security & Best Practices
 
 - **Strict TypeScript**: Both frontend and backend compile with strict type-checking enabled (`strict: true`, `noImplicitAny: true`, etc.).
+- **Zero Credential Exposure**: MongoDB connection strings and passwords are strictly read from environment variables and never logged or serialized in responses.
+- **Schema-level Bounds**: All input fields have strict minimum and maximum lengths to prevent oversized payload attacks.
 - **Security Headers (Helmet)**: Comprehensive CSP, frameguard, XSS protection, and referer policies.
 - **Dynamic CORS**: Driven by `FRONTEND_URL` and `CORS_ORIGIN` environment variables with origin validation and preflight handling.
 - **Rate Limiting**: Built-in protection against brute-force and spam with standard `RateLimit-*` headers.
 - **Request Logging**: Morgan HTTP logger for development tracing and production telemetry.
-- **Graceful Shutdown**: Intercepts `SIGTERM` and `SIGINT` to close active HTTP connections cleanly with a 10s fallback watchdog.
-- **Safe Error Handling**: Internal stack traces are suppressed in production mode (`NODE_ENV === 'production'`).
+- **Graceful Shutdown**: Intercepts `SIGTERM` and `SIGINT` to close active HTTP connections and cleanly close Mongoose connections.
