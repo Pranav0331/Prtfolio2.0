@@ -204,7 +204,68 @@ Defined in `backend/src/models/ContactMessage.ts`:
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/health` | Primary health check returning status, database health, uptime, and timestamp | No (Bypassed) |
 | `GET` | `/api/v1/health` | Version 1 health check endpoint with rate limit headers | Yes (100 req / 15m) |
+| `POST`| `/api/v1/contact`| Contact message submission with validation & MongoDB persistence | Yes (5 req / 15m per IP) |
+| `POST`| `/api/contact` | Alias to `/api/v1/contact` | Yes (5 req / 15m per IP) |
 | `ALL` | `*` (invalid routes) | Standardized 404 JSON error response | Yes |
+
+### Contact Message Submission (`POST /api/v1/contact`):
+
+#### Request Body:
+```json
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "subject": "Internship Inquiry / Project Collaboration",
+  "message": "Hi Pranav, I came across your portfolio and wanted to discuss an upcoming opportunity."
+}
+```
+
+#### Success Response (`201 Created`):
+```json
+{
+  "success": true,
+  "message": "Your message has been sent successfully. Thank you for reaching out!",
+  "data": {
+    "id": "673f1d82f7c00192a0e4c192",
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "subject": "Internship Inquiry / Project Collaboration",
+    "createdAt": "2026-11-21T15:40:00.000Z"
+  }
+}
+```
+
+#### Validation Error Response (`400 Bad Request`):
+```json
+{
+  "success": false,
+  "message": "Validation failed. Please correct the highlighted errors.",
+  "errors": [
+    "Full name must be at least 2 characters long",
+    "Please enter a valid email address"
+  ],
+  "fieldErrors": {
+    "name": "Full name must be at least 2 characters long",
+    "email": "Please enter a valid email address"
+  }
+}
+```
+
+#### Rate Limit Response (`429 Too Many Requests`):
+```json
+{
+  "success": false,
+  "message": "Too many message submissions from this IP. Please wait 15 minutes before trying again."
+}
+```
+
+#### Database Unavailable Response (`503 Service Unavailable`):
+```json
+{
+  "success": false,
+  "message": "Database service is currently unavailable. Please reach out directly via email or try again shortly."
+}
+```
 
 ### Health Check Response (`GET /api/health`):
 ```json

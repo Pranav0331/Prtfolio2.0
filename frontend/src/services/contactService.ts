@@ -8,6 +8,21 @@ import { CONTACT_LIMITS } from '../data/contact';
 // RFC 5322 compliant regex for robust email validation
 const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
+/**
+ * Resolves the backend base URL dynamically from environment variables,
+ * normalizing trailing slashes or subpaths.
+ */
+const getApiBaseUrl = (): string => {
+  const envUrl = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+  if (envUrl) {
+    return envUrl
+      .replace(/\/api\/v1\/?$/, '')
+      .replace(/\/api\/?$/, '')
+      .replace(/\/+$/, '');
+  }
+  return 'http://localhost:5001';
+};
+
 export class ContactService {
   /**
    * Validates contact form data according to configured limits and rules.
@@ -59,10 +74,8 @@ export class ContactService {
   }
 
   /**
-   * Submits the contact message.
-   * In Step 14 (Frontend UI only), this service checks for backend availability.
-   * If the Express backend contact route is not yet connected (returning 404/503/network error),
-   * it returns a distinct 'unconnected' status rather than falsifying message delivery.
+   * Submits the contact message to the Express REST API (POST /api/v1/contact).
+   * Persists message to MongoDB Atlas and returns confirmed status.
    */
   public static async submitMessage(
     data: ContactFormData
@@ -79,10 +92,12 @@ export class ContactService {
     }
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000);
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+    const endpoint = `${getApiBaseUrl()}/api/v1/contact`;
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -99,46 +114,75 @@ export class ContactService {
 
       clearTimeout(timeoutId);
 
-      // Check if backend route is mounted and responded successfully
-      if (response.ok) {
-        const result = await response.json();
+      const jsonResult = await response.json().catch(() => null);
+
+      // 1. Success State (HTTP 201 Created from MongoDB save)
+      if (response.status === 201 && jsonResult?.success) {
         return {
           success: true,
           status: 'delivered',
-          message: result.message || 'Your message has been sent successfully.',
+          message: jsonResult.message || 'Your message has been sent and saved successfully.',
           timestamp: new Date().toISOString(),
         };
       }
 
-      // Backend exists but returned an error or 404 (endpoint not implemented yet)
-      if (response.status === 404) {
+      // 2. Validation Error (HTTP 400 Bad Request)
+      if (response.status === 400) {
         return {
           success: false,
-          status: 'unconnected',
+          status: 'error',
+          message: jsonResult?.message || 'Invalid form input. Please verify all fields.',
+          timestamp: new Date().toISOString(),
+          fieldErrors: jsonResult?.error?.fieldErrors,
+        };
+      }
+
+      // 3. Rate Limit Exceeded (HTTP 429)
+      if (response.status === 429) {
+        return {
+          success: false,
+          status: 'error',
           message:
-            'Backend API (/api/contact) is not yet connected (scheduled for a subsequent backend step). Your inputs have passed validation and are preserved.',
+            jsonResult?.message ||
+            'Too many message submissions from this device. Please wait 15 minutes before submitting again.',
           timestamp: new Date().toISOString(),
         };
       }
 
-      const errorText = await response.text();
+      // 4. Database Unavailable / Degraded (HTTP 503)
+      if (response.status === 503) {
+        return {
+          success: false,
+          status: 'error',
+          message:
+            jsonResult?.message ||
+            'Database service is temporarily unavailable. Your message could not be saved. Please reach out directly via email.',
+          timestamp: new Date().toISOString(),
+        };
+      }
+
+      // 5. Server or Fallback Error
       return {
         success: false,
         status: 'error',
-        message: errorText || `Submission failed with status ${response.status}`,
+        message:
+          jsonResult?.message ||
+          `Submission failed (${response.status}). Please try again or connect directly via email.`,
         timestamp: new Date().toISOString(),
       };
     } catch (err: unknown) {
       clearTimeout(timeoutId);
-      // Network failure / endpoint unavailable
+
+      // Connection timeout or network error (backend offline)
       return {
         success: false,
-        status: 'unconnected',
+        status: 'error',
         message:
-          'Backend API is currently offline or not yet connected. Form validation passed successfully and your message is preserved.',
+          'Unable to connect to the backend server. Please verify your connection or connect directly via email.',
         timestamp: new Date().toISOString(),
       };
     }
   }
 }
 
+export default ContactService;

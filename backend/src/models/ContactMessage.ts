@@ -59,3 +59,4 @@ export const ContactMessage: Model<IContactMessage> =
   mongoose.model<IContactMessage>('ContactMessage', contactMessageSchema);
 
 export default ContactMessage;
+
