@@ -12,6 +12,9 @@ export interface EnvironmentConfig {
   rateLimitMax: number;
   mongoUri?: string;
   databaseName: string;
+  resendApiKey?: string;
+  contactEmail: string;
+  emailFrom: string;
 }
 
 const parseCorsOrigins = (frontendUrl?: string, rawOrigins?: string): string[] => {
@@ -41,6 +44,9 @@ export const config: EnvironmentConfig = {
   rateLimitMax: parseInt(process.env.RATE_LIMIT_MAX || '100', 10), // 100 requests per window
   mongoUri: process.env.MONGODB_URI,
   databaseName: process.env.DATABASE_NAME || 'portfolio',
+  resendApiKey: process.env.RESEND_API_KEY?.trim() || undefined,
+  contactEmail: process.env.CONTACT_EMAIL?.trim() || 'pranavmathur0331@gmail.com',
+  emailFrom: process.env.EMAIL_FROM?.trim() || 'Portfolio <onboarding@resend.dev>',
 };
 
 export default config;

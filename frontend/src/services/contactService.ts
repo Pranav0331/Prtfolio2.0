@@ -123,6 +123,8 @@ export class ContactService {
           status: 'delivered',
           message: jsonResult.message || 'Your message has been sent and saved successfully.',
           timestamp: new Date().toISOString(),
+          emailDelivered: Boolean(jsonResult.data?.emailDelivered),
+          confirmationSent: Boolean(jsonResult.data?.confirmationSent),
         };
       }
 

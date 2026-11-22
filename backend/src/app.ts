@@ -65,9 +65,9 @@ const apiLimiter = rateLimit({
 
 app.use('/api', apiLimiter);
 
-// 5. Standard Body Parsers
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+// 5. Strict Request Payload Limits (Mitigate Denial-of-Service and oversized payloads)
+app.use(express.json({ limit: '50kb' }));
+app.use(express.urlencoded({ extended: true, limit: '50kb' }));
 
 // 6. Direct Root Health Check Alias
 app.use('/health', healthRoutes);

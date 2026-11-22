@@ -289,13 +289,60 @@ Defined in `backend/src/models/ContactMessage.ts`:
 
 ---
 
+## 📧 Resend Email Integration & Setup Guide
+
+The portfolio uses [Resend](https://resend.com) to provide automated email notifications when visitors submit messages through the macOS Contact application.
+
+### 1. Create a Resend Account
+1. Visit [Resend.com](https://resend.com) and create a free account.
+2. Sign in to your dashboard.
+
+### 2. Generate an API Key
+1. In the Resend Dashboard, navigate to **API Keys** (`https://resend.com/api-keys`).
+2. Click **Create API Key**.
+3. Name your key (e.g., `Portfolio-Production` or `Portfolio-Dev`) and choose **Full Access** or **Sending Access**.
+4. Copy the key (starts with `re_...`). **Never commit this key or share it in public channels.**
+
+### 3. Configure Sender & Domain (Development vs. Production)
+- **Local Development / Sandbox**:
+  - Resend provides a sandbox test domain `onboarding@resend.dev`.
+  - Set `EMAIL_FROM="Portfolio <onboarding@resend.dev>"`.
+  - *Note: While using `onboarding@resend.dev`, Resend permits delivery only to your verified account owner email address (`CONTACT_EMAIL`).*
+- **Production (Custom Domain)**:
+  - In Resend, go to **Domains** -> **Add Domain** (e.g. `yourdomain.com`).
+  - Add the DNS records (DKIM, SPF) provided by Resend to your domain registrar.
+  - Once verified, update `EMAIL_FROM="Pranav Mathur <contact@yourdomain.com>"`.
+  - With a verified domain, confirmation emails can be sent to any external recipient.
+
+### 4. Environment Variables Configuration
+Add the following to your `backend/.env` file:
+```env
+# Email Service Configuration
+RESEND_API_KEY=re_your_api_key_here
+CONTACT_EMAIL=your_email@example.com
+EMAIL_FROM="Portfolio <onboarding@resend.dev>"
+```
+
+On deployment platforms (e.g., **Render** / **Railway**):
+- Add `RESEND_API_KEY`, `CONTACT_EMAIL`, and `EMAIL_FROM` under Environment Variables.
+
+### 5. Resend Troubleshooting & Decoupled Architecture
+- **Graceful Degradation**: If `RESEND_API_KEY` is not set or empty, the backend logs that email dispatch is skipped and continues to save messages to MongoDB.
+- **Delivery Resilience**: Email delivery failures (e.g. invalid key, quota, or unverified recipient) will **never** cause the contact form to fail. The contact submission reports success as long as MongoDB safely persists the record.
+- **HTML Escaping**: All user-supplied inputs (`name`, `email`, `subject`, `message`) are strictly HTML-escaped before insertion into email templates to prevent XSS and tag injection.
+
+---
+
 ## 🔒 Security & Best Practices
 
 - **Strict TypeScript**: Both frontend and backend compile with strict type-checking enabled (`strict: true`, `noImplicitAny: true`, etc.).
-- **Zero Credential Exposure**: MongoDB connection strings and passwords are strictly read from environment variables and never logged or serialized in responses.
+- **Zero Credential Exposure**: MongoDB connection strings, Resend API keys, and sensitive tokens are strictly read from environment variables and never logged or serialized in responses.
+- **Strict Payload Limits**: Request body size is capped at `50kb` (`express.json({ limit: '50kb' })`) to prevent memory exhaustion and Denial-of-Service attacks.
+- **HTML Sanitization & Escaping**: All email templates pass dynamic inputs through entity escaping to block XSS and malicious HTML injections.
 - **Schema-level Bounds**: All input fields have strict minimum and maximum lengths to prevent oversized payload attacks.
 - **Security Headers (Helmet)**: Comprehensive CSP, frameguard, XSS protection, and referer policies.
 - **Dynamic CORS**: Driven by `FRONTEND_URL` and `CORS_ORIGIN` environment variables with origin validation and preflight handling.
-- **Rate Limiting**: Built-in protection against brute-force and spam with standard `RateLimit-*` headers.
-- **Request Logging**: Morgan HTTP logger for development tracing and production telemetry.
+- **Rate Limiting**: Built-in protection against brute-force and spam with standard `RateLimit-*` headers (max 5 contact submissions / 15 min per IP).
+- **Safe Error Masking**: In production environments, stack traces and internal errors are suppressed from API responses.
+- **Request Logging**: Morgan HTTP logger for development tracing and production telemetry (without sensitive payload logging).
 - **Graceful Shutdown**: Intercepts `SIGTERM` and `SIGINT` to close active HTTP connections and cleanly close Mongoose connections.

@@ -21,6 +21,8 @@ export interface ContactSubmissionResult {
   message: string;
   timestamp: string;
   fieldErrors?: ContactFormErrors;
+  emailDelivered?: boolean;
+  confirmationSent?: boolean;
 }
 
 export interface ContactLimits {
