@@ -127,7 +127,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, embedde
                 <h3 className="text-xl font-bold tracking-tight text-white">Pranav Mathur</h3>
                 <p className="text-xs text-neutral-400 mt-0.5">macOS-Inspired Developer Portfolio</p>
                 <span className="inline-block mt-2 rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-blue-400 ring-1 ring-blue-500/20">
-                  Version 2.0 (Step 03 Menu Bar)
+                  macOS Sonoma v2.0 • Portfolio OS
                 </span>
               </div>
 

@@ -15,6 +15,8 @@ interface ControlCenterProps {
   isOpen: boolean;
   onClose: () => void;
   state: ControlCenterState;
+  activeTrackTitle?: string;
+  isMusicPlaying?: boolean;
   onToggleTheme: () => void;
   onToggleWifi: () => void;
   onToggleBluetooth: () => void;
@@ -27,6 +29,8 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
   isOpen,
   onClose,
   state,
+  activeTrackTitle,
+  isMusicPlaying,
   onToggleTheme,
   onToggleWifi,
   onToggleBluetooth,
@@ -193,6 +197,14 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
               aria-label="Sound Volume"
               className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-white/20 accent-blue-500 focus:outline-none"
             />
+            {activeTrackTitle && (
+              <div className="mt-1.5 flex items-center justify-between text-[10px] text-neutral-400">
+                <span className="truncate">{activeTrackTitle}</span>
+                <span className={isMusicPlaying ? 'text-emerald-400 font-medium' : 'text-neutral-500'}>
+                  {isMusicPlaying ? 'Playing' : 'Paused'}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Disclaimer Footer Note */}

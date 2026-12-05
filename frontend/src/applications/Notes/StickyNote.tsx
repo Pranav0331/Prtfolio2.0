@@ -7,7 +7,7 @@ import {
   Copy,
   Clock,
 } from 'lucide-react';
-import { NOTE_COLORS } from '../../services/notesStorage';
+import { NOTE_COLORS, clampNotePosition } from '../../services/notesStorage';
 import { ColorPicker } from './ColorPicker';
 import type { StickyNoteProps } from '../../types/notes.types';
 
@@ -41,18 +41,9 @@ export const StickyNote: React.FC<StickyNoteProps> = ({
 
   const colorConfig = NOTE_COLORS[note.color] ?? NOTE_COLORS.yellow;
 
-  // Clamping helper to keep note within desktop boundaries
+  // Clamping helper to keep note within safe desktop canvas boundaries
   const clampPosition = useCallback((x: number, y: number) => {
-    // Menu bar height ~42px, dock ~80px padding
-    const minX = 8;
-    const minY = 8;
-    const maxX = typeof window !== 'undefined' ? Math.max(minX, window.innerWidth - 300) : 800;
-    const maxY = typeof window !== 'undefined' ? Math.max(minY, window.innerHeight - 320) : 600;
-
-    return {
-      x: Math.max(minX, Math.min(x, maxX)),
-      y: Math.max(minY, Math.min(y, maxY)),
-    };
+    return clampNotePosition(x, y);
   }, []);
 
   // Pointer drag implementation conforming to modern-web-guidance 'drag'

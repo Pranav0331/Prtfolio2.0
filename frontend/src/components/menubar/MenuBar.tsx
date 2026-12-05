@@ -6,6 +6,7 @@ import { MenuBarRight } from './MenuBarRight';
 import { ControlCenter } from './ControlCenter';
 import { AboutModal } from './AboutModal';
 import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
+import { useAudioPlayer } from '../../hooks/useAudioPlayer';
 import type {
   ActiveMenuId,
   ControlCenterState,
@@ -52,7 +53,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
         return {
           id: 'init-toast',
           title: "Let's Connect",
-          message: "Contact modal will launch in an upcoming step! In the meantime, connect via GitHub or LinkedIn.",
+          message: "Click Let's Connect or open Mail from the Dock to send a message.",
         };
       }
     }
@@ -70,69 +71,95 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     }
   }, [externalToast]);
 
+  const {
+    volume: audioVolume,
+    isMuted: audioMuted,
+    setVolume: setAudioVolume,
+    toggleMute: toggleAudioMute,
+    currentTrack,
+    isPlaying,
+  } = useAudioPlayer();
+
   // Initialize theme from localStorage
-  const [controlCenterState, setControlCenterState] = useState<ControlCenterState>(() => {
-    const savedTheme = (localStorage.getItem('portfolio-theme') as 'dark' | 'light') || 'dark';
-    return {
-      theme: savedTheme,
-      wifi: true,
-      bluetooth: true,
-      displayBrightness: 100,
-      soundVolume: 80,
-      isMuted: false,
-    };
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    return (localStorage.getItem('portfolio-theme') as 'dark' | 'light') || 'dark';
   });
+  const [wifi, setWifi] = useState<boolean>(true);
+  const [bluetooth, setBluetooth] = useState<boolean>(true);
+  const [displayBrightness, setDisplayBrightness] = useState<number>(100);
+
+  const controlCenterState: ControlCenterState = {
+    theme,
+    wifi,
+    bluetooth,
+    displayBrightness,
+    soundVolume: Math.round(audioVolume * 100),
+    isMuted: audioMuted,
+  };
 
   // Apply theme class to document element on mount & update
   useEffect(() => {
-    if (controlCenterState.theme === 'dark') {
+    if (theme === 'dark') {
       document.documentElement.classList.add('dark');
       document.documentElement.classList.remove('light');
     } else {
       document.documentElement.classList.add('light');
       document.documentElement.classList.remove('dark');
     }
-    localStorage.setItem('portfolio-theme', controlCenterState.theme);
-  }, [controlCenterState.theme]);
+    localStorage.setItem('portfolio-theme', theme);
+  }, [theme]);
+
+  // Global keyboard shortcut for Keyboard Shortcuts modal (Cmd/Ctrl + /)
+  useEffect(() => {
+    const handleGlobalShortcuts = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+      ) {
+        return;
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key === '/') {
+        e.preventDefault();
+        setActiveModal((prev) => (prev === 'shortcuts' ? null : 'shortcuts'));
+      }
+    };
+    window.addEventListener('keydown', handleGlobalShortcuts);
+    return () => window.removeEventListener('keydown', handleGlobalShortcuts);
+  }, []);
 
   // Toggle Theme action
   const handleToggleTheme = () => {
-    setControlCenterState((prev) => ({
-      ...prev,
-      theme: prev.theme === 'dark' ? 'light' : 'dark',
-    }));
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   // Toggle Wi-Fi
   const handleToggleWifi = () => {
-    setControlCenterState((prev) => ({ ...prev, wifi: !prev.wifi }));
+    setWifi((prev) => !prev);
   };
 
   // Toggle Bluetooth
   const handleToggleBluetooth = () => {
-    setControlCenterState((prev) => ({ ...prev, bluetooth: !prev.bluetooth }));
+    setBluetooth((prev) => !prev);
   };
 
   // Adjust display brightness
   const handleBrightnessChange = (value: number) => {
-    setControlCenterState((prev) => ({ ...prev, displayBrightness: value }));
+    setDisplayBrightness(value);
     if (onBrightnessChange) {
       onBrightnessChange(value);
     }
   };
 
-  // Adjust sound volume
+  // Adjust sound volume (wired directly to shared MusicContext)
   const handleVolumeChange = (value: number) => {
-    setControlCenterState((prev) => ({
-      ...prev,
-      soundVolume: value,
-      isMuted: value === 0,
-    }));
+    const normalized = Math.max(0, Math.min(1, value / 100));
+    setAudioVolume(normalized);
   };
 
-  // Toggle sound mute
+  // Toggle sound mute (wired directly to shared MusicContext)
   const handleToggleMute = () => {
-    setControlCenterState((prev) => ({ ...prev, isMuted: !prev.isMuted }));
+    toggleAudioMute();
   };
 
   // Show Toast
@@ -194,6 +221,8 @@ export const MenuBar: React.FC<MenuBarProps> = ({
         isOpen={isControlCenterOpen}
         onClose={() => setIsControlCenterOpen(false)}
         state={controlCenterState}
+        activeTrackTitle={currentTrack?.title}
+        isMusicPlaying={isPlaying}
         onToggleTheme={handleToggleTheme}
         onToggleWifi={handleToggleWifi}
         onToggleBluetooth={handleToggleBluetooth}

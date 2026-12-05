@@ -6,11 +6,14 @@ import {
   Command,
   Info,
   Minimize,
+  RotateCcw,
   XCircle,
   Laptop,
 } from 'lucide-react';
 import { MenuDropdown } from './MenuDropdown';
+import { useWindowManager } from '../../hooks/useWindowManager';
 import type { ActiveMenuId, DropdownItem } from './menubar.types';
+import type { AppId } from '../../types/window.types';
 
 interface MenuBarLeftProps {
   activeMenu: ActiveMenuId;
@@ -28,6 +31,17 @@ export const MenuBarLeft: React.FC<MenuBarLeftProps> = ({
   onShowToast,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const {
+    activeAppIds,
+    activeWindowId,
+    minimizedAppIds,
+    openWindow,
+    closeWindow,
+    minimizeWindow,
+    restoreWindow,
+    isWindowOpen,
+    isWindowMinimized,
+  } = useWindowManager();
 
   // Close menus when clicking outside
   useEffect(() => {
@@ -64,17 +78,39 @@ export const MenuBarLeft: React.FC<MenuBarLeftProps> = ({
   };
 
   // Menu Items Definition
+  const handleNewWindow = () => {
+    const candidateApps: AppId[] = ['about', 'projects', 'skills', 'experience', 'terminal', 'contact'];
+    const nextClosed = candidateApps.find((id) => !isWindowOpen(id));
+    openWindow(nextClosed || 'about');
+  };
+
+  const handleMinimizeAll = () => {
+    const visibleOpen = activeAppIds.filter((id) => !isWindowMinimized(id));
+    if (visibleOpen.length === 0) {
+      onShowToast('Window Manager', 'No active windows to minimize.');
+      return;
+    }
+    visibleOpen.forEach((id) => minimizeWindow(id));
+  };
+
   const fileItems: DropdownItem[] = [
     {
       id: 'new-window',
       label: 'New Window',
-      shortcut: '⌘N',
       icon: <PlusSquare className="h-3.5 w-3.5" />,
-      action: () => {
-        onShowToast('New Window', 'Window management will be enabled in Step 10.');
-      },
+      action: handleNewWindow,
     },
     { id: 'div-file-1', label: '', divider: true },
+    {
+      id: 'close-window',
+      label: 'Close Active Window',
+      shortcut: '⌘W',
+      disabled: !activeWindowId,
+      icon: <XCircle className="h-3.5 w-3.5" />,
+      action: () => {
+        if (activeWindowId) closeWindow(activeWindowId);
+      },
+    },
     {
       id: 'close-menu',
       label: 'Close Menu',
@@ -87,7 +123,7 @@ export const MenuBarLeft: React.FC<MenuBarLeftProps> = ({
     {
       id: 'toggle-fullscreen',
       label: 'Toggle Fullscreen',
-      shortcut: '⌘F',
+      shortcut: 'F11',
       icon: <Maximize2 className="h-3.5 w-3.5" />,
       action: handleToggleFullscreen,
     },
@@ -103,11 +139,32 @@ export const MenuBarLeft: React.FC<MenuBarLeftProps> = ({
   const windowItems: DropdownItem[] = [
     {
       id: 'minimize-all',
-      label: 'Minimize All',
+      label: 'Minimize All Windows',
       shortcut: '⌘M',
+      disabled: activeAppIds.filter((id) => !isWindowMinimized(id)).length === 0,
       icon: <Minimize className="h-3.5 w-3.5" />,
+      action: handleMinimizeAll,
+    },
+    {
+      id: 'restore-minimized',
+      label: 'Restore Minimized',
+      shortcut: '⇧⌘M',
+      disabled: minimizedAppIds.length === 0,
+      icon: <RotateCcw className="h-3.5 w-3.5" />,
       action: () => {
-        onShowToast('Minimize All', 'Active windows minimized. Window manager active in Step 10.');
+        const lastMin = minimizedAppIds[minimizedAppIds.length - 1];
+        if (lastMin) restoreWindow(lastMin);
+      },
+    },
+    { id: 'div-window-1', label: '', divider: true },
+    {
+      id: 'close-active-window',
+      label: 'Close Active Window',
+      shortcut: '⌘W',
+      disabled: !activeWindowId,
+      icon: <XCircle className="h-3.5 w-3.5" />,
+      action: () => {
+        if (activeWindowId) closeWindow(activeWindowId);
       },
     },
   ];
@@ -185,9 +242,9 @@ export const MenuBarLeft: React.FC<MenuBarLeftProps> = ({
             { id: 'apple-div-1', label: '', divider: true },
             {
               id: 'system-settings',
-              label: 'System Preferences...',
+              label: 'System Preferences (Coming Soon)',
+              disabled: true,
               icon: <Laptop className="h-3.5 w-3.5" />,
-              action: () => onShowToast('System Preferences', 'Available in Step 10 (System Settings App).'),
             },
             {
               id: 'restart-portfolio',

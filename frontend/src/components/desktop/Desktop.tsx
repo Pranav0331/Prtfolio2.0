@@ -11,6 +11,7 @@ import { MusicWidget } from '../../applications/Music';
 import { NotesWidget, StickyNote } from '../../applications/Notes';
 import { MusicProvider } from '../../hooks/useAudioPlayer';
 import { useStickyNotes } from '../../hooks/useStickyNotes';
+import { NotesProvider } from '../../context/NotesContext';
 import { WindowProvider } from '../../context/WindowContext';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import { WindowManager } from '../window-manager';
@@ -53,7 +54,7 @@ const DesktopInner: React.FC<DesktopProps> = ({
         return {
           id: 'init-toast',
           title: "Let's Connect",
-          message: "Contact modal will launch in an upcoming step! In the meantime, connect via GitHub or LinkedIn.",
+          message: "Click Let's Connect or open Mail from the Dock to send a message.",
         };
       }
     }
@@ -125,18 +126,18 @@ const DesktopInner: React.FC<DesktopProps> = ({
 
       {/* 3. Interactive Desktop Canvas with Reserved Menu Bar & Dock Navigation Boundaries */}
       <DesktopCanvas onCanvasClick={onDesktopClick}>
-        <div className="flex flex-col items-start gap-4 p-0.5 sm:p-2">
+        <div className="flex flex-col items-start gap-4 w-full min-w-0 p-0.5 sm:p-2">
           {/* Top Row: Profile Widget & AI Assistant Widget & Music Widget */}
-          <div className="flex flex-col lg:flex-row items-start gap-4 w-full">
+          <div className="flex flex-col lg:flex-row items-start gap-4 w-full min-w-0">
             <ProfileWidget onConnect={handleConnect} />
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start gap-4">
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start gap-4 w-full lg:w-auto min-w-0">
               <AIAssistantWidget onOpenLab={() => openWindow('aiLab')} />
               <MusicWidget onExpandPlayer={() => openWindow('music')} />
             </div>
           </div>
 
           {/* Row 2: Featured Projects Widget & Sticky Notes Launcher Widget */}
-          <div className="flex flex-col xl:flex-row items-start gap-4 w-full">
+          <div className="flex flex-col xl:flex-row items-start gap-4 w-full min-w-0">
             <ProjectsWidget
               onViewAllProjects={() => openWindow('projects')}
               onSelectProject={() => openWindow('projects')}
@@ -184,7 +185,9 @@ export const Desktop: React.FC<DesktopProps> = (props) => {
   return (
     <WindowProvider>
       <MusicProvider>
-        <DesktopInner {...props} />
+        <NotesProvider>
+          <DesktopInner {...props} />
+        </NotesProvider>
       </MusicProvider>
     </WindowProvider>
   );

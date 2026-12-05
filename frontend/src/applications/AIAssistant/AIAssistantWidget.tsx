@@ -21,7 +21,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
         y: -3,
         transition: { duration: 0.2, ease: 'easeOut' },
       }}
-      className={`group relative flex flex-col items-center justify-between w-[215px] h-[215px] rounded-[22px] border border-white/20 bg-gradient-to-b from-[#181a32]/85 via-[#121426]/90 to-[#0e1022]/95 p-3.5 shadow-2xl shadow-indigo-950/40 backdrop-blur-2xl ring-1 ring-white/10 select-none overflow-hidden ${className}`}
+      className={`group relative flex flex-col items-center justify-between w-full sm:w-[215px] h-[215px] rounded-[22px] border border-white/20 bg-gradient-to-b from-[#181a32]/85 via-[#121426]/90 to-[#0e1022]/95 p-3.5 shadow-2xl shadow-indigo-950/40 backdrop-blur-2xl ring-1 ring-white/10 select-none overflow-hidden ${className}`}
       aria-label="AI Assistant Desktop Widget"
     >
       {/* Background ambient lighting */}

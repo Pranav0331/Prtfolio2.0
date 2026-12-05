@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Pranav - Full-Stack Developer & Software Engineer Portfolio inspired by macOS." />
     <title>Pranav | Developer Portfolio</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('portfolio-theme') || 'dark';
+          document.documentElement.classList.add(t === 'light' ? 'light' : 'dark');
+          document.documentElement.classList.remove(t === 'light' ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
   <body class="bg-black text-white antialiased select-none overflow-hidden h-full w-full">
     <div id="root" class="h-full w-full"></div>

@@ -46,7 +46,7 @@ export const ProjectsWidget: React.FC<ProjectsWidgetProps> = ({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -3, transition: { duration: 0.2, ease: 'easeOut' } }}
-      className={`group relative w-full max-w-[820px] rounded-[22px] border border-white/70 bg-white/95 text-slate-800 shadow-2xl shadow-slate-950/25 backdrop-blur-2xl ring-1 ring-black/[0.08] transition-shadow duration-300 hover:shadow-indigo-950/35 overflow-hidden select-none p-4 sm:p-5 ${className}`}
+      className={`group relative w-full min-w-0 max-w-[820px] rounded-[22px] border border-white/70 bg-white/95 text-slate-800 shadow-2xl shadow-slate-950/25 backdrop-blur-2xl ring-1 ring-black/[0.08] transition-shadow duration-300 hover:shadow-indigo-950/35 overflow-hidden select-none p-4 sm:p-5 ${className}`}
       aria-label="Featured Projects Desktop Widget"
     >
       {/* 1. Header with Title & Action */}
@@ -79,7 +79,7 @@ export const ProjectsWidget: React.FC<ProjectsWidgetProps> = ({
       </div>
 
       {/* 2. Featured Project Previews Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 min-w-0">
         {featuredProjects.map((project: Project) => {
           const isError = imageErrors[project.id];
 
@@ -96,7 +96,7 @@ export const ProjectsWidget: React.FC<ProjectsWidgetProps> = ({
                 }
               }}
               whileHover={{ y: -2 }}
-              className="group/card flex flex-col justify-between rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-slate-50 hover:border-slate-300 p-3 shadow-2xs transition-all cursor-pointer"
+              className="group/card min-w-0 flex flex-col justify-between rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-slate-50 hover:border-slate-300 p-3 shadow-2xs transition-all cursor-pointer overflow-hidden"
             >
               <div>
                 {/* Visual Thumbnail */}

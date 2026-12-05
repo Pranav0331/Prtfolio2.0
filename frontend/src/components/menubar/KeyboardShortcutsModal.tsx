@@ -8,11 +8,12 @@ interface KeyboardShortcutsModalProps {
 }
 
 const SHORTCUTS = [
-  { key: '⌘ + F / F11', description: 'Toggle Fullscreen Mode' },
-  { key: '⌘ + R', description: 'Refresh Desktop Environment' },
-  { key: 'Esc', description: 'Dismiss Active Menus & Popovers' },
-  { key: '⌘ + K', description: 'Spotlight Search (Step 10)' },
-  { key: '⌘ + M', description: 'Minimize Active Windows (Step 10)' },
+  { key: '⌘ + M', description: 'Minimize Active Window' },
+  { key: '⌘ + ⇧ + M', description: 'Restore Last Minimized Window' },
+  { key: '⌘ + ⇧ + F', description: 'Maximize / Restore Active Window' },
+  { key: '⌘ + W', description: 'Close Active Window' },
+  { key: '⌘ + /', description: 'Toggle Keyboard Shortcuts' },
+  { key: 'Esc', description: 'Dismiss Active Window / Menu' },
 ];
 
 export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({

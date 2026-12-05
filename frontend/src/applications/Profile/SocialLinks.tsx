@@ -89,6 +89,8 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ links, className = '' 
           );
         }
 
+        const isSelfLink = link.url === '#';
+
         return (
           <div
             key={link.id}
@@ -101,8 +103,15 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ links, className = '' 
           >
             <motion.a
               href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={isSelfLink ? undefined : '_blank'}
+              rel={isSelfLink ? undefined : 'noopener noreferrer'}
+              onClick={
+                isSelfLink
+                  ? (e) => {
+                      e.preventDefault();
+                    }
+                  : undefined
+              }
               aria-label={link.name}
               whileHover={{ scale: 1.08, y: -1 }}
               whileTap={{ scale: 0.94 }}
