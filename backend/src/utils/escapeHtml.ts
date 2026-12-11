@@ -33,3 +33,4 @@ export const formatMultilineText = (str: string | undefined | null): string => {
 };
 
 export default { escapeHtml, formatMultilineText };
+

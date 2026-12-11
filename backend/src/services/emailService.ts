@@ -47,6 +47,13 @@ export class EmailService {
   }
 
   /**
+   * Strips CR/LF characters from single-line email headers to prevent SMTP/header injection.
+   */
+  private static sanitizeHeader(value: string): string {
+    return value.replace(/[\r\n]+/g, ' ').trim();
+  }
+
+  /**
    * Formats a Date object into human-readable UTC & local string.
    */
   private static formatTimestamp(date: Date = new Date()): string {
@@ -82,14 +89,18 @@ export class EmailService {
       formattedDate,
     });
 
+    const safeHeaderSubject = this.sanitizeHeader(payload.subject);
+    const safeHeaderName = this.sanitizeHeader(payload.name);
+    const safeReplyTo = this.sanitizeHeader(payload.email);
+
     try {
-      logger.info(`Attempting to dispatch owner notification to [${config.contactEmail}] for message from [${payload.email}]...`);
+      logger.info(`Attempting to dispatch owner notification to [${config.contactEmail}] for message from [${safeReplyTo}]...`);
 
       const { data, error } = await client.emails.send({
         from: config.emailFrom,
         to: config.contactEmail,
-        replyTo: payload.email,
-        subject: `New Message: [${payload.subject}] from ${payload.name}`,
+        replyTo: safeReplyTo,
+        subject: `New Message: [${safeHeaderSubject}] from ${safeHeaderName}`,
         html,
       });
 
@@ -135,13 +146,16 @@ export class EmailService {
       portfolioUrl: config.frontendUrl,
     });
 
+    const safeRecipient = this.sanitizeHeader(payload.email);
+    const safeHeaderSubject = this.sanitizeHeader(payload.subject);
+
     try {
-      logger.info(`Attempting to dispatch confirmation receipt to [${payload.email}]...`);
+      logger.info(`Attempting to dispatch confirmation receipt to [${safeRecipient}]...`);
 
       const { data, error } = await client.emails.send({
         from: config.emailFrom,
-        to: payload.email,
-        subject: `Message Received: ${payload.subject}`,
+        to: safeRecipient,
+        subject: `Message Received: ${safeHeaderSubject}`,
         html,
       });
 
@@ -186,3 +200,4 @@ export class EmailService {
 }
 
 export default EmailService;
+

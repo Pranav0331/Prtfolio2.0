@@ -143,12 +143,12 @@ pranav-portfolio/
 
 4. Configure the environment variables in `backend/.env`:
    ```env
-   PORT=5000
+   PORT=5001
    NODE_ENV=development
    FRONTEND_URL=http://localhost:5173
    CORS_ORIGIN=http://localhost:5173
-   MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<database>?retryWrites=true&w=majority
-   DATABASE_NAME=portfolio
+   MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/portfolio_v2?retryWrites=true&w=majority
+   DATABASE_NAME=portfolio_v2
    ```
 
 5. Available Backend Scripts:
@@ -156,12 +156,13 @@ pranav-portfolio/
    - `npm run build`: Compiles TypeScript strictly into the `dist/` directory.
    - `npm start`: Executes the compiled production server (`node dist/server.js`).
    - `npm run test:db`: Runs the database connection and schema validation test suite.
+   - `npm run test:email`: Runs the Resend email template, XSS escaping, and decoupled delivery test suite.
 
 6. Start the backend development server:
    ```bash
    npm run dev
    ```
-   The backend server will run on: `http://localhost:5000` (or `PORT` specified in `.env`).
+   The backend server will run on: `http://localhost:5001` (or `PORT` specified in `.env`).
 
 ---
 
@@ -303,16 +304,16 @@ The portfolio uses [Resend](https://resend.com) to provide automated email notif
 3. Name your key (e.g., `Portfolio-Production` or `Portfolio-Dev`) and choose **Full Access** or **Sending Access**.
 4. Copy the key (starts with `re_...`). **Never commit this key or share it in public channels.**
 
-### 3. Configure Sender & Domain (Development vs. Production)
-- **Local Development / Sandbox**:
-  - Resend provides a sandbox test domain `onboarding@resend.dev`.
+### 3. Configure Sender & Domain (Development Sandbox vs. Production)
+- **Local Development / Testing Sandbox (Current Limitation):**
+  - Resend provides a testing sender address `onboarding@resend.dev`.
   - Set `EMAIL_FROM="Portfolio <onboarding@resend.dev>"`.
-  - *Note: While using `onboarding@resend.dev`, Resend permits delivery only to your verified account owner email address (`CONTACT_EMAIL`).*
-- **Production (Custom Domain)**:
-  - In Resend, go to **Domains** -> **Add Domain** (e.g. `yourdomain.com`).
-  - Add the DNS records (DKIM, SPF) provided by Resend to your domain registrar.
-  - Once verified, update `EMAIL_FROM="Pranav Mathur <contact@yourdomain.com>"`.
-  - With a verified domain, confirmation emails can be sent to any external recipient.
+  - **Important Sandbox Limitation:** While using `onboarding@resend.dev` (unverified custom domain), Resend **only delivers to the email address registered on your Resend account** (`CONTACT_EMAIL`). External visitor confirmation emails (`sendSenderConfirmation`) are rejected by Resend's sandbox policy and safely deferred (`confirmationSent: false` in the `201 Created` response) without interrupting MongoDB persistence or owner notifications.
+- **Production (Custom Domain Requirement):**
+  - To send owner notifications to any email **and** enable automated confirmation receipts for external visitors:
+    1. In Resend, go to **Domains** $\rightarrow$ **Add Domain** (e.g. `yourdomain.com`).
+    2. Add the required DNS records (**DKIM**, **SPF**) at your domain registrar and wait for verification.
+    3. Update `EMAIL_FROM="Pranav Mathur <contact@yourdomain.com>"` in `backend/.env` and your production host (Render).
 
 ### 4. Environment Variables Configuration
 Add the following to your `backend/.env` file:

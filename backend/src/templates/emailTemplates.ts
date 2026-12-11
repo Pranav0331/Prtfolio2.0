@@ -390,3 +390,4 @@ export const renderSenderConfirmationTemplate = (params: SenderConfirmationParam
 </body>
 </html>`;
 };
+
