@@ -42,8 +42,8 @@ export const config: EnvironmentConfig = {
   corsOrigins: parseCorsOrigins(process.env.FRONTEND_URL, process.env.CORS_ORIGIN),
   rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000', 10), // 15 minutes
   rateLimitMax: parseInt(process.env.RATE_LIMIT_MAX || '100', 10), // 100 requests per window
-  mongoUri: process.env.MONGODB_URI,
-  databaseName: process.env.DATABASE_NAME || 'portfolio',
+  mongoUri: process.env.MONGODB_URI?.trim() || undefined,
+  databaseName: process.env.DATABASE_NAME?.trim() || 'portfolio',
   resendApiKey: process.env.RESEND_API_KEY?.trim() || undefined,
   contactEmail: process.env.CONTACT_EMAIL?.trim() || 'pranavmathur0331@gmail.com',
   emailFrom: process.env.EMAIL_FROM?.trim() || 'Portfolio <onboarding@resend.dev>',
