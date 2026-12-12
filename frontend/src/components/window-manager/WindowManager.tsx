@@ -3,12 +3,14 @@ import { useWindowManager } from '../../hooks/useWindowManager';
 import { ApplicationWindow } from './ApplicationWindow';
 import { WindowSnapPreview } from './WindowSnapPreview';
 import { APP_REGISTRY } from './window.registry';
+import { PROJECTS_DATA } from '../../data/projects';
 import type { AppId } from '../../types/window.types';
 
 export const WindowManager: React.FC = () => {
   const {
     windows,
     activeWindowId,
+    activeCaseStudyId,
     snapPreview,
     focusWindow,
     closeWindow,
@@ -34,6 +36,10 @@ export const WindowManager: React.FC = () => {
         if (!registration || !state) return null;
 
         const isFocused = activeWindowId === id && !state.isMinimized;
+        const activeCaseStudyProject =
+          id === 'projects' && activeCaseStudyId
+            ? PROJECTS_DATA.find((p) => p.id === activeCaseStudyId) ?? null
+            : null;
 
         return (
           <ApplicationWindow
@@ -41,6 +47,13 @@ export const WindowManager: React.FC = () => {
             registration={registration}
             state={state}
             isFocused={isFocused}
+            titleOverride={activeCaseStudyProject?.name}
+            subtitleOverride={
+              activeCaseStudyProject
+                ? `${activeCaseStudyProject.category} • Case Study`
+                : undefined
+            }
+            themeVariant={activeCaseStudyProject ? 'editorial' : 'default'}
             onFocus={() => focusWindow(id)}
             onClose={() => closeWindow(id)}
             onMinimize={() => minimizeWindow(id)}

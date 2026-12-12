@@ -63,14 +63,14 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
       if (params.get('achievements') === 'true' || params.get('app') === 'achievements') initialOpenApps.push('achievements');
       if (params.get('resume') === 'true' || params.get('app') === 'resume') initialOpenApps.push('resume');
       if (params.get('contact') === 'true' || params.get('app') === 'contact') initialOpenApps.push('contact');
-      if (params.get('projects') === 'true') initialOpenApps.push('projects');
+      if (params.get('projects') === 'true' || params.get('project')) initialOpenApps.push('projects');
       if (params.get('aiLab')) initialOpenApps.push('aiLab');
       if (params.get('notes') === 'true') initialOpenApps.push('notes');
       if (params.get('terminal') === 'true') initialOpenApps.push('terminal');
       if (params.get('finder') === 'true') initialOpenApps.push('about');
     }
 
-    const maxParam = params.get('maximized');
+    const maxParam = params.get('maximized') || (params.get('project') ? 'projects' : null);
     if (maxParam) {
       initialMaximizedApp = maxParam as AppId;
       if (!initialOpenApps.includes(initialMaximizedApp)) {
@@ -138,7 +138,7 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       if (params.get('achievements') === 'true' || params.get('app') === 'achievements') return 'achievements';
       if (params.get('resume') === 'true' || params.get('app') === 'resume') return 'resume';
       if (params.get('contact') === 'true' || params.get('app') === 'contact') return 'contact';
-      if (params.get('projects') === 'true') return 'projects';
+      if (params.get('projects') === 'true' || params.get('project')) return 'projects';
       if (params.get('aiLab')) return 'aiLab';
       if (params.get('notes') === 'true') return 'notes';
       if (params.get('terminal') === 'true') return 'terminal';
@@ -146,10 +146,21 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     }
     return null;
   });
+  const [activeCaseStudyId, setActiveCaseStudyId] = useState<string | null>(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('project');
+    }
+    return null;
+  });
   const [snapPreview, setSnapPreview] = useState<SnapPreviewState | null>(null);
 
   const topZIndexRef = useRef<number>(BASE_Z_INDEX + 2);
   const cascadeOffsetRef = useRef<number>(0);
+  const preCaseStudyBoundsRef = useRef<{
+    position: WindowPosition;
+    size: WindowSize;
+    isMaximized: boolean;
+  } | null>(null);
 
   // Compute active & minimized app IDs
   const activeAppIds = useMemo<AppId[]>(() => {
@@ -254,6 +265,10 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
 
   // Close a window
   const closeWindow = useCallback((id: AppId) => {
+    if (id === 'projects') {
+      setActiveCaseStudyId(null);
+      preCaseStudyBoundsRef.current = null;
+    }
     setWindows((prev) => {
       const current = prev[id];
       if (!current || !current.isOpen) return prev;
@@ -358,6 +373,99 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     });
 
     focusWindow(id);
+  }, [focusWindow]);
+
+  // Open a project in full-screen Case Study mode inside the 'projects' window
+  const openProjectCaseStudy = useCallback((projectId: string) => {
+    topZIndexRef.current += 1;
+    const nextZ = topZIndexRef.current;
+
+    const vpW = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const vpH = typeof window !== 'undefined' ? window.innerHeight : 800;
+    const availW = Math.max(340, vpW - DESKTOP_MARGIN * 2);
+    const availH = Math.max(300, vpH - MENU_BAR_HEIGHT - DOCK_RESERVED_HEIGHT - 12);
+
+    setWindows((prev) => {
+      const current = prev.projects;
+      if (!current) return prev;
+
+      if (!preCaseStudyBoundsRef.current) {
+        if (current.isOpen) {
+          preCaseStudyBoundsRef.current = {
+            position: current.isMaximized && current.prevBounds ? current.prevBounds.position : { ...current.position },
+            size: current.isMaximized && current.prevBounds ? current.prevBounds.size : { ...current.size },
+            isMaximized: current.isMaximized,
+          };
+        } else {
+          const cfg = DEFAULT_WINDOW_CONFIGS.projects;
+          const centerX = Math.max(DESKTOP_MARGIN, Math.round((vpW - Math.min(cfg.defaultWidth, availW)) / 2));
+          const centerY = Math.max(MENU_BAR_HEIGHT + 10, Math.round(MENU_BAR_HEIGHT + (availH - Math.min(cfg.defaultHeight, availH)) / 2));
+          preCaseStudyBoundsRef.current = {
+            position: { x: centerX, y: centerY },
+            size: { width: cfg.defaultWidth, height: cfg.defaultHeight },
+            isMaximized: false,
+          };
+        }
+      }
+
+      return {
+        ...prev,
+        projects: {
+          ...current,
+          isOpen: true,
+          isMinimized: false,
+          isMaximized: true,
+          prevBounds: preCaseStudyBoundsRef.current
+            ? { position: preCaseStudyBoundsRef.current.position, size: preCaseStudyBoundsRef.current.size }
+            : current.prevBounds,
+          position: { x: DESKTOP_MARGIN, y: MENU_BAR_HEIGHT + 6 },
+          size: { width: availW, height: availH },
+          zIndex: nextZ,
+        },
+      };
+    });
+
+    setActiveCaseStudyId(projectId);
+    setActiveWindowId('projects');
+  }, []);
+
+  // Return from full-screen Case Study back to Projects Explorer
+  const closeProjectCaseStudy = useCallback(() => {
+    setActiveCaseStudyId(null);
+    const saved = preCaseStudyBoundsRef.current;
+    preCaseStudyBoundsRef.current = null;
+
+    setWindows((prev) => {
+      const current = prev.projects;
+      if (!current || !current.isOpen) return prev;
+
+      if (!saved) {
+        return {
+          ...prev,
+          projects: {
+            ...current,
+            isMaximized: false,
+          },
+        };
+      }
+
+      const vpW = typeof window !== 'undefined' ? window.innerWidth : 1280;
+      const vpH = typeof window !== 'undefined' ? window.innerHeight : 800;
+      const availW = Math.max(340, vpW - DESKTOP_MARGIN * 2);
+      const availH = Math.max(300, vpH - MENU_BAR_HEIGHT - DOCK_RESERVED_HEIGHT - 12);
+
+      return {
+        ...prev,
+        projects: {
+          ...current,
+          isMaximized: saved.isMaximized,
+          position: saved.isMaximized ? { x: DESKTOP_MARGIN, y: MENU_BAR_HEIGHT + 6 } : saved.position,
+          size: saved.isMaximized ? { width: availW, height: availH } : saved.size,
+        },
+      };
+    });
+
+    focusWindow('projects');
   }, [focusWindow]);
 
   // Toggle window from Dock or shortcuts
@@ -524,8 +632,12 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
         return;
       }
 
-      // Escape: Close active window
-      if (e.key === 'Escape') {
+      // Escape: Return from active project case study first, otherwise close active window
+      if (e.key === 'Escape' && !e.defaultPrevented) {
+        if (activeWindowId === 'projects' && activeCaseStudyId) {
+          closeProjectCaseStudy();
+          return;
+        }
         if (activeWindowId) {
           closeWindow(activeWindowId);
         }
@@ -536,8 +648,10 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [
     activeWindowId,
+    activeCaseStudyId,
     minimizedAppIds,
     closeWindow,
+    closeProjectCaseStudy,
     minimizeWindow,
     restoreWindow,
     maximizeWindow,
@@ -549,6 +663,7 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       activeWindowId,
       activeAppIds,
       minimizedAppIds,
+      activeCaseStudyId,
       snapPreview,
       openWindow,
       closeWindow,
@@ -557,6 +672,8 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       restoreWindow,
       focusWindow,
       toggleWindow,
+      openProjectCaseStudy,
+      closeProjectCaseStudy,
       updateWindowPosition,
       updateWindowSize,
       setSnapPreview,
@@ -570,6 +687,7 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       activeWindowId,
       activeAppIds,
       minimizedAppIds,
+      activeCaseStudyId,
       snapPreview,
       openWindow,
       closeWindow,
@@ -578,6 +696,8 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       restoreWindow,
       focusWindow,
       toggleWindow,
+      openProjectCaseStudy,
+      closeProjectCaseStudy,
       updateWindowPosition,
       updateWindowSize,
       setSnapPreview,

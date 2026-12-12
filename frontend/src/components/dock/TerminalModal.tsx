@@ -80,7 +80,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
           output = '1. TaskFlow — Full stack task management with JWT auth\n2. AIFlow Enterprise OS — Multi-tenant workflow platform\n3. Sentiment Analysis eConsultation — SIH NLP platform\n4. Aftershock — AI-assisted incident investigation';
           break;
         case 'contact':
-          output = 'Email: Contact widget on desktop | GitHub: github.com/Pranav0331 | LinkedIn: linkedin.com/in/pranav-mathur';
+          output = 'GitHub: https://github.com/Pranav0331 | LinkedIn: https://www.linkedin.com/in/pranavmathur31/ | LeetCode: https://leetcode.com/u/Pranavv31/';
           break;
         case 'whoami':
           output = 'guest@pranav-portfolio-macos';

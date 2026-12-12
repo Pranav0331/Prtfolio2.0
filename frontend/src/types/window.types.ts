@@ -80,6 +80,7 @@ export interface WindowContextType {
   activeWindowId: AppId | null;
   activeAppIds: AppId[];
   minimizedAppIds: AppId[];
+  activeCaseStudyId: string | null;
   snapPreview: SnapPreviewState | null;
   openWindow: (id: AppId, options?: { focus?: boolean; position?: WindowPosition }) => void;
   closeWindow: (id: AppId) => void;
@@ -88,6 +89,8 @@ export interface WindowContextType {
   restoreWindow: (id: AppId) => void;
   focusWindow: (id: AppId) => void;
   toggleWindow: (id: AppId) => void;
+  openProjectCaseStudy: (projectId: string) => void;
+  closeProjectCaseStudy: () => void;
   updateWindowPosition: (id: AppId, pos: WindowPosition) => void;
   updateWindowSize: (id: AppId, size: WindowSize) => void;
   setSnapPreview: (preview: SnapPreviewState | null) => void;

@@ -12,11 +12,13 @@ import {
   PanelLeft,
   FileText,
   Scan,
+  ExternalLink,
 } from 'lucide-react';
 import type { ViewerZoomMode } from '../../types/resume.types';
 
 interface ResumeToolbarProps {
   fileName: string;
+  fileUrl?: string;
   currentPage: number;
   numPages: number;
   scale: number;
@@ -37,6 +39,7 @@ interface ResumeToolbarProps {
 
 export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
   fileName,
+  fileUrl,
   currentPage,
   numPages,
   scale,
@@ -185,6 +188,31 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
             {isFullscreen ? 'Exit' : 'Fullscreen'}
           </span>
         </button>
+
+        {fileUrl && !disabled ? (
+          <a
+            href={fileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open Resume in New Tab"
+            aria-label="Open Resume in New Tab"
+            className="flex h-7 px-2.5 items-center gap-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/5 transition-colors"
+          >
+            <ExternalLink className="h-3.5 w-3.5 text-slate-300" />
+            <span className="hidden md:inline text-[11px]">Open</span>
+          </a>
+        ) : (
+          <button
+            type="button"
+            disabled
+            title="Open Resume in New Tab"
+            aria-label="Open Resume in New Tab"
+            className="flex h-7 px-2.5 items-center gap-1.5 rounded-lg bg-white/[0.04] text-slate-300 border border-white/5 opacity-40 cursor-not-allowed"
+          >
+            <ExternalLink className="h-3.5 w-3.5 text-slate-300" />
+            <span className="hidden md:inline text-[11px]">Open</span>
+          </button>
+        )}
 
         <button
           type="button"

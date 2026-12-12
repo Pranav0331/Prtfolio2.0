@@ -68,7 +68,7 @@ export const KNOWLEDGE_BASE_RESPONSES = {
   contact:
     "You can reach out to Pranav directly through:\n\n" +
     "• **GitHub:** https://github.com/Pranav0331\n" +
-    "• **LinkedIn:** https://linkedin.com/in/pranav-mathur\n" +
+    "• **LinkedIn:** https://www.linkedin.com/in/pranavmathur31/\n" +
     "• **Quick Connect:** Click the **Let's Connect** button on the desktop profile widget to initiate contact!\n\n" +
     "He is open to internships, full-time engineering roles, and collaborative projects.",
 

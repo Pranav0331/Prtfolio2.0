@@ -4,7 +4,6 @@ import { X, FolderGit2 } from 'lucide-react';
 import { ProjectSidebar } from './ProjectSidebar';
 import { ProjectToolbar } from './ProjectToolbar';
 import { ProjectGallery } from './ProjectGallery';
-import { ProjectDetails } from './ProjectDetails';
 import { PROJECTS_DATA } from '../../data/projects';
 import type {
   Project,
@@ -17,7 +16,6 @@ import type {
 export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
   isOpen,
   onClose,
-  selectedProjectId: initialSelectedId = null,
   onSelectProject,
   className = '',
   embedded = false,
@@ -27,33 +25,18 @@ export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [sortOption, setSortOption] = useState<SortOption>('featured');
-  const [activeProject, setActiveProject] = useState<Project | null>(() => {
-    if (initialSelectedId) {
-      return PROJECTS_DATA.find((p) => p.id === initialSelectedId) || null;
-    }
-    return null;
-  });
 
-  // Sync initial selected project if passed
+  // Close standalone non-embedded view on Escape
   useEffect(() => {
-    if (initialSelectedId) {
-      const found = PROJECTS_DATA.find((p) => p.id === initialSelectedId);
-      if (found) setActiveProject(found);
-    }
-  }, [initialSelectedId]);
-
-  // Close on Escape when no detail modal is active
-  useEffect(() => {
+    if (embedded || !isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen && !activeProject) {
+      if (e.key === 'Escape') {
         onClose();
       }
     };
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
+    window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, activeProject, onClose]);
+  }, [embedded, isOpen, onClose]);
 
   // Filter & Sort Pipeline
   const filteredProjects = useMemo(() => {
@@ -90,16 +73,8 @@ export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
   }, [activeCategory, searchQuery, sortOption]);
 
   const handleSelectProject = (project: Project) => {
-    setActiveProject(project);
     if (onSelectProject) {
       onSelectProject(project.id);
-    }
-  };
-
-  const handleCloseDetails = () => {
-    setActiveProject(null);
-    if (onSelectProject) {
-      onSelectProject(null);
     }
   };
 
@@ -139,31 +114,22 @@ export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
             />
           </div>
         </div>
-
-        {activeProject && (
-          <ProjectDetails
-            project={activeProject}
-            isOpen={!!activeProject}
-            onClose={handleCloseDetails}
-          />
-        )}
       </div>
     );
   }
 
   return (
-    <>
-      <AnimatePresence>
-        {isOpen && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Projects Explorer"
-            onClick={(e) => {
-              if (e.target === e.currentTarget && !activeProject) onClose();
-            }}
-            className="fixed inset-0 z-modal flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md select-none"
-          >
+    <AnimatePresence>
+      {isOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Projects Explorer"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+          className="fixed inset-0 z-modal flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md select-none"
+        >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -250,16 +216,6 @@ export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
           </div>
         )}
       </AnimatePresence>
-
-      {/* Detail Inspector Modal */}
-      {activeProject && (
-        <ProjectDetails
-          project={activeProject}
-          isOpen={!!activeProject}
-          onClose={handleCloseDetails}
-        />
-      )}
-    </>
   );
 };
 

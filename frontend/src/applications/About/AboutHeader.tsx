@@ -1,28 +1,18 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ExternalLink, GraduationCap } from 'lucide-react';
 import { PROFILE_DATA } from '../../data/profile';
+import { ProfileAvatar } from '../../components/shared/ProfileAvatar';
+import { SocialIcon } from '../../components/shared/SocialIcon';
 
 export const AboutHeader: React.FC = () => {
-  const [imgError, setImgError] = useState(false);
-
   return (
     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-6 rounded-2xl bg-white/[0.03] border border-white/10 shadow-lg select-none">
       {/* Profile Photograph / Avatar */}
       <div className="relative shrink-0">
-        <div className="h-24 w-24 sm:h-28 sm:w-28 rounded-2xl overflow-hidden shadow-2xl ring-2 ring-white/20 bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center">
-          {!imgError ? (
-            <img
-              src={PROFILE_DATA.avatar.src}
-              alt={PROFILE_DATA.avatar.alt}
-              onError={() => setImgError(true)}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <span className="text-3xl font-black text-white tracking-wider">
-              {PROFILE_DATA.avatar.fallbackInitials}
-            </span>
-          )}
-        </div>
+        <ProfileAvatar
+          className="h-24 w-24 sm:h-28 sm:w-28 rounded-2xl shadow-2xl ring-2 ring-white/20"
+          fallbackTextClassName="text-3xl font-black"
+        />
         <div className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full bg-emerald-500 ring-2 ring-slate-950 flex items-center justify-center">
           <span className="h-2 w-2 rounded-full bg-white animate-ping opacity-75" />
         </div>
@@ -62,6 +52,7 @@ export const AboutHeader: React.FC = () => {
                 title={link.tooltip}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-xs font-medium text-slate-200 border border-white/10 transition-colors"
               >
+                <SocialIcon type={link.iconName} className="h-3.5 w-3.5 text-slate-300" />
                 <span>{link.name}</span>
                 <ExternalLink className="h-3 w-3 text-slate-400" />
               </a>

@@ -12,6 +12,7 @@ interface WindowHeaderProps {
   onMinimize: () => void;
   onMaximize: () => void;
   onPointerDownDrag?: (e: React.PointerEvent<HTMLDivElement>) => void;
+  themeVariant?: 'default' | 'editorial';
   className?: string;
 }
 
@@ -26,8 +27,18 @@ export const WindowHeader: React.FC<WindowHeaderProps> = ({
   onMinimize,
   onMaximize,
   onPointerDownDrag,
+  themeVariant = 'default',
   className = '',
 }) => {
+  const isEditorial = themeVariant === 'editorial';
+  const headerTone = isEditorial
+    ? isFocused
+      ? 'bg-white/95 dark:bg-[#0E131D]/95 border-slate-200 dark:border-white/15 text-slate-900 dark:text-white'
+      : 'bg-slate-50/95 dark:bg-[#0B0F17]/90 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400'
+    : isFocused
+      ? 'bg-slate-900/80 dark:bg-black/80 border-white/15 text-white'
+      : 'bg-slate-950/60 dark:bg-black/60 border-white/10 text-slate-400';
+
   return (
     <div
       onPointerDown={onPointerDownDrag}
@@ -36,11 +47,7 @@ export const WindowHeader: React.FC<WindowHeaderProps> = ({
         if ((e.target as HTMLElement).closest('button')) return;
         onMaximize();
       }}
-      className={`flex items-center justify-between h-10 px-4 border-b select-none touch-none cursor-grab active:cursor-grabbing transition-colors ${
-        isFocused
-          ? 'bg-slate-900/80 dark:bg-black/80 border-white/15 text-white'
-          : 'bg-slate-950/60 dark:bg-black/60 border-white/10 text-slate-400'
-      } ${className}`}
+      className={`flex items-center justify-between h-10 px-4 border-b select-none touch-none cursor-grab active:cursor-grabbing transition-colors ${headerTone} ${className}`}
     >
       {/* Left: macOS Traffic Light Controls */}
       <div className="flex items-center w-20">
@@ -63,13 +70,23 @@ export const WindowHeader: React.FC<WindowHeaderProps> = ({
         <div className="flex items-baseline gap-1.5 truncate">
           <span
             className={`text-xs font-semibold tracking-tight transition-colors ${
-              isFocused ? 'text-white' : 'text-slate-300'
+              isEditorial
+                ? isFocused
+                  ? 'text-slate-900 dark:text-white'
+                  : 'text-slate-600 dark:text-slate-300'
+                : isFocused
+                  ? 'text-white'
+                  : 'text-slate-300'
             }`}
           >
             {title}
           </span>
           {subtitle && (
-            <span className="hidden sm:inline text-[11px] text-slate-400 font-normal">
+            <span
+              className={`hidden sm:inline text-[11px] font-normal ${
+                isEditorial ? 'text-slate-500 dark:text-slate-400' : 'text-slate-400'
+              }`}
+            >
               — {subtitle}
             </span>
           )}

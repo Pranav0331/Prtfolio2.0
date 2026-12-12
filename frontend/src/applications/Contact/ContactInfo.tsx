@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Copy, Check, MapPin, Briefcase, UserCheck } from 'lucide-react';
 import { CONTACT_CONFIG } from '../../data/contact';
+import { PROFILE_DATA } from '../../data/profile';
+import { ProfileAvatar } from '../../components/shared/ProfileAvatar';
 import { SocialProfiles } from './SocialProfiles';
 
 interface ContactInfoProps {
@@ -33,9 +35,11 @@ export const ContactInfo: React.FC<ContactInfoProps> = ({ className = '' }) => {
         {/* Recipient Card */}
         <div className="p-3.5 rounded-2xl bg-white/70 dark:bg-white/[0.04] border border-black/5 dark:border-white/10 shadow-sm space-y-2.5">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold flex items-center justify-center shadow-md text-sm">
-              PM
-            </div>
+            <ProfileAvatar
+              fallbackInitials={PROFILE_DATA.avatar.fallbackInitials}
+              className="h-10 w-10 rounded-xl shadow-md shrink-0 ring-1 ring-black/10 dark:ring-white/15"
+              fallbackTextClassName="text-sm"
+            />
             <div>
               <h3 className="font-semibold text-sm text-slate-800 dark:text-slate-100">
                 {CONTACT_CONFIG.recipientName}

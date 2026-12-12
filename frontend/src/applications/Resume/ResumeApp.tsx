@@ -220,6 +220,7 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ className = '' }) => {
       {/* Top macOS Preview Toolbar */}
       <ResumeToolbar
         fileName={RESUME_CONFIG.fileName}
+        fileUrl={currentPdfUrl}
         currentPage={currentPage}
         numPages={numPages}
         scale={scale}

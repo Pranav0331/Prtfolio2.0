@@ -12,6 +12,65 @@ export interface ProjectLinks {
   liveDemo?: string;
 }
 
+export type ProjectAccentColor = 'blue' | 'emerald' | 'violet' | 'amber';
+
+export interface ProjectScreenshot {
+  id: string;
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface ProjectArchitectureComponent {
+  name: string;
+  description: string;
+}
+
+export interface ProjectArchitecture {
+  summary?: string;
+  components?: ProjectArchitectureComponent[];
+  diagramUrl?: string;
+  diagramCaption?: string;
+}
+
+export interface ProjectDevelopmentPhase {
+  phase: string;
+  summary: string;
+  deliverables?: string[];
+}
+
+export interface ProjectChallengeItem {
+  challenge: string;
+  solution: string;
+}
+
+export interface ProjectResultMetric {
+  label: string;
+  value: string;
+}
+
+export interface ProjectResults {
+  summary?: string;
+  metrics?: ProjectResultMetric[];
+  learnings?: string[];
+}
+
+export interface ProjectCaseStudy {
+  subtitle?: string;
+  role?: string;
+  duration?: string;
+  overview?: string;
+  problemStatement?: string;
+  objectives?: string[];
+  proposedSolution?: string;
+  architecture?: ProjectArchitecture;
+  developmentProcess?: ProjectDevelopmentPhase[];
+  challenges?: ProjectChallengeItem[];
+  results?: ProjectResults;
+  screenshots?: ProjectScreenshot[];
+  accentColor?: ProjectAccentColor;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -30,6 +89,7 @@ export interface Project {
   featured?: boolean;
   date?: string;
   status?: ProjectStatus;
+  caseStudy?: ProjectCaseStudy;
 }
 
 export type ViewMode = 'grid' | 'list';

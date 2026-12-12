@@ -53,19 +53,30 @@ export const PROFILE_DATA: ProfileData = {
     {
       id: 'linkedin',
       name: 'LinkedIn',
-      // Update with your verified LinkedIn profile URL
-      url: 'https://linkedin.com/in/pranav-mathur',
+      url: 'https://www.linkedin.com/in/pranavmathur31/',
       iconName: 'linkedin',
-      tooltip: 'LinkedIn Profile',
+      tooltip: 'LinkedIn @pranavmathur31',
     },
     {
       id: 'leetcode',
       name: 'LeetCode',
-      // Kept disabled until the verified profile link is configured
-      url: '',
+      url: 'https://leetcode.com/u/Pranavv31/',
       iconName: 'leetcode',
-      disabled: true,
-      tooltip: 'LeetCode (Profile link to be configured)',
+      tooltip: 'LeetCode @Pranavv31',
+    },
+    {
+      id: 'hackerrank',
+      name: 'HackerRank',
+      url: 'https://www.hackerrank.com/profile/pranavmathur36',
+      iconName: 'hackerrank',
+      tooltip: 'HackerRank @pranavmathur36',
+    },
+    {
+      id: 'codechef',
+      name: 'CodeChef',
+      url: 'https://www.codechef.com/users/pranavmathur31',
+      iconName: 'codechef',
+      tooltip: 'CodeChef @pranavmathur31',
     },
     {
       id: 'portfolio',

@@ -15,6 +15,9 @@ interface ApplicationWindowProps {
   registration: AppRegistration;
   state: WindowState;
   isFocused: boolean;
+  titleOverride?: string;
+  subtitleOverride?: string;
+  themeVariant?: 'default' | 'editorial';
   onFocus: () => void;
   onClose: () => void;
   onMinimize: () => void;
@@ -33,6 +36,9 @@ export const ApplicationWindow: React.FC<ApplicationWindowProps> = ({
   registration,
   state,
   isFocused,
+  titleOverride,
+  subtitleOverride,
+  themeVariant = 'default',
   onFocus,
   onClose,
   onMinimize,
@@ -178,14 +184,35 @@ export const ApplicationWindow: React.FC<ApplicationWindowProps> = ({
         bottom: `${DOCK_RESERVED_HEIGHT + 4}px`,
         zIndex: state.zIndex,
       }
-    : {
-        position: 'fixed',
-        left: `${state.position.x}px`,
-        top: `${state.position.y}px`,
-        width: `${state.size.width}px`,
-        height: `${state.size.height}px`,
-        zIndex: state.zIndex,
-      };
+    : state.isMaximized
+      ? {
+          position: 'fixed',
+          left: `${DESKTOP_MARGIN}px`,
+          right: `${DESKTOP_MARGIN}px`,
+          top: `${MENU_BAR_HEIGHT + 6}px`,
+          bottom: `${DOCK_RESERVED_HEIGHT + 8}px`,
+          zIndex: state.zIndex,
+        }
+      : {
+          position: 'fixed',
+          left: `${state.position.x}px`,
+          top: `${state.position.y}px`,
+          width: `${state.size.width}px`,
+          height: `${state.size.height}px`,
+          zIndex: state.zIndex,
+        };
+
+  const windowShellClasses =
+    themeVariant === 'editorial'
+      ? isFocused
+        ? 'bg-white/95 dark:bg-[#0E131D]/95 border-slate-200 dark:border-white/20 ring-1 ring-black/5 dark:ring-white/15 shadow-black/25 dark:shadow-black/90'
+        : 'bg-white/90 dark:bg-[#0B0F17]/90 border-slate-200 dark:border-white/10 opacity-95 ring-1 ring-transparent shadow-black/15 dark:shadow-black/60'
+      : isFocused
+        ? 'bg-slate-950/90 dark:bg-black/90 border-white/25 ring-1 ring-white/20 shadow-black/90'
+        : 'bg-slate-950/80 dark:bg-black/80 border-white/10 opacity-95 ring-1 ring-transparent shadow-black/60';
+
+  const resolvedTitle = titleOverride || registration.title;
+  const resolvedSubtitle = subtitleOverride ?? registration.subtitle;
 
   return (
     <AnimatePresence>
@@ -193,7 +220,7 @@ export const ApplicationWindow: React.FC<ApplicationWindowProps> = ({
         <motion.div
           ref={windowRef}
           role="region"
-          aria-label={`${registration.title} window`}
+          aria-label={`${resolvedTitle} window`}
           onPointerDown={() => {
             if (!isFocused) onFocus();
           }}
@@ -211,20 +238,17 @@ export const ApplicationWindow: React.FC<ApplicationWindowProps> = ({
             transition: { duration: 0.24, ease: [0.4, 0, 0.2, 1] },
           }}
           style={windowStyle}
-          className={`flex flex-col rounded-[20px] sm:rounded-[24px] overflow-hidden select-text border shadow-2xl backdrop-blur-3xl transition-shadow ${
-            isFocused
-              ? 'bg-slate-950/90 dark:bg-black/90 border-white/25 ring-1 ring-white/20 shadow-black/90'
-              : 'bg-slate-950/80 dark:bg-black/80 border-white/10 opacity-95 ring-1 ring-transparent shadow-black/60'
-          }`}
+          className={`flex flex-col rounded-[20px] sm:rounded-[24px] overflow-hidden select-text border shadow-2xl backdrop-blur-3xl transition-shadow ${windowShellClasses}`}
         >
           {/* macOS Title Bar Header */}
           <WindowHeader
-            title={registration.title}
-            subtitle={registration.subtitle}
+            title={resolvedTitle}
+            subtitle={resolvedSubtitle}
             icon={registration.icon}
             iconBgColor={registration.iconBgColor}
             isMaximized={state.isMaximized}
             isFocused={isFocused}
+            themeVariant={themeVariant}
             onClose={onClose}
             onMinimize={onMinimize}
             onMaximize={onMaximize}

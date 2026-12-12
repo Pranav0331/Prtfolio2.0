@@ -22,7 +22,7 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     badge: '3★ Rated',
     iconType: 'star',
     highlightTag: 'Problem Solving',
-    verificationUrl: 'https://www.codechef.com/users/pranavmathur',
+    verificationUrl: 'https://www.codechef.com/users/pranavmathur31',
   },
   {
     id: 'cognitive-chaos-runner-up',
@@ -56,7 +56,7 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     badge: '5★ Gold',
     iconType: 'medal',
     highlightTag: 'Python Language Proficiency',
-    verificationUrl: 'https://www.hackerrank.com',
+    verificationUrl: 'https://www.hackerrank.com/profile/pranavmathur36',
   },
   {
     id: 'hackerrank-java-5-star',
@@ -68,7 +68,7 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     badge: '5★ Gold',
     iconType: 'medal',
     highlightTag: 'Java Language Proficiency',
-    verificationUrl: 'https://www.hackerrank.com',
+    verificationUrl: 'https://www.hackerrank.com/profile/pranavmathur36',
   },
   {
     id: 'devfest-noida-2026',

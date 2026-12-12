@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import {
   Compass,
   UserCheck,
@@ -13,9 +14,13 @@ import {
   Mail,
   GraduationCap,
   Award,
+  ExternalLink,
 } from 'lucide-react';
 import type { AppRegistration, WindowContentProps, AppId } from '../../types/window.types';
 import { ProjectsExplorer } from '../../applications/Projects/ProjectsExplorer';
+import { CaseStudyView } from '../../applications/Projects/case-study';
+import { PROJECTS_DATA } from '../../data/projects';
+import { useWindowManager } from '../../hooks/useWindowManager';
 import { AILabWindow } from '../../applications/AIAssistant/AILabWindow';
 import { MusicPlayer } from '../../applications/Music/MusicPlayer';
 import { NotesWindow } from '../../applications/Notes/NotesWindow';
@@ -27,10 +32,46 @@ import { AchievementsApp } from '../../applications/Achievements';
 import { ResumeApp } from '../../applications/Resume';
 import { ContactApp } from '../../applications/Contact';
 import { PROFILE_DATA } from '../../data/profile';
+import { ProfileAvatar } from '../shared/ProfileAvatar';
+import { SocialIcon } from '../shared/SocialIcon';
 
-// 1. Projects App Content
+// 1. Projects App Content (Finder Explorer + Full-Screen Case Study)
 const ProjectsContent: React.FC<WindowContentProps> = ({ onClose }) => {
-  return <ProjectsExplorer isOpen={true} onClose={onClose} embedded={true} />;
+  const { activeCaseStudyId, openProjectCaseStudy, closeProjectCaseStudy } = useWindowManager();
+  const activeCaseStudyProject = useMemo(
+    () =>
+      activeCaseStudyId
+        ? PROJECTS_DATA.find((p) => p.id === activeCaseStudyId) ?? null
+        : null,
+    [activeCaseStudyId]
+  );
+
+  return (
+    <div className="relative h-full w-full overflow-hidden">
+      <div className={activeCaseStudyProject ? 'hidden h-full w-full' : 'h-full w-full'}>
+        <ProjectsExplorer
+          isOpen={true}
+          onClose={onClose}
+          embedded={true}
+          onSelectProject={(projectId) => {
+            if (projectId) openProjectCaseStudy(projectId);
+          }}
+        />
+      </div>
+
+      <AnimatePresence mode="wait">
+        {activeCaseStudyProject && (
+          <CaseStudyView
+            key={activeCaseStudyProject.id}
+            project={activeCaseStudyProject}
+            allProjects={PROJECTS_DATA}
+            onBack={closeProjectCaseStudy}
+            onSelectProject={(projectId) => openProjectCaseStudy(projectId)}
+          />
+        )}
+      </AnimatePresence>
+    </div>
+  );
 };
 
 // 2. AI Lab App Content
@@ -68,9 +109,10 @@ const ProfileContent: React.FC<WindowContentProps> = () => {
   return (
     <div className="p-6 space-y-6 text-white overflow-y-auto max-h-full">
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 pb-4 border-b border-white/10">
-        <div className="h-20 w-20 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white text-2xl font-black shadow-xl ring-2 ring-white/20">
-          PM
-        </div>
+        <ProfileAvatar
+          className="h-20 w-20 rounded-2xl shadow-xl ring-2 ring-white/20 shrink-0"
+          fallbackTextClassName="text-2xl font-black"
+        />
         <div className="text-center sm:text-left space-y-1">
           <div className="flex items-center justify-center sm:justify-start gap-2">
             <h2 className="text-xl font-bold tracking-tight">{PROFILE_DATA.name}</h2>
@@ -84,6 +126,25 @@ const ProfileContent: React.FC<WindowContentProps> = () => {
             <GraduationCap className="h-3.5 w-3.5 text-slate-400" />
             {PROFILE_DATA.education.institution} • {PROFILE_DATA.education.branch}
           </p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 pt-2">
+            {PROFILE_DATA.socialLinks
+              .filter((link) => !link.disabled && link.url && link.url !== '#')
+              .map((link) => (
+                <a
+                  key={link.id}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={link.tooltip}
+                  aria-label={link.name}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] text-[11px] font-medium text-slate-200 border border-white/10 transition-colors"
+                >
+                  <SocialIcon type={link.iconName} className="h-3.5 w-3.5 text-slate-300" />
+                  <span>{link.name}</span>
+                  <ExternalLink className="h-2.5 w-2.5 text-slate-400" />
+                </a>
+              ))}
+          </div>
         </div>
       </div>
 

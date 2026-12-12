@@ -1,13 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap, Sparkles } from 'lucide-react';
-import type { ProfileAvatar, ProfileEducation } from '../../types/profile.types';
+import type { ProfileAvatar as ProfileAvatarType, ProfileEducation } from '../../types/profile.types';
+import { ProfileAvatar } from '../../components/shared/ProfileAvatar';
 
 interface ProfileHeaderProps {
   name: string;
   designation: string;
   education: ProfileEducation;
-  avatar: ProfileAvatar;
+  avatar: ProfileAvatarType;
 }
 
 export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
@@ -16,8 +17,6 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   education,
   avatar,
 }) => {
-  const [imageError, setImageError] = useState(false);
-
   return (
     <div className="relative">
       {/* 1. Abstract Blue/Purple Flowing Cover Banner (116px height) */}
@@ -84,22 +83,14 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
             className="relative h-20 w-20 sm:h-[84px] sm:w-[84px] shrink-0 rounded-full border-4 border-white bg-slate-100 shadow-md ring-1 ring-black/10 overflow-hidden"
           >
-            {!imageError ? (
-              <img
-                src={avatar.src}
-                alt={avatar.alt}
-                onError={() => setImageError(true)}
-                className="h-full w-full object-cover"
-                loading="eager"
-              />
-            ) : (
-              <div
-                className="flex h-full w-full items-center justify-center bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white font-bold text-2xl tracking-wider select-none"
-                aria-label={avatar.fallbackInitials}
-              >
-                {avatar.fallbackInitials}
-              </div>
-            )}
+            <ProfileAvatar
+              src={avatar.src}
+              alt={avatar.alt}
+              fallbackInitials={avatar.fallbackInitials}
+              className="h-full w-full rounded-full"
+              fallbackTextClassName="text-2xl"
+              loading="eager"
+            />
           </motion.div>
 
           {/* Quick Tag / Branch highlight on desktop */}

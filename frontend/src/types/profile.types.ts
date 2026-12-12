@@ -1,5 +1,11 @@
 export type AchievementIconType = 'codechef' | 'hackathon' | 'sih';
-export type SocialIconType = 'github' | 'linkedin' | 'leetcode' | 'portfolio';
+export type SocialIconType =
+  | 'github'
+  | 'linkedin'
+  | 'leetcode'
+  | 'hackerrank'
+  | 'codechef'
+  | 'portfolio';
 
 export interface AchievementStat {
   id: string;
