@@ -59,26 +59,16 @@ export const Dock: React.FC<DockProps> = ({
       <div className="flex items-end gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-[22px] sm:rounded-[26px] bg-slate-950/65 dark:bg-black/70 backdrop-blur-2xl border border-white/20 dark:border-white/15 shadow-2xl shadow-black/80 ring-1 ring-white/10 max-w-[96vw] overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {DOCK_ITEMS.map((item) => {
           const isRunning = activeAppIds.includes(item.id);
-          const isTrash = item.id === 'trash';
 
           return (
-            <React.Fragment key={item.id}>
-              {/* macOS Dock Divider before Trash */}
-              {isTrash && (
-                <div
-                  className="h-8 w-[1px] bg-white/15 my-auto mx-1 shrink-0 self-center"
-                  aria-hidden="true"
-                />
-              )}
-
-              <DockItem
-                item={item}
-                isRunning={isRunning}
-                onClick={handleItemClick}
-                mouseX={mouseX}
-                isTouchDevice={isTouchDevice}
-              />
-            </React.Fragment>
+            <DockItem
+              key={item.id}
+              item={item}
+              isRunning={isRunning}
+              onClick={handleItemClick}
+              mouseX={mouseX}
+              isTouchDevice={isTouchDevice}
+            />
           );
         })}
       </div>
