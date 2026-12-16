@@ -17,8 +17,43 @@ export type ProjectAccentColor = 'blue' | 'emerald' | 'violet' | 'amber';
 export interface ProjectScreenshot {
   id: string;
   src: string;
+  thumbSrc?: string;
   alt: string;
   caption?: string;
+  width?: number;
+  height?: number;
+}
+
+export interface ProjectFeatureShowcaseItem {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  highlights: string[];
+  screenshot?: ProjectScreenshot;
+  fullWidth?: boolean;
+}
+
+export interface ProjectSectionHeadings {
+  overview?: string;
+  problem?: string;
+  solution?: string;
+  features?: string;
+  architecture?: string;
+  techStack?: string;
+  engineering?: string;
+  gallery?: string;
+  results?: string;
+}
+
+export interface ProjectTechCategory {
+  category: string;
+  items: string[];
+}
+
+export interface ProjectEngineeringHighlight {
+  title: string;
+  summary: string;
 }
 
 export interface ProjectArchitectureComponent {
@@ -31,6 +66,7 @@ export interface ProjectArchitecture {
   components?: ProjectArchitectureComponent[];
   diagramUrl?: string;
   diagramCaption?: string;
+  diagramVariant?: 'taskflow';
 }
 
 export interface ProjectDevelopmentPhase {
@@ -56,14 +92,22 @@ export interface ProjectResults {
 }
 
 export interface ProjectCaseStudy {
+  headline?: string;
   subtitle?: string;
+  platform?: string;
+  coreStackSummary?: string;
   role?: string;
   duration?: string;
   overview?: string;
   problemStatement?: string;
   objectives?: string[];
   proposedSolution?: string;
+  sectionHeadings?: ProjectSectionHeadings;
+  showHeroTechBadges?: boolean;
+  featureShowcase?: ProjectFeatureShowcaseItem[];
+  categorizedTechStack?: ProjectTechCategory[];
   architecture?: ProjectArchitecture;
+  engineeringHighlights?: ProjectEngineeringHighlight[];
   developmentProcess?: ProjectDevelopmentPhase[];
   challenges?: ProjectChallengeItem[];
   results?: ProjectResults;
@@ -83,6 +127,7 @@ export interface Project {
   technologies: string[];
   contribution?: string;
   imageUrl?: string;
+  thumbnailUrl?: string;
   fallbackGradient?: string;
   iconName?: 'code' | 'cpu' | 'sparkles' | 'activity' | 'layers';
   links: ProjectLinks;

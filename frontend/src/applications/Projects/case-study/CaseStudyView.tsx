@@ -4,17 +4,17 @@ import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
-  FolderGit2,
+  PanelLeft,
   X,
 } from 'lucide-react';
 import type { Project, ProjectScreenshot } from '../../../types/project.types';
 import { CaseStudyHero } from './CaseStudyHero';
+import { CaseStudySidebar } from './CaseStudySidebar';
 import {
   CaseStudySections,
   getAvailableCaseStudySections,
 } from './CaseStudySections';
-import { getStatusDotClass, resolveProjectAccent } from './caseStudyTheme';
+import { resolveProjectAccent } from './caseStudyTheme';
 
 interface CaseStudyViewProps {
   project: Project;
@@ -37,6 +37,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
   const prefersReducedMotion = useReducedMotion();
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   const currentIndex = useMemo(
     () => Math.max(0, allProjects.findIndex((p) => p.id === project.id)),
@@ -48,17 +49,54 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
     allProjects[(currentIndex + 1) % allProjects.length] || project;
 
   const sections = useMemo(() => getAvailableCaseStudySections(project), [project]);
+  const [activeSectionId, setActiveSectionId] = useState<string>(
+    sections[0]?.id || 'overview'
+  );
   const accent = resolveProjectAccent(project);
 
-  // Scroll document back to top when switching projects cleanly
+  // Reset scroll, active section, and lightbox when switching projects
   useEffect(() => {
     setLightbox(null);
+    setIsMobileSidebarOpen(false);
+    setActiveSectionId(sections[0]?.id || 'overview');
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTo({ top: 0, behavior: 'auto' });
     }
-  }, [project.id]);
+  }, [project.id, sections]);
 
-  // Keyboard navigation for lightbox and Previous/Next case study
+  // IntersectionObserver for automatic sticky section underline tracking
+  useEffect(() => {
+    const rootEl = scrollContainerRef.current;
+    if (!rootEl || sections.length === 0) return;
+
+    const observedElements = sections
+      .map((s) => rootEl.querySelector(`#${CSS.escape(s.id)}`))
+      .filter((el): el is Element => Boolean(el));
+
+    if (observedElements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visible[0]?.target?.id) {
+          setActiveSectionId(visible[0].target.id);
+        }
+      },
+      {
+        root: rootEl,
+        rootMargin: '-20% 0px -65% 0px',
+        threshold: [0, 0.1, 0.5],
+      }
+    );
+
+    observedElements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [project.id, sections]);
+
+  // Keyboard navigation for lightbox and Previous/Next project
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -81,9 +119,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
         if (e.key === 'ArrowRight' && lightbox.items.length > 1) {
           e.preventDefault();
           setLightbox((prev) =>
-            prev
-              ? { ...prev, index: (prev.index + 1) % prev.items.length }
-              : null
+            prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
           );
         } else if (e.key === 'ArrowLeft' && lightbox.items.length > 1) {
           e.preventDefault();
@@ -99,6 +135,13 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
         return;
       }
 
+      if (isMobileSidebarOpen && e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsMobileSidebarOpen(false);
+        return;
+      }
+
       if (e.key === 'ArrowRight' && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
         onSelectProject(nextProject.id);
@@ -108,23 +151,29 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
       }
     };
 
-    // Capture phase ensures Escape closes Lightbox before global window Escape fires
     window.addEventListener('keydown', handleKeyDown, true);
     return () => window.removeEventListener('keydown', handleKeyDown, true);
-  }, [lightbox, nextProject.id, prevProject.id, onSelectProject]);
+  }, [lightbox, isMobileSidebarOpen, nextProject.id, prevProject.id, onSelectProject]);
 
   const scrollToSection = (sectionId: string) => {
     const container = scrollContainerRef.current;
     if (!container) return;
+    setActiveSectionId(sectionId);
     const el = container.querySelector(`#${CSS.escape(sectionId)}`);
-    el?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+    el?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
   };
 
-  const openHeroLightbox = (src: string, alt: string, caption?: string) => {
-    setLightbox({
-      items: [{ id: `${project.id}-hero`, src, alt, caption }],
-      index: 0,
-    });
+  const openSingleLightbox = (shot: ProjectScreenshot) => {
+    const gallery = project.caseStudy?.screenshots || [];
+    const matchingIndex = gallery.findIndex((item) => item.src === shot.src);
+    if (matchingIndex >= 0) {
+      setLightbox({ items: gallery, index: matchingIndex });
+      return;
+    }
+    setLightbox({ items: [shot], index: 0 });
   };
 
   const openGalleryLightbox = (index: number) => {
@@ -137,36 +186,51 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={prefersReducedMotion ? undefined : { opacity: 0, y: 6 }}
-      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-      className="flex flex-col h-full w-full min-w-0 bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 select-text"
+      initial={prefersReducedMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+      transition={{ duration: 0.16, ease: 'easeOut' }}
+      className="flex flex-col h-full w-full min-w-0 bg-[#F8F8F7] dark:bg-[#121212] text-[#171717] dark:text-[#F5F5F5] select-text"
       aria-label={`${project.name} Case Study`}
     >
-      {/* Top Document Navigation Bar */}
-      <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#0E131D]/95 px-4 sm:px-6 py-2.5 backdrop-blur-md select-none shrink-0">
-        <div className="flex items-center gap-3 min-w-0">
+      {/* Breadcrumb & Project Switcher Sub-Toolbar */}
+      <div className="flex items-center justify-between gap-3 h-11 px-4 sm:px-6 border-b border-black/[0.08] dark:border-white/[0.08] bg-[#FFFFFF] dark:bg-[#181818] select-none shrink-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={() => setIsMobileSidebarOpen(true)}
+            aria-label="Open projects navigation drawer"
+            className="md:hidden inline-flex items-center justify-center rounded-md border border-black/10 dark:border-white/10 p-1.5 text-[#525252] dark:text-[#A3A3A3] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] cursor-pointer"
+          >
+            <PanelLeft className="h-3.5 w-3.5" />
+          </button>
+
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0"
+            className="md:hidden inline-flex items-center gap-1.5 rounded-md border border-black/10 dark:border-white/10 px-2.5 py-1 text-xs font-medium text-[#525252] dark:text-[#D4D4D4] cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Projects</span>
           </button>
 
-          <div className="hidden md:flex items-center gap-2 min-w-0 text-xs text-slate-500 dark:text-slate-400">
+          <div className="hidden md:flex items-center gap-2 min-w-0 text-xs text-[#737373] dark:text-[#8E8E8E]">
+            <button
+              type="button"
+              onClick={onBack}
+              className="hover:text-[#171717] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
+            >
+              Projects
+            </button>
             <span>/</span>
-            <span className="truncate font-medium text-slate-800 dark:text-slate-200 max-w-[260px] lg:max-w-md">
+            <span className="truncate font-medium text-[#171717] dark:text-[#F5F5F5]">
               {project.name}
             </span>
           </div>
         </div>
 
-        {/* Previous / Next Project Controls */}
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="hidden sm:inline-block mr-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+          <span className="hidden sm:inline-block mr-1.5 text-[11px] font-mono text-[#737373] dark:text-[#8E8E8E]">
             {currentIndex + 1} / {allProjects.length}
           </span>
           <button
@@ -174,7 +238,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
             onClick={() => onSelectProject(prevProject.id)}
             title={`Previous Project: ${prevProject.name}`}
             aria-label={`Previous Project: ${prevProject.name}`}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-slate-50 dark:hover:bg-white/[0.08] px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md border border-black/10 dark:border-white/10 bg-[#F8F8F7] dark:bg-[#141414] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-[#171717] dark:text-[#E5E5E5] transition-colors cursor-pointer"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Previous</span>
@@ -184,7 +248,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
             onClick={() => onSelectProject(nextProject.id)}
             title={`Next Project: ${nextProject.name}`}
             aria-label={`Next Project: ${nextProject.name}`}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-slate-50 dark:hover:bg-white/[0.08] px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md border border-black/10 dark:border-white/10 bg-[#F8F8F7] dark:bg-[#141414] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-[#171717] dark:text-[#E5E5E5] transition-colors cursor-pointer"
           >
             <span className="hidden sm:inline">Next</span>
             <ChevronRight className="h-3.5 w-3.5" />
@@ -192,179 +256,68 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
         </div>
       </div>
 
-      {/* Scrollable Case Study Document */}
-      <div
-        ref={scrollContainerRef}
-        className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:thin] [scrollbar-color:rgba(148,163,184,0.35)_transparent]"
-      >
-        <CaseStudyHero project={project} onExpandHeroImage={openHeroLightbox} />
+      {/* Main Two-Pane Body: Persistent Finder Sidebar + Full-Width Scrollable Document */}
+      <div className="flex flex-1 min-h-0 overflow-hidden relative">
+        <CaseStudySidebar
+          projects={allProjects}
+          activeProject={project}
+          onSelectProject={onSelectProject}
+          onBack={onBack}
+          isMobileOpen={isMobileSidebarOpen}
+          onCloseMobile={() => setIsMobileSidebarOpen(false)}
+        />
 
-        {/* Document Body + Metadata Sidebar */}
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 py-8 sm:py-12">
-          {/* Tablet & Mobile Compact Project Metadata Panel */}
-          <div className="lg:hidden mb-8 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111722] p-4 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
-            <div>
-              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                Category
-              </div>
-              <div className="mt-0.5 font-semibold text-slate-900 dark:text-slate-100">
-                {project.category}
-              </div>
-            </div>
-            {project.status && (
-              <div>
-                <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  Status
-                </div>
-                <div className="mt-0.5 inline-flex items-center gap-1.5 font-semibold text-slate-900 dark:text-slate-100">
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${getStatusDotClass(project.status)}`}
-                  />
-                  <span>{project.status}</span>
-                </div>
-              </div>
-            )}
-            {project.date && (
-              <div>
-                <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  Timeline
-                </div>
-                <div className="mt-0.5 font-semibold text-slate-900 dark:text-slate-100">
-                  {project.date}
-                </div>
-              </div>
-            )}
-          </div>
+        <div
+          ref={scrollContainerRef}
+          className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden [scrollbar-width:thin] [scrollbar-color:rgba(120,120,120,0.3)_transparent]"
+        >
+          {/* Full-Width Editorial Hero */}
+          <CaseStudyHero project={project} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Desktop Sticky Project Metadata & Table of Contents */}
-            <aside className="hidden lg:block lg:col-span-3 sticky top-6 space-y-6 select-none">
-              {/* Project Info Card */}
-              <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111722] p-4 space-y-3.5">
-                <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Project Information
-                </h3>
-
-                <dl className="space-y-3 text-xs">
-                  <div>
-                    <dt className="text-slate-500 dark:text-slate-400">Category</dt>
-                    <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">
-                      {project.category}
-                    </dd>
-                  </div>
-
-                  {project.status && (
-                    <div>
-                      <dt className="text-slate-500 dark:text-slate-400">Status</dt>
-                      <dd className="mt-0.5 inline-flex items-center gap-1.5 font-medium text-slate-900 dark:text-slate-100">
+          {/* Sticky Horizontal Section Navigation Bar */}
+          {sections.length > 0 && (
+            <nav
+              aria-label="Case study sections"
+              className="sticky top-0 z-20 border-b border-black/[0.08] dark:border-white/[0.08] bg-[#F8F8F7]/95 dark:bg-[#121212]/95 backdrop-blur-md select-none"
+            >
+              <div className="mx-auto max-w-[1120px] px-6 sm:px-10 lg:px-14 flex items-center gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {sections.map((sec) => {
+                  const isActive = activeSectionId === sec.id;
+                  return (
+                    <button
+                      key={sec.id}
+                      type="button"
+                      onClick={() => scrollToSection(sec.id)}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`relative whitespace-nowrap py-3.5 text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
+                        isActive
+                          ? 'text-[#171717] dark:text-[#F5F5F5]'
+                          : 'text-[#737373] dark:text-[#8E8E8E] hover:text-[#171717] dark:hover:text-[#D4D4D4]'
+                      }`}
+                    >
+                      <span>{sec.label}</span>
+                      {isActive && (
                         <span
-                          className={`h-1.5 w-1.5 rounded-full ${getStatusDotClass(project.status)}`}
+                          className={`absolute inset-x-0 bottom-0 h-[2px] ${accent.underlineBg}`}
                         />
-                        <span>{project.status}</span>
-                      </dd>
-                    </div>
-                  )}
-
-                  {project.date && (
-                    <div>
-                      <dt className="text-slate-500 dark:text-slate-400">Year</dt>
-                      <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">
-                        {project.date}
-                      </dd>
-                    </div>
-                  )}
-
-                  {project.caseStudy?.role && (
-                    <div>
-                      <dt className="text-slate-500 dark:text-slate-400">Role</dt>
-                      <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">
-                        {project.caseStudy.role}
-                      </dd>
-                    </div>
-                  )}
-
-                  <div>
-                    <dt className="text-slate-500 dark:text-slate-400">Core Stack</dt>
-                    <dd className="mt-1 flex flex-wrap gap-1">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] px-2 py-0.5 text-[11px] text-slate-700 dark:text-slate-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                </dl>
-
-                {(project.links.liveDemo || project.links.github) && (
-                  <div className="pt-3 border-t border-slate-100 dark:border-white/10 flex flex-col gap-2">
-                    {project.links.liveDemo && (
-                      <a
-                        href={project.links.liveDemo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${accent.buttonBg}`}
-                      >
-                        <span>Live Demo</span>
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    )}
-                    {project.links.github && (
-                      <a
-                        href={project.links.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors"
-                      >
-                        <FolderGit2 className="h-3.5 w-3.5" />
-                        <span>GitHub</span>
-                        <ExternalLink className="h-3 w-3 text-slate-400" />
-                      </a>
-                    )}
-                  </div>
-                )}
+                      )}
+                    </button>
+                  );
+                })}
               </div>
+            </nav>
+          )}
 
-              {/* Dynamic Table of Contents */}
-              {sections.length > 1 && (
-                <nav
-                  aria-label="Case study sections"
-                  className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111722] p-4 space-y-2.5"
-                >
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    On This Page
-                  </div>
-                  <ul className="space-y-1">
-                    {sections.map((sec) => (
-                      <li key={sec.id}>
-                        <button
-                          type="button"
-                          onClick={() => scrollToSection(sec.id)}
-                          className="w-full rounded-md px-2.5 py-1.5 text-left text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-slate-100 transition-colors cursor-pointer"
-                        >
-                          {sec.label}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
-            </aside>
-
-            {/* Main Readable Case Study Column */}
-            <main className="lg:col-span-9 min-w-0 max-w-3xl">
-              <CaseStudySections
-                project={project}
-                prevProject={prevProject}
-                nextProject={nextProject}
-                onSelectProject={onSelectProject}
-                onBack={onBack}
-                onExpandGalleryImage={openGalleryLightbox}
-              />
-            </main>
-          </div>
+          {/* Editorial Storytelling Content */}
+          <CaseStudySections
+            project={project}
+            prevProject={prevProject}
+            nextProject={nextProject}
+            onSelectProject={onSelectProject}
+            onBack={onBack}
+            onExpandGalleryImage={openGalleryLightbox}
+            onExpandScreenshot={openSingleLightbox}
+          />
         </div>
       </div>
 
@@ -379,14 +332,14 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
           }}
           className="fixed inset-0 z-[110] flex items-center justify-center bg-black/85 p-4 sm:p-8 backdrop-blur-xs"
         >
-          <div className="relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0E131D] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-xs text-slate-200">
+          <div className="relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-white/15 bg-[#181818] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-xs text-[#E5E5E5]">
               <span className="truncate font-medium">
                 {activeLightboxItem.caption || activeLightboxItem.alt}
               </span>
               <div className="flex items-center gap-2 shrink-0">
                 {lightbox.items.length > 1 && (
-                  <span className="font-mono text-[11px] text-slate-400">
+                  <span className="font-mono text-[11px] text-[#A3A3A3]">
                     {lightbox.index + 1} / {lightbox.items.length}
                   </span>
                 )}
@@ -394,18 +347,18 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
                   type="button"
                   onClick={() => setLightbox(null)}
                   aria-label="Close expanded preview"
-                  className="rounded-md p-1 text-slate-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                  className="rounded p-1 text-[#A3A3A3] hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            <div className="relative flex items-center justify-center bg-black p-2 sm:p-4 max-h-[80vh]">
+            <div className="relative flex items-center justify-center bg-[#121212] p-2 sm:p-4 max-h-[82vh]">
               <img
                 src={activeLightboxItem.src}
                 alt={activeLightboxItem.alt}
-                className="max-h-[74vh] w-auto max-w-full rounded object-contain"
+                className="max-h-[75vh] w-auto max-w-full rounded object-contain"
               />
 
               {lightbox.items.length > 1 && (
@@ -423,7 +376,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
                       )
                     }
                     aria-label="Previous screenshot"
-                    className="absolute left-3 rounded-full bg-black/70 p-2 text-white hover:bg-black border border-white/15 cursor-pointer"
+                    className="absolute left-3 rounded-full bg-black/75 p-2 text-white hover:bg-black border border-white/15 cursor-pointer"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -437,7 +390,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
                       )
                     }
                     aria-label="Next screenshot"
-                    className="absolute right-3 rounded-full bg-black/70 p-2 text-white hover:bg-black border border-white/15 cursor-pointer"
+                    className="absolute right-3 rounded-full bg-black/75 p-2 text-white hover:bg-black border border-white/15 cursor-pointer"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>

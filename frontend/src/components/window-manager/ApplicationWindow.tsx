@@ -174,42 +174,55 @@ export const ApplicationWindow: React.FC<ApplicationWindowProps> = ({
 
   const ContentComponent = registration.content;
 
+  const isEditorialMax = themeVariant === 'editorial' && (state.isMaximized || isMobile);
+
   // Window placement style
-  const windowStyle: React.CSSProperties = isMobile
+  const windowStyle: React.CSSProperties = isEditorialMax
     ? {
         position: 'fixed',
-        left: '8px',
-        right: '8px',
-        top: `${MENU_BAR_HEIGHT + 6}px`,
-        bottom: `${DOCK_RESERVED_HEIGHT + 4}px`,
+        left: '0px',
+        right: '0px',
+        top: '38px',
+        bottom: '0px',
         zIndex: state.zIndex,
       }
-    : state.isMaximized
+    : isMobile
       ? {
           position: 'fixed',
-          left: `${DESKTOP_MARGIN}px`,
-          right: `${DESKTOP_MARGIN}px`,
+          left: '8px',
+          right: '8px',
           top: `${MENU_BAR_HEIGHT + 6}px`,
-          bottom: `${DOCK_RESERVED_HEIGHT + 8}px`,
+          bottom: `${DOCK_RESERVED_HEIGHT + 4}px`,
           zIndex: state.zIndex,
         }
-      : {
-          position: 'fixed',
-          left: `${state.position.x}px`,
-          top: `${state.position.y}px`,
-          width: `${state.size.width}px`,
-          height: `${state.size.height}px`,
-          zIndex: state.zIndex,
-        };
+      : state.isMaximized
+        ? {
+            position: 'fixed',
+            left: `${DESKTOP_MARGIN}px`,
+            right: `${DESKTOP_MARGIN}px`,
+            top: `${MENU_BAR_HEIGHT + 6}px`,
+            bottom: `${DOCK_RESERVED_HEIGHT + 8}px`,
+            zIndex: state.zIndex,
+          }
+        : {
+            position: 'fixed',
+            left: `${state.position.x}px`,
+            top: `${state.position.y}px`,
+            width: `${state.size.width}px`,
+            height: `${state.size.height}px`,
+            zIndex: state.zIndex,
+          };
 
   const windowShellClasses =
     themeVariant === 'editorial'
-      ? isFocused
-        ? 'bg-white/95 dark:bg-[#0E131D]/95 border-slate-200 dark:border-white/20 ring-1 ring-black/5 dark:ring-white/15 shadow-black/25 dark:shadow-black/90'
-        : 'bg-white/90 dark:bg-[#0B0F17]/90 border-slate-200 dark:border-white/10 opacity-95 ring-1 ring-transparent shadow-black/15 dark:shadow-black/60'
+      ? isEditorialMax
+        ? 'bg-[#F8F8F7] dark:bg-[#121212] rounded-none border-0 shadow-none ring-0'
+        : isFocused
+          ? 'bg-[#F8F8F7] dark:bg-[#121212] rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-white/15 ring-1 ring-black/5 dark:ring-white/15 shadow-2xl shadow-black/25 dark:shadow-black/90'
+          : 'bg-[#F8F8F7] dark:bg-[#121212] rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-white/10 opacity-95 shadow-2xl shadow-black/15 dark:shadow-black/60'
       : isFocused
-        ? 'bg-slate-950/90 dark:bg-black/90 border-white/25 ring-1 ring-white/20 shadow-black/90'
-        : 'bg-slate-950/80 dark:bg-black/80 border-white/10 opacity-95 ring-1 ring-transparent shadow-black/60';
+        ? 'bg-slate-950/90 dark:bg-black/90 rounded-[20px] sm:rounded-[24px] border border-white/25 ring-1 ring-white/20 shadow-2xl shadow-black/90 backdrop-blur-3xl'
+        : 'bg-slate-950/80 dark:bg-black/80 rounded-[20px] sm:rounded-[24px] border border-white/10 opacity-95 ring-1 ring-transparent shadow-2xl shadow-black/60 backdrop-blur-3xl';
 
   const resolvedTitle = titleOverride || registration.title;
   const resolvedSubtitle = subtitleOverride ?? registration.subtitle;
@@ -238,7 +251,7 @@ export const ApplicationWindow: React.FC<ApplicationWindowProps> = ({
             transition: { duration: 0.24, ease: [0.4, 0, 0.2, 1] },
           }}
           style={windowStyle}
-          className={`flex flex-col rounded-[20px] sm:rounded-[24px] overflow-hidden select-text border shadow-2xl backdrop-blur-3xl transition-shadow ${windowShellClasses}`}
+          className={`flex flex-col overflow-hidden select-text transition-shadow ${windowShellClasses}`}
         >
           {/* macOS Title Bar Header */}
           <WindowHeader

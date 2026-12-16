@@ -105,13 +105,14 @@ export const ProjectsWidget: React.FC<ProjectsWidgetProps> = ({
                     project.fallbackGradient || 'from-blue-600 to-indigo-600'
                   } mb-2.5 overflow-hidden flex items-center justify-center shadow-xs ring-1 ring-black/5`}
                 >
-                  {project.imageUrl && !isError ? (
+                  {(project.thumbnailUrl || project.imageUrl) && !isError ? (
                     <img
-                      src={project.imageUrl}
+                      src={project.thumbnailUrl || project.imageUrl}
                       alt={project.name}
                       onError={() => handleImageError(project.id)}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover/card:scale-105"
                       loading="lazy"
+                      decoding="async"
                     />
                   ) : (
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm ring-1 ring-white/30">

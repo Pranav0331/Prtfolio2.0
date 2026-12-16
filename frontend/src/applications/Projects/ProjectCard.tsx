@@ -67,13 +67,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               project.fallbackGradient || 'from-blue-600 to-indigo-600'
             } shadow-sm ring-1 ring-white/10 overflow-hidden`}
           >
-            {project.imageUrl && !imageError ? (
+            {(project.thumbnailUrl || project.imageUrl) && !imageError ? (
               <img
-                src={project.imageUrl}
+                src={project.thumbnailUrl || project.imageUrl}
                 alt=""
                 onError={() => setImageError(true)}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
                 loading="lazy"
+                decoding="async"
               />
             ) : (
               <div className="scale-75">{renderIcon(project.iconName)}</div>
@@ -133,13 +134,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             project.fallbackGradient || 'from-blue-600 to-indigo-600'
           } mb-3 shadow-inner ring-1 ring-white/10 overflow-hidden flex items-center justify-center`}
         >
-          {project.imageUrl && !imageError ? (
+          {(project.thumbnailUrl || project.imageUrl) && !imageError ? (
             <img
-              src={project.imageUrl}
+              src={project.thumbnailUrl || project.imageUrl}
               alt={project.name}
               onError={() => setImageError(true)}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
+              decoding="async"
             />
           ) : (
             <motion.div

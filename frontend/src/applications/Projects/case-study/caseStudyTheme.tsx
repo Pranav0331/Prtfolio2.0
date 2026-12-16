@@ -4,45 +4,68 @@ import type { Project, ProjectAccentColor, ProjectStatus } from '../../../types/
 
 export interface EditorialAccentTokens {
   eyebrowText: string;
+  heroTint: string;
+  heroBorder: string;
   softSurface: string;
   subtleBorder: string;
   buttonBg: string;
   bulletDot: string;
-  tocActive: string;
+  underlineBg: string;
+  sidebarActive: string;
 }
 
 const ACCENT_MAP: Record<ProjectAccentColor, EditorialAccentTokens> = {
   blue: {
     eyebrowText: 'text-blue-700 dark:text-blue-400',
-    softSurface: 'bg-blue-50/80 dark:bg-blue-950/20',
-    subtleBorder: 'border-blue-200/80 dark:border-blue-500/20',
-    buttonBg: 'bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white',
+    heroTint: 'bg-[#EFF6FF]/75 dark:bg-[#131922]',
+    heroBorder: 'border-blue-200/70 dark:border-blue-500/20',
+    softSurface: 'bg-blue-50/60 dark:bg-blue-950/20',
+    subtleBorder: 'border-blue-200/70 dark:border-blue-500/20',
+    buttonBg:
+      'bg-[#171717] hover:bg-[#2A2A2A] text-white dark:bg-[#F5F5F5] dark:hover:bg-white dark:text-[#121212]',
     bulletDot: 'bg-blue-600 dark:bg-blue-400',
-    tocActive: 'text-blue-700 dark:text-blue-300 border-blue-600 dark:border-blue-400 bg-blue-50/70 dark:bg-blue-500/10',
+    underlineBg: 'bg-blue-600 dark:bg-blue-400',
+    sidebarActive:
+      'bg-black/[0.06] dark:bg-white/[0.08] text-[#171717] dark:text-[#F5F5F5]',
   },
   emerald: {
     eyebrowText: 'text-emerald-700 dark:text-emerald-400',
-    softSurface: 'bg-emerald-50/80 dark:bg-emerald-950/20',
-    subtleBorder: 'border-emerald-200/80 dark:border-emerald-500/20',
-    buttonBg: 'bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white',
+    heroTint: 'bg-[#ECFDF5]/80 dark:bg-[#121D19]',
+    heroBorder: 'border-emerald-200/70 dark:border-emerald-500/20',
+    softSurface: 'bg-emerald-50/50 dark:bg-emerald-950/15',
+    subtleBorder: 'border-emerald-200/70 dark:border-emerald-500/20',
+    buttonBg:
+      'bg-[#171717] hover:bg-[#2A2A2A] text-white dark:bg-[#F5F5F5] dark:hover:bg-white dark:text-[#121212]',
     bulletDot: 'bg-emerald-600 dark:bg-emerald-400',
-    tocActive: 'text-emerald-700 dark:text-emerald-300 border-emerald-600 dark:border-emerald-400 bg-emerald-50/70 dark:bg-emerald-500/10',
+    underlineBg: 'bg-emerald-600 dark:bg-emerald-400',
+    sidebarActive:
+      'bg-emerald-500/[0.10] dark:bg-emerald-400/[0.12] text-[#171717] dark:text-[#F5F5F5]',
   },
   violet: {
     eyebrowText: 'text-violet-700 dark:text-violet-400',
-    softSurface: 'bg-violet-50/80 dark:bg-violet-950/20',
-    subtleBorder: 'border-violet-200/80 dark:border-violet-500/20',
-    buttonBg: 'bg-slate-900 hover:bg-slate-800 dark:bg-violet-600 dark:hover:bg-violet-500 text-white',
+    heroTint: 'bg-[#F5F3FF]/75 dark:bg-[#181522]',
+    heroBorder: 'border-violet-200/70 dark:border-violet-500/20',
+    softSurface: 'bg-violet-50/50 dark:bg-violet-950/15',
+    subtleBorder: 'border-violet-200/70 dark:border-violet-500/20',
+    buttonBg:
+      'bg-[#171717] hover:bg-[#2A2A2A] text-white dark:bg-[#F5F5F5] dark:hover:bg-white dark:text-[#121212]',
     bulletDot: 'bg-violet-600 dark:bg-violet-400',
-    tocActive: 'text-violet-700 dark:text-violet-300 border-violet-600 dark:border-violet-400 bg-violet-50/70 dark:bg-violet-500/10',
+    underlineBg: 'bg-violet-600 dark:bg-violet-400',
+    sidebarActive:
+      'bg-violet-500/[0.10] dark:bg-violet-400/[0.12] text-[#171717] dark:text-[#F5F5F5]',
   },
   amber: {
     eyebrowText: 'text-amber-700 dark:text-amber-400',
-    softSurface: 'bg-amber-50/80 dark:bg-amber-950/20',
-    subtleBorder: 'border-amber-200/80 dark:border-amber-500/20',
-    buttonBg: 'bg-slate-900 hover:bg-slate-800 dark:bg-amber-600 dark:hover:bg-amber-500 text-white',
+    heroTint: 'bg-[#FFFBEB]/75 dark:bg-[#1D1913]',
+    heroBorder: 'border-amber-200/70 dark:border-amber-500/20',
+    softSurface: 'bg-amber-50/50 dark:bg-amber-950/15',
+    subtleBorder: 'border-amber-200/70 dark:border-amber-500/20',
+    buttonBg:
+      'bg-[#171717] hover:bg-[#2A2A2A] text-white dark:bg-[#F5F5F5] dark:hover:bg-white dark:text-[#121212]',
     bulletDot: 'bg-amber-600 dark:bg-amber-400',
-    tocActive: 'text-amber-700 dark:text-amber-300 border-amber-600 dark:border-amber-400 bg-amber-50/70 dark:bg-amber-500/10',
+    underlineBg: 'bg-amber-600 dark:bg-amber-400',
+    sidebarActive:
+      'bg-amber-500/[0.10] dark:bg-amber-400/[0.12] text-[#171717] dark:text-[#F5F5F5]',
   },
 };
 
@@ -77,7 +100,7 @@ export function getStatusDotClass(status?: ProjectStatus): string {
 
 export function renderProjectGlyph(
   iconName?: Project['iconName'],
-  className = 'h-6 w-6'
+  className = 'h-4 w-4'
 ): React.ReactNode {
   switch (iconName) {
     case 'code':

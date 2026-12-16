@@ -33,8 +33,8 @@ export const WindowHeader: React.FC<WindowHeaderProps> = ({
   const isEditorial = themeVariant === 'editorial';
   const headerTone = isEditorial
     ? isFocused
-      ? 'bg-white/95 dark:bg-[#0E131D]/95 border-slate-200 dark:border-white/15 text-slate-900 dark:text-white'
-      : 'bg-slate-50/95 dark:bg-[#0B0F17]/90 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400'
+      ? 'bg-[#FFFFFF] dark:bg-[#181818] border-black/[0.08] dark:border-white/[0.08] text-[#171717] dark:text-[#F5F5F5]'
+      : 'bg-[#F8F8F7] dark:bg-[#141414] border-black/[0.08] dark:border-white/[0.08] text-[#525252] dark:text-[#A3A3A3]'
     : isFocused
       ? 'bg-slate-900/80 dark:bg-black/80 border-white/15 text-white'
       : 'bg-slate-950/60 dark:bg-black/60 border-white/10 text-slate-400';
