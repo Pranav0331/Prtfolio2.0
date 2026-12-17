@@ -272,7 +272,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
           className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden [scrollbar-width:thin] [scrollbar-color:rgba(120,120,120,0.3)_transparent]"
         >
           {/* Full-Width Editorial Hero */}
-          <CaseStudyHero project={project} />
+          <CaseStudyHero project={project} onNavigateSection={scrollToSection} />
 
           {/* Sticky Horizontal Section Navigation Bar */}
           {sections.length > 0 && (
@@ -280,7 +280,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
               aria-label="Case study sections"
               className="sticky top-0 z-20 border-b border-black/[0.08] dark:border-white/[0.08] bg-[#F8F8F7]/95 dark:bg-[#121212]/95 backdrop-blur-md select-none"
             >
-              <div className="mx-auto max-w-[1120px] px-6 sm:px-10 lg:px-14 flex items-center gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="mx-auto max-w-[1120px] px-6 sm:px-10 lg:px-14 flex items-center gap-4 lg:gap-[18px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {sections.map((sec) => {
                   const isActive = activeSectionId === sec.id;
                   return (

@@ -1,10 +1,17 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, FolderGit2 } from 'lucide-react';
-import type { Project, ProjectScreenshot } from '../../../types/project.types';
+import type {
+  Project,
+  ProjectFeatureShowcaseItem,
+  ProjectScreenshot,
+} from '../../../types/project.types';
 import { CaseStudyGallery } from './CaseStudyGallery';
 import { CaseStudyImageFrame } from './CaseStudyImageFrame';
+import { CaseStudyQuantitativeRiskSection } from './CaseStudyQuantitativeRiskSection';
+import { CaseStudyResearchSection } from './CaseStudyResearchSection';
+import { PortfolioProArchitectureDiagram } from './PortfolioProArchitectureDiagram';
 import { TaskFlowArchitectureDiagram } from './TaskFlowArchitectureDiagram';
-import { resolveProjectAccent } from './caseStudyTheme';
+import { resolveProjectAccent, type EditorialAccentTokens } from './caseStudyTheme';
 
 export interface CaseStudyTocSection {
   id: string;
@@ -31,12 +38,37 @@ export function getAvailableCaseStudySections(project: Project): CaseStudyTocSec
   if (cs?.proposedSolution) {
     sections.push({ id: 'solution', label: 'Solution' });
   }
-  if (
-    (cs?.featureShowcase && cs.featureShowcase.length > 0) ||
-    (project.keyFeatures && project.keyFeatures.length > 0)
-  ) {
-    sections.push({ id: 'features', label: 'Features' });
+
+  const hasModularFeatures = Boolean(cs?.featureShowcase?.some((f) => Boolean(f.sectionId)));
+  if (hasModularFeatures && cs?.featureShowcase) {
+    let insertedRisk = false;
+    for (const feat of cs.featureShowcase) {
+      if (feat.sectionId === 'algorithmic-trading' && cs.quantitativeRisk && !insertedRisk) {
+        sections.push({ id: 'risk-management', label: 'Risk Management' });
+        insertedRisk = true;
+      }
+      if (feat.sectionId) {
+        sections.push({
+          id: feat.sectionId,
+          label: feat.navLabel || feat.eyebrow,
+        });
+      }
+    }
+    if (cs.quantitativeRisk && !insertedRisk) {
+      sections.push({ id: 'risk-management', label: 'Risk Management' });
+    }
+  } else {
+    if (
+      (cs?.featureShowcase && cs.featureShowcase.length > 0) ||
+      (project.keyFeatures && project.keyFeatures.length > 0)
+    ) {
+      sections.push({ id: 'features', label: 'Features' });
+    }
+    if (cs?.quantitativeRisk) {
+      sections.push({ id: 'risk-management', label: 'Risk Management' });
+    }
   }
+
   if (
     cs?.architecture &&
     (cs.architecture.summary ||
@@ -55,8 +87,11 @@ export function getAvailableCaseStudySections(project: Project): CaseStudyTocSec
   if (cs?.engineeringHighlights && cs.engineeringHighlights.length > 0) {
     sections.push({ id: 'engineering', label: 'Engineering' });
   }
-  if (cs?.screenshots && cs.screenshots.length > 0) {
+  if (cs?.screenshots && cs.screenshots.length > 0 && cs.showGallerySection !== false) {
     sections.push({ id: 'gallery', label: 'Gallery' });
+  }
+  if (cs?.researchPaper) {
+    sections.push({ id: 'research', label: 'Research' });
   }
   if (cs?.developmentProcess && cs.developmentProcess.length > 0) {
     sections.push({ id: 'process', label: 'Process' });
@@ -75,6 +110,185 @@ export function getAvailableCaseStudySections(project: Project): CaseStudyTocSec
 
   return sections;
 }
+
+interface FeatureShowcaseEntryProps {
+  project: Project;
+  feature: ProjectFeatureShowcaseItem;
+  index: number;
+  accent: EditorialAccentTokens;
+  isTopLevelSection?: boolean;
+  onExpandScreenshot?: (screenshot: ProjectScreenshot) => void;
+}
+
+const FeatureShowcaseEntry: React.FC<FeatureShowcaseEntryProps> = ({
+  project,
+  feature,
+  index,
+  accent,
+  isTopLevelSection = false,
+  onExpandScreenshot,
+}) => {
+  const hasShot = Boolean(feature.screenshot);
+  const headingClass = isTopLevelSection
+    ? 'text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold tracking-[-0.02em] leading-[1.15] text-[#171717] dark:text-[#F5F5F5]'
+    : 'text-[clamp(1.35rem,2.1vw,1.85rem)] font-semibold tracking-[-0.015em] leading-[1.2] text-[#171717] dark:text-[#F5F5F5]';
+  const WrapperTag = isTopLevelSection ? 'section' : 'article';
+  const wrapperClass = isTopLevelSection
+    ? 'scroll-mt-16 border-t border-black/[0.08] dark:border-white/[0.08] py-14 sm:py-20 space-y-10'
+    : 'space-y-8';
+
+  if (feature.fullWidth && hasShot && feature.screenshot) {
+    return (
+      <WrapperTag id={isTopLevelSection ? feature.sectionId : undefined} className={wrapperClass}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+          <div className="lg:col-span-7 space-y-3">
+            <div
+              className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${accent.eyebrowText}`}
+            >
+              {feature.eyebrow}
+            </div>
+            <h2 className={headingClass}>{feature.title}</h2>
+            <p className="text-[16px] leading-[1.7] text-[#525252] dark:text-[#B3B3B3]">
+              {feature.description}
+            </p>
+          </div>
+
+          {feature.highlights.length > 0 && (
+            <ul className="lg:col-span-5 space-y-2 border-t lg:border-t-0 lg:border-l border-black/[0.08] dark:border-white/[0.08] pt-4 lg:pt-0 lg:pl-8">
+              {feature.highlights.map((item, hIdx) => (
+                <li
+                  key={hIdx}
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-[#525252] dark:text-[#B3B3B3]"
+                >
+                  <span
+                    className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accent.bulletDot}`}
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <CaseStudyImageFrame
+          project={project}
+          src={feature.screenshot.src}
+          thumbSrc={feature.screenshot.thumbSrc}
+          alt={feature.screenshot.alt}
+          caption={feature.screenshot.caption}
+          width={feature.screenshot.width || 1600}
+          height={feature.screenshot.height || 836}
+          sizes="(max-width: 768px) 100vw, 1080px"
+          eager={index === 0}
+          onExpand={onExpandScreenshot}
+        />
+
+        {feature.secondaryScreenshot && (
+          <CaseStudyImageFrame
+            project={project}
+            src={feature.secondaryScreenshot.src}
+            thumbSrc={feature.secondaryScreenshot.thumbSrc}
+            alt={feature.secondaryScreenshot.alt}
+            caption={feature.secondaryScreenshot.caption}
+            width={feature.secondaryScreenshot.width || 1600}
+            height={feature.secondaryScreenshot.height || 836}
+            sizes="(max-width: 768px) 100vw, 1080px"
+            eager={false}
+            onExpand={onExpandScreenshot}
+          />
+        )}
+      </WrapperTag>
+    );
+  }
+
+  const imageFirstOnDesktop = index % 2 === 1;
+
+  return (
+    <WrapperTag
+      id={isTopLevelSection ? feature.sectionId : undefined}
+      className={
+        isTopLevelSection
+          ? 'scroll-mt-16 border-t border-black/[0.08] dark:border-white/[0.08] py-14 sm:py-20 space-y-10'
+          : ''
+      }
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div
+          className={`space-y-4 min-w-0 ${
+            hasShot
+              ? imageFirstOnDesktop
+                ? 'lg:col-span-5 lg:order-2'
+                : 'lg:col-span-5 lg:order-1'
+              : 'lg:col-span-12 max-w-3xl'
+          }`}
+        >
+          <div
+            className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${accent.eyebrowText}`}
+          >
+            {feature.eyebrow}
+          </div>
+          <h2 className={headingClass}>{feature.title}</h2>
+          <p className="text-[16px] leading-[1.7] text-[#525252] dark:text-[#B3B3B3]">
+            {feature.description}
+          </p>
+          {feature.highlights.length > 0 && (
+            <ul className="space-y-2 pt-2">
+              {feature.highlights.map((item, hIdx) => (
+                <li
+                  key={hIdx}
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-[#525252] dark:text-[#B3B3B3]"
+                >
+                  <span
+                    className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accent.bulletDot}`}
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {hasShot && feature.screenshot && (
+          <div
+            className={`min-w-0 ${
+              imageFirstOnDesktop
+                ? 'lg:col-span-7 lg:order-1'
+                : 'lg:col-span-7 lg:order-2'
+            }`}
+          >
+            <CaseStudyImageFrame
+              project={project}
+              src={feature.screenshot.src}
+              thumbSrc={feature.screenshot.thumbSrc}
+              alt={feature.screenshot.alt}
+              caption={feature.screenshot.caption}
+              width={feature.screenshot.width || 1600}
+              height={feature.screenshot.height || 836}
+              sizes="(max-width: 1024px) 100vw, 620px"
+              eager={false}
+              onExpand={onExpandScreenshot}
+            />
+          </div>
+        )}
+      </div>
+
+      {feature.secondaryScreenshot && (
+        <CaseStudyImageFrame
+          project={project}
+          src={feature.secondaryScreenshot.src}
+          thumbSrc={feature.secondaryScreenshot.thumbSrc}
+          alt={feature.secondaryScreenshot.alt}
+          caption={feature.secondaryScreenshot.caption}
+          width={feature.secondaryScreenshot.width || 1600}
+          height={feature.secondaryScreenshot.height || 836}
+          sizes="(max-width: 768px) 100vw, 1080px"
+          eager={false}
+          onExpand={onExpandScreenshot}
+        />
+      )}
+    </WrapperTag>
+  );
+};
 
 interface CaseStudySectionsProps {
   project: Project;
@@ -104,9 +318,13 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
   const objectives = cs?.objectives;
   const proposedSolution = cs?.proposedSolution;
   const featureShowcase = cs?.featureShowcase;
+  const hasModularFeatures = Boolean(featureShowcase?.some((f) => Boolean(f.sectionId)));
+  const quantitativeRisk = cs?.quantitativeRisk;
+  const additionalCapabilities = cs?.additionalCapabilities;
   const categorizedTechStack = cs?.categorizedTechStack;
   const architecture = cs?.architecture;
   const engineeringHighlights = cs?.engineeringHighlights;
+  const researchPaper = cs?.researchPaper;
   const developmentProcess = cs?.developmentProcess;
   const challenges = cs?.challenges;
   const results = cs?.results;
@@ -144,19 +362,36 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
             </div>
           )}
 
-          {showFallbackHeroImage && (
+          {cs?.overviewScreenshot ? (
             <div className="pt-4">
               <CaseStudyImageFrame
                 project={project}
-                src={project.imageUrl}
-                thumbSrc={project.thumbnailUrl}
-                alt={`${project.name} application preview`}
-                caption={`${project.name} — Application Preview`}
-                hostLabel={`${project.id}`}
+                src={cs.overviewScreenshot.src}
+                thumbSrc={cs.overviewScreenshot.thumbSrc}
+                alt={cs.overviewScreenshot.alt}
+                caption={cs.overviewScreenshot.caption}
+                width={cs.overviewScreenshot.width || 1600}
+                height={cs.overviewScreenshot.height || 836}
+                sizes="(max-width: 768px) 100vw, 1080px"
                 eager={false}
                 onExpand={onExpandScreenshot}
               />
             </div>
+          ) : (
+            showFallbackHeroImage && (
+              <div className="pt-4">
+                <CaseStudyImageFrame
+                  project={project}
+                  src={project.imageUrl}
+                  thumbSrc={project.thumbnailUrl}
+                  alt={`${project.name} application preview`}
+                  caption={`${project.name} — Application Preview`}
+                  hostLabel={`${project.id}`}
+                  eager={false}
+                  onExpand={onExpandScreenshot}
+                />
+              </div>
+            )
           )}
         </section>
       )}
@@ -230,184 +465,175 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
         </section>
       )}
 
-      {/* 4. Editorial Feature Storytelling or Key Features */}
+      {/* 4. Modular Top-Level Feature Sections (e.g. Portfolio Pro) or Standard Editorial Feature Walkthrough */}
       {featureShowcase && featureShowcase.length > 0 ? (
-        <section
-          id="features"
-          className="scroll-mt-16 border-t border-black/[0.08] dark:border-white/[0.08] py-14 sm:py-20 space-y-16 sm:space-y-24"
-        >
+        hasModularFeatures ? (
+          <>
+            {(() => {
+              let insertedRisk = false;
+              return featureShowcase.map((feature, idx) => {
+                const shouldInsertRiskBefore =
+                  feature.sectionId === 'algorithmic-trading' &&
+                  quantitativeRisk &&
+                  !insertedRisk;
+                if (shouldInsertRiskBefore) insertedRisk = true;
+
+                return (
+                  <React.Fragment key={feature.id}>
+                    {shouldInsertRiskBefore && quantitativeRisk && (
+                      <CaseStudyQuantitativeRiskSection
+                        project={project}
+                        risk={quantitativeRisk}
+                        accent={accent}
+                        headline={headings?.risk}
+                        onExpandScreenshot={onExpandScreenshot}
+                      />
+                    )}
+                    <FeatureShowcaseEntry
+                      project={project}
+                      feature={feature}
+                      index={idx}
+                      accent={accent}
+                      isTopLevelSection={true}
+                      onExpandScreenshot={onExpandScreenshot}
+                    />
+                  </React.Fragment>
+                );
+              });
+            })()}
+          </>
+        ) : (
+          <>
+            <section
+              id="features"
+              className="scroll-mt-16 border-t border-black/[0.08] dark:border-white/[0.08] py-14 sm:py-20 space-y-16 sm:space-y-24"
+            >
+              <div className="max-w-3xl space-y-3">
+                <div
+                  className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${accent.eyebrowText}`}
+                >
+                  Features &amp; Walkthrough
+                </div>
+                <h2 className="text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold tracking-[-0.02em] leading-[1.15] text-[#171717] dark:text-[#F5F5F5]">
+                  {headings?.features || 'Inside the product modules.'}
+                </h2>
+              </div>
+
+              <div className="space-y-16 sm:space-y-24">
+                {featureShowcase.map((feature, idx) => (
+                  <FeatureShowcaseEntry
+                    key={feature.id}
+                    project={project}
+                    feature={feature}
+                    index={idx}
+                    accent={accent}
+                    isTopLevelSection={false}
+                    onExpandScreenshot={onExpandScreenshot}
+                  />
+                ))}
+              </div>
+            </section>
+            {quantitativeRisk && (
+              <CaseStudyQuantitativeRiskSection
+                project={project}
+                risk={quantitativeRisk}
+                accent={accent}
+                headline={headings?.risk}
+                onExpandScreenshot={onExpandScreenshot}
+              />
+            )}
+          </>
+        )
+      ) : (
+        <>
+          {project.keyFeatures && project.keyFeatures.length > 0 && (
+            <section
+              id="features"
+              className="scroll-mt-16 border-t border-black/[0.08] dark:border-white/[0.08] py-14 sm:py-20 space-y-6"
+            >
+              <div className="max-w-3xl space-y-3">
+                <div
+                  className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${accent.eyebrowText}`}
+                >
+                  Capabilities
+                </div>
+                <h2 className="text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold tracking-[-0.02em] leading-[1.15] text-[#171717] dark:text-[#F5F5F5]">
+                  {headings?.features || 'Key features.'}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5 pt-2">
+                {project.keyFeatures.map((feat, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-3 border-t border-black/[0.08] dark:border-white/[0.08] pt-4"
+                  >
+                    <span className="font-mono text-xs text-[#737373] dark:text-[#8E8E8E] pt-0.5">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#171717] dark:text-[#D4D4D4]">
+                      {feat}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {quantitativeRisk && (
+            <CaseStudyQuantitativeRiskSection
+              project={project}
+              risk={quantitativeRisk}
+              accent={accent}
+              headline={headings?.risk}
+              onExpandScreenshot={onExpandScreenshot}
+            />
+          )}
+        </>
+      )}
+
+      {/* Optional Supporting Capabilities Showcase (e.g. Watchlists, Alerts, Admin Console) */}
+      {additionalCapabilities && additionalCapabilities.length > 0 && (
+        <section className="border-t border-black/[0.08] dark:border-white/[0.08] py-14 sm:py-20 space-y-10">
           <div className="max-w-3xl space-y-3">
             <div
               className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${accent.eyebrowText}`}
             >
-              Features &amp; Walkthrough
+              Supporting Capabilities
             </div>
             <h2 className="text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold tracking-[-0.02em] leading-[1.15] text-[#171717] dark:text-[#F5F5F5]">
-              {headings?.features || 'Inside the product modules.'}
+              Watchlists, alerts, auth &amp; governance.
             </h2>
           </div>
 
-          <div className="space-y-16 sm:space-y-24">
-            {featureShowcase.map((feature, idx) => {
-              const hasShot = Boolean(feature.screenshot);
-
-              if (feature.fullWidth && hasShot && feature.screenshot) {
-                return (
-                  <article key={feature.id} className="space-y-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
-                      <div className="lg:col-span-7 space-y-3">
-                        <div
-                          className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${accent.eyebrowText}`}
-                        >
-                          {feature.eyebrow}
-                        </div>
-                        <h3 className="text-[clamp(1.35rem,2.1vw,1.85rem)] font-semibold tracking-[-0.015em] leading-[1.2] text-[#171717] dark:text-[#F5F5F5]">
-                          {feature.title}
-                        </h3>
-                        <p className="text-[16px] leading-[1.7] text-[#525252] dark:text-[#B3B3B3]">
-                          {feature.description}
-                        </p>
-                      </div>
-
-                      {feature.highlights.length > 0 && (
-                        <ul className="lg:col-span-5 space-y-2 border-t lg:border-t-0 lg:border-l border-black/[0.08] dark:border-white/[0.08] pt-4 lg:pt-0 lg:pl-8">
-                          {feature.highlights.map((item, hIdx) => (
-                            <li
-                              key={hIdx}
-                              className="flex items-start gap-2.5 text-sm leading-relaxed text-[#525252] dark:text-[#B3B3B3]"
-                            >
-                              <span
-                                className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accent.bulletDot}`}
-                              />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-
-                    <CaseStudyImageFrame
-                      project={project}
-                      src={feature.screenshot.src}
-                      thumbSrc={feature.screenshot.thumbSrc}
-                      alt={feature.screenshot.alt}
-                      caption={feature.screenshot.caption}
-                      width={feature.screenshot.width || 1600}
-                      height={feature.screenshot.height || 836}
-                      sizes="(max-width: 768px) 100vw, 1080px"
-                      eager={idx === 0}
-                      onExpand={onExpandScreenshot}
-                    />
-                  </article>
-                );
-              }
-
-              const imageFirstOnDesktop = idx % 2 === 1;
-
-              return (
-                <article
-                  key={feature.id}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-                >
-                  <div
-                    className={`space-y-4 min-w-0 ${
-                      hasShot
-                        ? imageFirstOnDesktop
-                          ? 'lg:col-span-5 lg:order-2'
-                          : 'lg:col-span-5 lg:order-1'
-                        : 'lg:col-span-12 max-w-3xl'
-                    }`}
-                  >
-                    <div
-                      className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${accent.eyebrowText}`}
-                    >
-                      {feature.eyebrow}
-                    </div>
-                    <h3 className="text-[clamp(1.35rem,2vw,1.75rem)] font-semibold tracking-[-0.015em] leading-[1.22] text-[#171717] dark:text-[#F5F5F5]">
-                      {feature.title}
-                    </h3>
-                    <p className="text-[16px] leading-[1.7] text-[#525252] dark:text-[#B3B3B3]">
-                      {feature.description}
-                    </p>
-                    {feature.highlights.length > 0 && (
-                      <ul className="space-y-2 pt-2">
-                        {feature.highlights.map((item, hIdx) => (
-                          <li
-                            key={hIdx}
-                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[#525252] dark:text-[#B3B3B3]"
-                          >
-                            <span
-                              className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accent.bulletDot}`}
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-
-                  {hasShot && feature.screenshot && (
-                    <div
-                      className={`min-w-0 ${
-                        imageFirstOnDesktop
-                          ? 'lg:col-span-7 lg:order-1'
-                          : 'lg:col-span-7 lg:order-2'
-                      }`}
-                    >
-                      <CaseStudyImageFrame
-                        project={project}
-                        src={feature.screenshot.src}
-                        thumbSrc={feature.screenshot.thumbSrc}
-                        alt={feature.screenshot.alt}
-                        caption={feature.screenshot.caption}
-                        width={feature.screenshot.width || 1600}
-                        height={feature.screenshot.height || 836}
-                        sizes="(max-width: 1024px) 100vw, 620px"
-                        eager={false}
-                        onExpand={onExpandScreenshot}
-                      />
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      ) : (
-        project.keyFeatures &&
-        project.keyFeatures.length > 0 && (
-          <section
-            id="features"
-            className="scroll-mt-16 border-t border-black/[0.08] dark:border-white/[0.08] py-14 sm:py-20 space-y-6"
-          >
-            <div className="max-w-3xl space-y-3">
-              <div
-                className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${accent.eyebrowText}`}
-              >
-                Capabilities
-              </div>
-              <h2 className="text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold tracking-[-0.02em] leading-[1.15] text-[#171717] dark:text-[#F5F5F5]">
-                {headings?.features || 'Key features.'}
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5 pt-2">
-              {project.keyFeatures.map((feat, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-3 border-t border-black/[0.08] dark:border-white/[0.08] pt-4"
-                >
-                  <span className="font-mono text-xs text-[#737373] dark:text-[#8E8E8E] pt-0.5">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#171717] dark:text-[#D4D4D4]">
-                    {feat}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+            {additionalCapabilities.map((cap) => (
+              <div key={cap.title} className="space-y-4 min-w-0">
+                {cap.screenshot && (
+                  <CaseStudyImageFrame
+                    project={project}
+                    src={cap.screenshot.src}
+                    thumbSrc={cap.screenshot.thumbSrc}
+                    alt={cap.screenshot.alt}
+                    width={cap.screenshot.width || 1600}
+                    height={cap.screenshot.height || 836}
+                    sizes="(max-width: 768px) 100vw, 520px"
+                    eager={false}
+                    onExpand={onExpandScreenshot}
+                  />
+                )}
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-semibold text-[#171717] dark:text-[#F5F5F5]">
+                    {cap.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#525252] dark:text-[#B3B3B3]">
+                    {cap.summary}
                   </p>
                 </div>
-              ))}
-            </div>
-          </section>
-        )
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {/* 5. System Architecture */}
@@ -437,6 +663,7 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
             </div>
 
             {architecture.diagramVariant === 'taskflow' && <TaskFlowArchitectureDiagram />}
+            {architecture.diagramVariant === 'portfolio-pro' && <PortfolioProArchitectureDiagram />}
 
             {architecture.components && architecture.components.length > 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 pt-2">
@@ -550,7 +777,7 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
       )}
 
       {/* 8. Screenshot Gallery */}
-      {screenshots && screenshots.length > 0 && (
+      {screenshots && screenshots.length > 0 && cs?.showGallerySection !== false && (
         <section
           id="gallery"
           className="scroll-mt-16 border-t border-black/[0.08] dark:border-white/[0.08] py-14 sm:py-20 space-y-8"
@@ -577,6 +804,15 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
             onExpandImage={onExpandGalleryImage}
           />
         </section>
+      )}
+
+      {/* 8b. Unpublished Research Paper Section */}
+      {researchPaper && (
+        <CaseStudyResearchSection
+          paper={researchPaper}
+          accent={accent}
+          headline={headings?.research}
+        />
       )}
 
       {/* 9. Development Process (Optional) */}

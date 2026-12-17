@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { Suspense, useMemo } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import {
   Compass,
@@ -18,7 +18,10 @@ import {
 } from 'lucide-react';
 import type { AppRegistration, WindowContentProps, AppId } from '../../types/window.types';
 import { ProjectsExplorer } from '../../applications/Projects/ProjectsExplorer';
-import { CaseStudyView } from '../../applications/Projects/case-study';
+
+const CaseStudyView = React.lazy(
+  () => import('../../applications/Projects/case-study/CaseStudyView')
+);
 import { PROJECTS_DATA } from '../../data/projects';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import { AILabWindow } from '../../applications/AIAssistant/AILabWindow';
@@ -61,13 +64,21 @@ const ProjectsContent: React.FC<WindowContentProps> = ({ onClose }) => {
 
       <AnimatePresence mode="wait">
         {activeCaseStudyProject && (
-          <CaseStudyView
-            key={activeCaseStudyProject.id}
-            project={activeCaseStudyProject}
-            allProjects={PROJECTS_DATA}
-            onBack={closeProjectCaseStudy}
-            onSelectProject={(projectId) => openProjectCaseStudy(projectId)}
-          />
+          <Suspense
+            fallback={
+              <div className="flex h-full w-full items-center justify-center bg-[#F8F8F7] dark:bg-[#121212] text-xs font-medium text-[#737373]">
+                Loading case study...
+              </div>
+            }
+          >
+            <CaseStudyView
+              key={activeCaseStudyProject.id}
+              project={activeCaseStudyProject}
+              allProjects={PROJECTS_DATA}
+              onBack={closeProjectCaseStudy}
+              onSelectProject={(projectId) => openProjectCaseStudy(projectId)}
+            />
+          </Suspense>
         )}
       </AnimatePresence>
     </div>

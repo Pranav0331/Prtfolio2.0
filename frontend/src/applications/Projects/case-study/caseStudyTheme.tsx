@@ -67,6 +67,19 @@ const ACCENT_MAP: Record<ProjectAccentColor, EditorialAccentTokens> = {
     sidebarActive:
       'bg-amber-500/[0.10] dark:bg-amber-400/[0.12] text-[#171717] dark:text-[#F5F5F5]',
   },
+  fintech: {
+    eyebrowText: 'text-teal-700 dark:text-teal-400',
+    heroTint: 'bg-[#EDF3F7] dark:bg-[#0D1623]',
+    heroBorder: 'border-teal-900/10 dark:border-teal-400/20',
+    softSurface: 'bg-[#0F172A]/[0.03] dark:bg-[#0F172A]/60',
+    subtleBorder: 'border-teal-900/10 dark:border-teal-400/20',
+    buttonBg:
+      'bg-[#0F172A] hover:bg-[#1E293B] text-white dark:bg-teal-500 dark:hover:bg-teal-400 dark:text-[#071019]',
+    bulletDot: 'bg-teal-600 dark:bg-teal-400',
+    underlineBg: 'bg-teal-600 dark:bg-teal-400',
+    sidebarActive:
+      'bg-teal-600/[0.10] dark:bg-teal-400/[0.14] text-[#171717] dark:text-[#F5F5F5]',
+  },
 };
 
 export function resolveProjectAccent(project: Project): EditorialAccentTokens {

@@ -12,7 +12,7 @@ export interface ProjectLinks {
   liveDemo?: string;
 }
 
-export type ProjectAccentColor = 'blue' | 'emerald' | 'violet' | 'amber';
+export type ProjectAccentColor = 'blue' | 'emerald' | 'violet' | 'amber' | 'fintech';
 
 export interface ProjectScreenshot {
   id: string;
@@ -26,12 +26,79 @@ export interface ProjectScreenshot {
 
 export interface ProjectFeatureShowcaseItem {
   id: string;
+  sectionId?: string;
+  navLabel?: string;
   eyebrow: string;
   title: string;
   description: string;
   highlights: string[];
   screenshot?: ProjectScreenshot;
+  secondaryScreenshot?: ProjectScreenshot;
   fullWidth?: boolean;
+}
+
+export interface ProjectRiskMetricFormula {
+  id: string;
+  name: string;
+  formulaHtml?: string;
+  numerator?: string;
+  denominator?: string;
+  prefix?: string;
+  expression?: string;
+  variables?: string;
+  explanation: string;
+  implementationStatus: 'Implemented in Backend' | 'Research Paper Scope';
+}
+
+export interface ProjectQuantitativeRisk {
+  eyebrow?: string;
+  headline?: string;
+  summary: string;
+  disclaimer: string;
+  metrics: ProjectRiskMetricFormula[];
+  screenshot?: ProjectScreenshot;
+}
+
+export interface ProjectResearchEquation {
+  label: string;
+  prefix?: string;
+  numerator?: string;
+  denominator?: string;
+  expression?: string;
+  variables?: string;
+  context: string;
+}
+
+export interface ProjectResearchComparisonRow {
+  concept: string;
+  status: 'Implemented in Codebase' | 'Future / Theoretical Scope';
+  details: string;
+}
+
+export interface ProjectResearchPaper {
+  title: string;
+  authors: string[];
+  affiliation?: string;
+  status: 'Unpublished Research Paper';
+  pdfUrl: string;
+  downloadFileName: string;
+  pdfSizeLabel?: string;
+  pageCount?: number;
+  abstract: string;
+  problemOverview: string;
+  objectives: string[];
+  methodology: string[];
+  equations?: ProjectResearchEquation[];
+  findings: string[];
+  limitations: string[];
+  futureDirections?: string[];
+  implementationMapping: ProjectResearchComparisonRow[];
+}
+
+export interface ProjectCapabilityItem {
+  title: string;
+  summary: string;
+  screenshot?: ProjectScreenshot;
 }
 
 export interface ProjectSectionHeadings {
@@ -42,6 +109,8 @@ export interface ProjectSectionHeadings {
   architecture?: string;
   techStack?: string;
   engineering?: string;
+  risk?: string;
+  research?: string;
   gallery?: string;
   results?: string;
 }
@@ -66,7 +135,7 @@ export interface ProjectArchitecture {
   components?: ProjectArchitectureComponent[];
   diagramUrl?: string;
   diagramCaption?: string;
-  diagramVariant?: 'taskflow';
+  diagramVariant?: 'taskflow' | 'portfolio-pro';
 }
 
 export interface ProjectDevelopmentPhase {
@@ -104,14 +173,19 @@ export interface ProjectCaseStudy {
   proposedSolution?: string;
   sectionHeadings?: ProjectSectionHeadings;
   showHeroTechBadges?: boolean;
+  overviewScreenshot?: ProjectScreenshot;
   featureShowcase?: ProjectFeatureShowcaseItem[];
+  quantitativeRisk?: ProjectQuantitativeRisk;
+  additionalCapabilities?: ProjectCapabilityItem[];
   categorizedTechStack?: ProjectTechCategory[];
   architecture?: ProjectArchitecture;
   engineeringHighlights?: ProjectEngineeringHighlight[];
+  researchPaper?: ProjectResearchPaper;
   developmentProcess?: ProjectDevelopmentPhase[];
   challenges?: ProjectChallengeItem[];
   results?: ProjectResults;
   screenshots?: ProjectScreenshot[];
+  showGallerySection?: boolean;
   accentColor?: ProjectAccentColor;
 }
 

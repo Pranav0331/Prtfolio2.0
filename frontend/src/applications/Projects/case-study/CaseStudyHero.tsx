@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, FolderGit2 } from 'lucide-react';
+import { ExternalLink, FileText, FolderGit2 } from 'lucide-react';
 import type { Project } from '../../../types/project.types';
 import {
   getStatusDotClass,
@@ -9,9 +9,13 @@ import {
 
 interface CaseStudyHeroProps {
   project: Project;
+  onNavigateSection?: (sectionId: string) => void;
 }
 
-export const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({ project }) => {
+export const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({
+  project,
+  onNavigateSection,
+}) => {
   const accent = resolveProjectAccent(project);
   const cs = project.caseStudy;
   const headline = cs?.headline || project.name;
@@ -60,7 +64,7 @@ export const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({ project }) => {
           </div>
 
           {/* Minimal Action Buttons */}
-          {(project.links.liveDemo || project.links.github) && (
+          {(project.links.liveDemo || project.links.github || cs?.researchPaper) && (
             <div className="flex flex-wrap items-center gap-3 pt-1">
               {project.links.liveDemo && (
                 <a
@@ -85,6 +89,17 @@ export const CaseStudyHero: React.FC<CaseStudyHeroProps> = ({ project }) => {
                   <span>GitHub Source</span>
                   <ExternalLink className="h-3.5 w-3.5 text-[#737373] dark:text-[#8E8E8E]" />
                 </a>
+              )}
+
+              {cs?.researchPaper && onNavigateSection && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('research')}
+                  className="inline-flex items-center gap-2 rounded-md border border-black/15 dark:border-white/15 bg-white dark:bg-[#181818] hover:bg-black/[0.03] dark:hover:bg-white/[0.06] px-4 py-2.5 text-xs sm:text-sm font-medium text-[#171717] dark:text-[#F5F5F5] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                >
+                  <FileText className={`h-4 w-4 ${accent.eyebrowText}`} />
+                  <span>Research Paper</span>
+                </button>
               )}
             </div>
           )}

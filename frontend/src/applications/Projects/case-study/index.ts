@@ -4,5 +4,8 @@ export * from './CaseStudySidebar';
 export * from './CaseStudySections';
 export * from './CaseStudyGallery';
 export * from './CaseStudyImageFrame';
+export * from './CaseStudyQuantitativeRiskSection';
+export * from './CaseStudyResearchSection';
 export * from './TaskFlowArchitectureDiagram';
+export * from './PortfolioProArchitectureDiagram';
 export * from './caseStudyTheme';
