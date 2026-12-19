@@ -12,7 +12,14 @@ export interface ProjectLinks {
   liveDemo?: string;
 }
 
-export type ProjectAccentColor = 'blue' | 'emerald' | 'violet' | 'amber' | 'fintech' | 'identity';
+export type ProjectAccentColor =
+  | 'blue'
+  | 'indigo'
+  | 'emerald'
+  | 'violet'
+  | 'amber'
+  | 'fintech'
+  | 'identity';
 
 export interface ProjectScreenshot {
   id: string;
@@ -47,7 +54,14 @@ export interface ProjectFeatureShowcaseItem {
   fullWidth?: boolean;
 }
 
+export interface ProjectSolutionWorkflowStep {
+  label: string;
+  detail: string;
+  status: 'Implemented' | 'Prototype Mock';
+}
+
 export interface ProjectFutureRoadmap {
+  navLabel?: string;
   eyebrow?: string;
   title: string;
   statusLabel: string;
@@ -154,7 +168,7 @@ export interface ProjectArchitecture {
   components?: ProjectArchitectureComponent[];
   diagramUrl?: string;
   diagramCaption?: string;
-  diagramVariant?: 'taskflow' | 'portfolio-pro' | 'verifi' | 'aiflow';
+  diagramVariant?: 'taskflow' | 'portfolio-pro' | 'verifi' | 'aiflow' | 'econsult';
 }
 
 export interface ProjectDevelopmentPhase {
@@ -188,8 +202,10 @@ export interface ProjectCaseStudy {
   duration?: string;
   overview?: string;
   problemStatement?: string;
+  problemScreenshot?: ProjectScreenshot;
   objectives?: string[];
   proposedSolution?: string;
+  solutionWorkflowSteps?: ProjectSolutionWorkflowStep[];
   sectionHeadings?: ProjectSectionHeadings;
   showHeroTechBadges?: boolean;
   overviewScreenshot?: ProjectScreenshot;

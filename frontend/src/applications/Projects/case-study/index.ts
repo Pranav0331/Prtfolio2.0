@@ -11,4 +11,5 @@ export * from './TaskFlowArchitectureDiagram';
 export * from './PortfolioProArchitectureDiagram';
 export * from './VerifiArchitectureDiagram';
 export * from './AIFlowArchitectureDiagram';
+export * from './EConsultArchitectureDiagram';
 export * from './caseStudyTheme';

@@ -11,6 +11,7 @@ import { CaseStudyGallery } from './CaseStudyGallery';
 import { CaseStudyImageFrame } from './CaseStudyImageFrame';
 import { CaseStudyQuantitativeRiskSection } from './CaseStudyQuantitativeRiskSection';
 import { CaseStudyResearchSection } from './CaseStudyResearchSection';
+import { EConsultArchitectureDiagram } from './EConsultArchitectureDiagram';
 import { PortfolioProArchitectureDiagram } from './PortfolioProArchitectureDiagram';
 import { TaskFlowArchitectureDiagram } from './TaskFlowArchitectureDiagram';
 import { VerifiArchitectureDiagram } from './VerifiArchitectureDiagram';
@@ -97,7 +98,10 @@ export function getAvailableCaseStudySections(project: Project): CaseStudyTocSec
     sections.push({ id: 'research', label: 'Research' });
   }
   if (cs?.futureRoadmap) {
-    sections.push({ id: 'future-roadmap', label: 'Future Roadmap' });
+    sections.push({
+      id: 'future-roadmap',
+      label: cs.futureRoadmap.navLabel || 'Future Roadmap',
+    });
   }
   if (cs?.developmentProcess && cs.developmentProcess.length > 0) {
     sections.push({ id: 'process', label: 'Process' });
@@ -530,6 +534,23 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
               </div>
             )}
           </div>
+
+          {cs?.problemScreenshot && (
+            <div className="pt-2">
+              <CaseStudyImageFrame
+                project={project}
+                src={cs.problemScreenshot.src}
+                thumbSrc={cs.problemScreenshot.thumbSrc}
+                alt={cs.problemScreenshot.alt}
+                caption={cs.problemScreenshot.caption}
+                width={cs.problemScreenshot.width || 1600}
+                height={cs.problemScreenshot.height || 1251}
+                sizes="(max-width: 768px) 100vw, 1080px"
+                eager={false}
+                onExpand={onExpandScreenshot}
+              />
+            </div>
+          )}
         </section>
       )}
 
@@ -537,7 +558,7 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
       {proposedSolution && (
         <section
           id="solution"
-          className="scroll-mt-16 border-t border-black/[0.08] dark:border-white/[0.08] py-14 sm:py-20"
+          className="scroll-mt-16 border-t border-black/[0.08] dark:border-white/[0.08] py-14 sm:py-20 space-y-8"
         >
           <div className="max-w-3xl space-y-4">
             <div
@@ -552,6 +573,43 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
               {proposedSolution}
             </p>
           </div>
+
+          {cs?.solutionWorkflowSteps && cs.solutionWorkflowSteps.length > 0 && (
+            <div
+              aria-label="Prototype solution workflow"
+              className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#FFFFFF] dark:bg-[#181818] p-5 sm:p-6 space-y-3"
+            >
+              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#737373] dark:text-[#8E8E8E]">
+                Prototype Pipeline — Implemented Client Logic vs. Mock Demonstration Stages
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {cs.solutionWorkflowSteps.map((step, sIdx) => (
+                  <div
+                    key={step.label}
+                    className="rounded-md border border-black/[0.07] dark:border-white/[0.08] bg-[#F8F8F7] dark:bg-[#121212] p-3.5 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#171717] dark:text-[#F5F5F5]">
+                        {String(sIdx + 1).padStart(2, '0')} · {step.label}
+                      </span>
+                      <span
+                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium border ${
+                          step.status === 'Implemented'
+                            ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                            : 'border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300'
+                        }`}
+                      >
+                        {step.status}
+                      </span>
+                    </div>
+                    <p className="text-xs leading-relaxed text-[#525252] dark:text-[#B3B3B3]">
+                      {step.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       )}
 
@@ -756,6 +814,7 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
             {architecture.diagramVariant === 'portfolio-pro' && <PortfolioProArchitectureDiagram />}
             {architecture.diagramVariant === 'verifi' && <VerifiArchitectureDiagram />}
             {architecture.diagramVariant === 'aiflow' && <AIFlowArchitectureDiagram />}
+            {architecture.diagramVariant === 'econsult' && <EConsultArchitectureDiagram />}
 
             {architecture.components && architecture.components.length > 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 pt-2">

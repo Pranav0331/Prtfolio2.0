@@ -280,7 +280,11 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
               aria-label="Case study sections"
               className="sticky top-0 z-20 border-b border-black/[0.08] dark:border-white/[0.08] bg-[#F8F8F7]/95 dark:bg-[#121212]/95 backdrop-blur-md select-none"
             >
-              <div className="mx-auto max-w-[1120px] px-6 sm:px-10 lg:px-14 flex items-center gap-4 lg:gap-[18px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div
+                className={`mx-auto max-w-[1120px] px-6 sm:px-10 lg:px-14 flex items-center ${
+                  sections.length > 10 ? 'gap-3 lg:gap-3.5' : 'gap-4 lg:gap-[18px]'
+                } overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+              >
                 {sections.map((sec) => {
                   const isActive = activeSectionId === sec.id;
                   return (
@@ -289,7 +293,9 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
                       type="button"
                       onClick={() => scrollToSection(sec.id)}
                       aria-current={isActive ? 'true' : undefined}
-                      className={`relative whitespace-nowrap py-3.5 text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
+                      className={`relative whitespace-nowrap py-3.5 ${
+                        sections.length > 10 ? 'text-xs' : 'text-xs sm:text-[13px]'
+                      } font-medium transition-colors cursor-pointer ${
                         isActive
                           ? 'text-[#171717] dark:text-[#F5F5F5]'
                           : 'text-[#737373] dark:text-[#8E8E8E] hover:text-[#171717] dark:hover:text-[#D4D4D4]'

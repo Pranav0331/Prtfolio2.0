@@ -28,6 +28,19 @@ const ACCENT_MAP: Record<ProjectAccentColor, EditorialAccentTokens> = {
     sidebarActive:
       'bg-black/[0.06] dark:bg-white/[0.08] text-[#171717] dark:text-[#F5F5F5]',
   },
+  indigo: {
+    eyebrowText: 'text-indigo-700 dark:text-indigo-400',
+    heroTint: 'bg-[#EDF1FB] dark:bg-[#0D1324]',
+    heroBorder: 'border-indigo-900/15 dark:border-indigo-400/20',
+    softSurface: 'bg-indigo-950/[0.03] dark:bg-[#0D1324]/70',
+    subtleBorder: 'border-indigo-900/15 dark:border-indigo-400/20',
+    buttonBg:
+      'bg-[#0F172A] hover:bg-[#1E293B] text-white dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:text-white',
+    bulletDot: 'bg-indigo-600 dark:bg-indigo-400',
+    underlineBg: 'bg-indigo-600 dark:bg-indigo-400',
+    sidebarActive:
+      'bg-indigo-600/[0.10] dark:bg-indigo-400/[0.14] text-[#171717] dark:text-[#F5F5F5]',
+  },
   emerald: {
     eyebrowText: 'text-emerald-700 dark:text-emerald-400',
     heroTint: 'bg-[#ECFDF5]/80 dark:bg-[#121D19]',

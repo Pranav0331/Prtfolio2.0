@@ -3,36 +3,520 @@ import type { Project } from '../types/project.types';
 export const PROJECTS_DATA: Project[] = [
   {
     id: 'sentiment-analysis',
-    name: 'Sentiment Analysis of eConsultation Comments',
-    category: 'Artificial Intelligence / NLP',
+    name: 'eConsult AI',
+    category: 'Artificial Intelligence / NLP / Data Visualization / GovTech',
     categorySlug: 'ai-ml',
     description:
-      'AI-powered platform for analyzing public consultation comments, sentiment classification, word clouds and summaries.',
+      'Sentiment Analysis for eConsultation Feedback — an interactive Smart India Hackathon 2025 frontend prototype combining keyword-based sentiment classification, frequency word clouds, structured summary views, and client-side live feedback monitoring.',
     detailedDescription:
-      'Advanced natural language processing platform developed for analyzing high-volume public consultation feedback. Features sentiment classification, polarity scoring, dynamic word clouds, and automated executive summaries for policy stakeholders.',
+      'Developed as a Smart India Hackathon 2025 frontend prototype (Team: AI Governance Solutions · Problem Statement ID: SIH2025_AI_001), eConsult AI demonstrates how public consultation feedback can be organized, classified, and visualized in one browser workspace. All current runtime behavior—batch lexicon classification, stop-word frequency filtering, predefined summary mockups, sample CSV previews, and live debounced comment monitoring—executes client-side in React and TypeScript with Recharts and shadcn/ui, without a connected backend, database, or external ML/LLM service.',
     problemSolved:
-      'Eliminates the manual bottleneck of analyzing thousands of citizen policy comments by automatically classifying public sentiment and surfacing recurring themes.',
+      'Public eConsultation portals receive high volumes of unstructured citizen comments on draft legislation and civic initiatives. Reviewing lengthy feedback manually makes it difficult to gauge overall positive, negative, and neutral balance, spot recurring policy themes, or distill actionable takeaways consistently across large batches.',
     keyFeatures: [
-      'Automated sentiment classification & polarity scoring',
-      'Dynamic interactive word cloud visualization',
-      'Topic extraction and executive comment summaries',
-      'Clean interactive analytics dashboard built with React',
+      'Batch sentiment classification via positive/negative keyword matching with donut and bar charts',
+      'Word Cloud Generator using normalization, 43 stop-word filtering, and ranked top-10 frequency terms',
+      'AI Summary prototype UI displaying Executive Overview, Positive Highlights, Improvements, and Critical Issues',
+      'Live Comments Analysis with 500ms debounced typing detection, -3 negative phrases, and cumulative trend lines',
     ],
-    technologies: ['Python', 'NLP', 'Machine Learning', 'React'],
+    technologies: [
+      'React 18',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Recharts',
+      'Framer Motion',
+    ],
     contribution:
-      'Engineered the NLP sentiment classification pipeline, integrated analytics dashboards, and deployed the full interactive frontend.',
-    imageUrl: '/assets/projects/sentiment-analysis/preview.png',
+      'Designed and built the responsive React + TypeScript prototype across six stateful views, client-side keyword/phrase scoring utilities, Recharts visualizations, and Vercel deployment.',
+    imageUrl: '/assets/projects/sentiment-analysis/preview.webp',
+    thumbnailUrl: '/assets/projects/sentiment-analysis/preview-thumb.webp',
     fallbackGradient: 'from-blue-600 via-indigo-600 to-cyan-500',
     iconName: 'sparkles',
     links: {
-      // Verified Live Demo URL
       liveDemo: 'https://sentiment-analysis--sih.vercel.app/',
-      // Configure your repository URL when ready:
-      // github: 'https://github.com/Pranav0331/sentiment-analysis',
+      github: 'https://github.com/Pranav0331/Sentiment-Analysis',
     },
     featured: true,
-    status: 'Live',
-    date: '2024',
+    status: 'Prototype',
+    date: '2025',
+    caseStudy: {
+      accentColor: 'indigo',
+      headline: 'Turning public feedback into meaningful insights.',
+      subtitle:
+        'Sentiment Analysis for eConsultation Feedback · Smart India Hackathon 2025 Frontend Prototype',
+      platform: 'Frontend Prototype (Browser / Vercel)',
+      coreStackSummary: 'React 18 · TypeScript · Recharts · Tailwind CSS · shadcn/ui',
+      overview:
+        'eConsult AI is a browser-based interactive prototype exploring how public eConsultation feedback can be reviewed through four interconnected analytical modules: Sentiment Analysis, Word Cloud Generator, AI Summary, and Live Analysis. Built using React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui primitives, Recharts, and Framer Motion for Smart India Hackathon 2025, the application models an accessible decision-support interface while keeping every computation deterministic and client-side.',
+      overviewScreenshot: {
+        id: 'econsult-landing',
+        src: '/assets/projects/sentiment-analysis/landing.webp',
+        thumbSrc: '/assets/projects/sentiment-analysis/landing-thumb.webp',
+        alt: 'eConsult AI landing page introducing Smart India Hackathon 2025 sentiment analysis modules',
+        caption:
+          'Home view — Smart India Hackathon 2025 hero and direct navigation cards across Sentiment Analysis, Word Cloud, AI Summary, and Live Analysis.',
+        width: 1600,
+        height: 834,
+      },
+      problemStatement:
+        'Consultation portals gather free-form citizen text covering varied policy clauses, service complaints, and constructive suggestions. Manual triage across unstructured comments is slow and inconsistent—often failing to capture shifting sentiment trends, frequently repeated concerns, negative phrasing, or a structured executive overview across positive, negative, and neutral submissions.',
+      problemScreenshot: {
+        id: 'econsult-about',
+        src: '/assets/projects/sentiment-analysis/about.webp',
+        thumbSrc: '/assets/projects/sentiment-analysis/about-thumb.webp',
+        alt: 'eConsult AI About page showing the Problem Statement, Proposed Solution, and 4-step workflow',
+        caption:
+          'About & Problem Context — Documenting public consultation challenges alongside the 4-stage analytical pipeline (Data Collection, AI Processing, Insights Generation, Decision Support).',
+        width: 1600,
+        height: 1251,
+      },
+      objectives: [
+        'Organize unstructured citizen comments into Positive, Negative, and Neutral distributions',
+        'Surface recurring consultation keywords through normalization, stop-word removal, and frequency ranking',
+        'Demonstrate a structured executive summary layout separating strengths, improvements, and critical blockers',
+        'Provide immediate visual feedback on typed input via debounced client-side classification and trend charts',
+        'Communicate the Smart India Hackathon 2025 GovTech workflow clearly before connecting backend ML/NLP services',
+      ],
+      proposedSolution:
+        'eConsult AI demonstrates how multi-angle feedback analysis fits inside a single unified workspace rather than isolated spreadsheets and text documents. The browser prototype implements genuine client-side lexicon scoring, punctuation-stripped frequency counting, 500ms debounced phrase matching, and interactive Recharts dashboards, while clearly isolating simulated demonstration steps—the sample CSV file loader and predefined AI summary mockup—until an external NLP backend is wired in.',
+      solutionWorkflowSteps: [
+        {
+          label: 'Feedback Input',
+          detail: 'Newline-delimited manual text, live typed input, and pre-populated sample consultation passages across pages.',
+          status: 'Implemented',
+        },
+        {
+          label: 'Text Processing',
+          detail: 'Lowercasing, regex punctuation removal, whitespace splitting, length filtering (>2 chars), and 43 stop-word removal.',
+          status: 'Implemented',
+        },
+        {
+          label: 'Sentiment Rules',
+          detail: 'Batch positive/negative word matching plus live -3 multi-word negative phrase prioritization with heuristic scores.',
+          status: 'Implemented',
+        },
+        {
+          label: 'Keyword Extraction',
+          detail: 'Frequency map sorting up to 50 terms and sizing the top 10 keywords linearly from 12px to 48px.',
+          status: 'Implemented',
+        },
+        {
+          label: 'Summary View',
+          detail: 'Displays predefined Executive Summary, Positive Highlights, Improvements, and Critical Issues cards after a 2s delay.',
+          status: 'Prototype Mock',
+        },
+        {
+          label: 'CSV Batch Loader',
+          detail: 'Accepts a .csv selection (train.csv demo) and populates 5 sample citizen comments instead of parsing uploaded CSV rows.',
+          status: 'Prototype Mock',
+        },
+      ],
+      sectionHeadings: {
+        overview: 'Turning raw eConsultation comments into structured views.',
+        problem: 'Manual triage breaks down on unstructured civic feedback.',
+        solution: 'From unstructured comments to understandable insights.',
+        architecture: 'Frontend-only React SPA architecture.',
+        techStack: 'Implemented browser & visualization stack.',
+        engineering: 'Prototype design choices & NLP honesty.',
+        results: 'Prototype scope reflections & takeaways.',
+      },
+      showGallerySection: false,
+      featureShowcase: [
+        {
+          id: 'econsult-sentiment',
+          sectionId: 'sentiment-analysis',
+          navLabel: 'Sentiment Analysis',
+          eyebrow: 'Primary Module & Batch Input',
+          title: 'Keyword-based sentiment classification & CSV prototype workflow.',
+          description:
+            'In SentimentAnalysisPage.tsx, comments entered line-by-line are split into lowercase tokens and scored (+1 / -1) against curated positive (10-term) and negative (9-term) word lists after a simulated 1500ms delay. Confidence indicators are heuristic calculations—0.6 + |score| * 0.1 capped at 0.95, or 0.5 + Math.random() * 0.3 for neutral—rather than calibrated machine learning probabilities.',
+          highlights: [
+            'Supports both Manual Input (newline-delimited comments) and a Prototype CSV Upload Interface tab',
+            'Rule-based scoring classifies each entry as Positive, Negative, or Neutral with color-coded icons and badges',
+            'Known NLP limitations: literal token matching does not handle sarcasm, subtle negation, ambiguous phrasing, or regional languages',
+            'Prototype CSV Upload (handleFileUpload): verifies .csv file selection and loads 5 representative sample comments for preview rather than parsing arbitrary CSV columns',
+          ],
+          workflowSteps: [
+            'Manual / .csv Tab',
+            'Lowercase Token Split',
+            'Lexicon Match (+1 / -1)',
+            'Heuristic Confidence',
+            'Charts & Comment Cards',
+          ],
+          screenshot: {
+            id: 'econsult-preview',
+            src: '/assets/projects/sentiment-analysis/preview.webp',
+            thumbSrc: '/assets/projects/sentiment-analysis/preview-thumb.webp',
+            alt: 'eConsult AI Sentiment Analysis page showing CSV upload status, Donut chart, and Analysis Summary',
+            caption:
+              'Sentiment Analysis Workspace — Input panel paired with Live Sentiment Distribution (Recharts PieChart) and summary counters.',
+            width: 1600,
+            height: 1263,
+          },
+          extraScreenshots: [
+            {
+              id: 'econsult-csv-upload',
+              src: '/assets/projects/sentiment-analysis/csv-upload.webp',
+              thumbSrc: '/assets/projects/sentiment-analysis/csv-upload-thumb.webp',
+              alt: 'Prototype CSV Upload Interface showing train.csv selected with 5 sample comments analyzed',
+              caption:
+                'Prototype CSV Upload Interface — Demonstrates the intended batch workflow; selecting a .csv populates 5 sample citizen comments.',
+              width: 1600,
+              height: 842,
+            },
+            {
+              id: 'econsult-sentiment-results',
+              src: '/assets/projects/sentiment-analysis/sentiment-results.webp',
+              thumbSrc: '/assets/projects/sentiment-analysis/sentiment-results-thumb.webp',
+              alt: 'Detailed Sentiment Breakdown bar chart, percentage progress bars, and Individual Results comment list',
+              caption:
+                'Sentiment Breakdown & Individual Results — Per-category counts, percentage progress bars, and itemized classification cards.',
+              width: 1600,
+              height: 831,
+            },
+          ],
+          disclaimer:
+            'Prototype Disclosure: Batch sentiment classification executes purely client-side via keyword lists with heuristic confidence values, and CSV selection injects 5 predefined sample comments without file-row parsing.',
+        },
+        {
+          id: 'econsult-wordcloud',
+          sectionId: 'word-cloud',
+          navLabel: 'Word Cloud',
+          eyebrow: 'Keyword Extraction & Frequency',
+          title: 'Lexical tokenization, stop-word filtering & top-10 word cloud.',
+          description:
+            'WordCloudPage.tsx auto-generates an interactive keyword cloud on mount from 10 sample citizen-feedback sentences and updates whenever the user clicks Generate Word Cloud (simulated 1000ms processing state). Text is lowercased, stripped of punctuation via /[^\\w\\s]/g, tokenized on whitespace, and filtered against words <= 2 characters and a 43-term COMMON_WORDS stop-word set before ranking up to 50 terms.',
+          highlights: [
+            'Computes exact term counts across cleaned tokens rather than heuristic estimates',
+            'Top 10 keywords appear in both a ranked sidebar with frequency badges and a responsive typography cloud',
+            'Scales display size linearly from 12px to 48px proportional to count / maxCount with hover scale and frequency tooltips',
+            'Designed strictly as frequency-based lexical analysis—does not claim semantic topic modeling or embeddings',
+          ],
+          screenshot: {
+            id: 'econsult-word-cloud',
+            src: '/assets/projects/sentiment-analysis/word-cloud.webp',
+            thumbSrc: '/assets/projects/sentiment-analysis/word-cloud-thumb.webp',
+            alt: 'eConsult AI Word Cloud Generator showing ranked Top Keywords sidebar and sized keyword visualization',
+            caption:
+              'Word Cloud Generator — Ranked Top Keywords sidebar paired with proportionally sized, multi-color keyword visualization.',
+            width: 1600,
+            height: 1092,
+          },
+        },
+        {
+          id: 'econsult-summary',
+          sectionId: 'ai-summary',
+          navLabel: 'AI Summary',
+          eyebrow: 'AI Summary — Prototype Demonstration',
+          title: 'Structured 4-panel feedback summary interface.',
+          description:
+            'AISummaryPage.tsx demonstrates how policy reviewers could digest dense consultation threads at a glance. Accepting multi-paragraph text with live character and word counters, the interface structures findings into four actionable blocks: Executive Summary (with sentiment badge, 82.0% heuristic confidence, and copy-to-clipboard action), Positive Highlights, Areas for Improvement, and Critical Issues.',
+          highlights: [
+            'Input workspace tracks live character and word counts alongside a Generate AI Summary trigger',
+            'Separates constructive strengths from operational friction and high-severity blockers using semantic color coding',
+            'Includes one-click clipboard copy handling via useToast notification state',
+            'Prototype Status: Currently returns a predefined static mockSummary object after a 2000ms timeout—not dynamic OpenAI, Gemini, or Hugging Face LLM inference',
+          ],
+          screenshot: {
+            id: 'econsult-ai-summary',
+            src: '/assets/projects/sentiment-analysis/ai-summary.webp',
+            thumbSrc: '/assets/projects/sentiment-analysis/ai-summary-thumb.webp',
+            alt: 'AI Summary Generator upper interface displaying bulk input textarea, Executive Summary, and Positive Highlights',
+            caption:
+              'AI Summary — Prototype Demonstration (Part 1): Input textarea with Executive Summary card and numbered Positive Highlights.',
+            width: 1600,
+            height: 1333,
+          },
+          extraScreenshots: [
+            {
+              id: 'econsult-ai-summary-details',
+              src: '/assets/projects/sentiment-analysis/ai-summary-details.webp',
+              thumbSrc: '/assets/projects/sentiment-analysis/ai-summary-details-thumb.webp',
+              alt: 'AI Summary Generator scrolled details displaying Areas for Improvement and Critical Issues cards',
+              caption:
+                'AI Summary — Prototype Demonstration (Part 2): Scrolled summary view highlighting Areas for Improvement and Critical Issues.',
+              width: 1600,
+              height: 1258,
+            },
+          ],
+          disclaimer:
+            'AI Summary — Prototype Demonstration: Summary copy is rendered from a fixed TypeScript mockSummary object to showcase layout and information hierarchy; no external LLM or NLP API is invoked.',
+        },
+        {
+          id: 'econsult-live-analysis',
+          sectionId: 'live-analysis',
+          navLabel: 'Live Analysis',
+          eyebrow: 'Debounced Client Monitoring',
+          title: '500ms debounced typing feedback & multi-word negative phrase rules.',
+          description:
+            'LiveAnalysisPage.tsx preloads 10 representative citizen comments (mockCsvData) with staggered simulated timestamps and evaluates typed comments every 500ms using an expanded lexicon: 39 positive words, 64 negative words, and 42 multi-word negativePhrases ("not working", "very slow", "too long", etc.) checked via substring matching with a -3 weight prior to single-word summation.',
+          highlights: [
+            '500ms debounced useEffect classifies typed feedback before submission without blocking typing performance',
+            'Negative phrase weighting (-3) prevents false-positive classifications on common negated expressions',
+            'Submitting a comment prepends it to the visible 10-item feed and increments live Overall Sentiment counters',
+            'Client-side simulation only—does not stream over WebSockets or ingest external government API feeds',
+          ],
+          screenshot: {
+            id: 'econsult-live-input',
+            src: '/assets/projects/sentiment-analysis/live-input.webp',
+            thumbSrc: '/assets/projects/sentiment-analysis/live-input-thumb.webp',
+            alt: 'Live Comments Analysis showing real-time Positive detection box, Submit Comment action, and Overall Sentiment BarChart',
+            caption:
+              'Live Input & Overall Counts — Instant debounced classification paired with interactive positive, negative, and neutral counters.',
+            width: 1600,
+            height: 1317,
+          },
+          secondaryScreenshot: {
+            id: 'econsult-live-feed',
+            src: '/assets/projects/sentiment-analysis/sentiment-input.webp',
+            thumbSrc: '/assets/projects/sentiment-analysis/sentiment-input-thumb.webp',
+            alt: 'Live Analysis scrolled view showing All Comments Analysis feed with timestamps and confidence scores',
+            caption:
+              'Live Analysis Feed (All Comments Analysis) — Displays timestamped sample comments alongside per-comment confidence percentages and sentiment badges.',
+            width: 1600,
+            height: 831,
+          },
+        },
+        {
+          id: 'econsult-visualization',
+          sectionId: 'data-visualization',
+          navLabel: 'Data Visualization',
+          eyebrow: 'Recharts Analytical Suite',
+          title: 'Multi-chart sentiment distribution & cumulative trend lines.',
+          description:
+            'Built with Recharts 3.2, analytical pages render responsive PieChart donuts with inner/outer radii and percentage slice labels, color-coded BarCharts comparing Positive, Negative, and Neutral volumes, and cumulative multi-series LineCharts across demonstration batches with hover tooltips.',
+          highlights: [
+            'PieChart Donut on SentimentAnalysisPage renders dynamic percentage labels and custom hover tooltips',
+            'BarCharts compare category totals across both batch results and live comment tallies',
+            'Cumulative LineChart plots positive, negative, and neutral progression sampled across the preloaded 10-comment batch',
+            'All charts wrap in ResponsiveContainer for clean reflow across desktop, tablet, and mobile viewports',
+          ],
+          screenshot: {
+            id: 'econsult-sentiment-trends',
+            src: '/assets/projects/sentiment-analysis/sentiment-trends.webp',
+            thumbSrc: '/assets/projects/sentiment-analysis/sentiment-trends-thumb.webp',
+            alt: 'Sentiment Trend Analysis Recharts LineChart with interactive hover tooltip and bar chart comparison',
+            caption:
+              'Sentiment Trend Analysis — Recharts multi-series cumulative LineChart and tooltip readout computed from the initial 10-comment demonstration dataset.',
+            width: 1600,
+            height: 1057,
+          },
+        },
+      ],
+      architecture: {
+        diagramVariant: 'econsult',
+        summary:
+          'eConsult AI runs entirely inside the browser as a stateful React 18 + TypeScript single-page application deployed on Vercel. Navigation between the six views uses React state (PageType) in App.tsx, connecting directly to client-side lexicon/frequency utilities and Recharts components without an external backend, database, or trained ML API.',
+        components: [
+          {
+            name: 'Stateful SPA Router (App.tsx & Navigation.tsx)',
+            description:
+              'Manages view switching across home, sentiment, wordcloud, summary, live, and about via useState with a Framer Motion layoutId desktop tab bar and slide-over mobile drawer.',
+          },
+          {
+            name: 'Client-Side Lexicon & Phrase Scorers',
+            description:
+              'SentimentAnalysisPage performs token-level keyword scoring, while LiveAnalysisPage adds 500ms debounced typing analysis and -3 multi-word negative phrase prioritization.',
+          },
+          {
+            name: 'Token Normalization & Word Frequency Counter',
+            description:
+              'Lowercases text, strips punctuation regex matches, filters tokens <= 2 chars and 43 stop words, and ranks top terms for interactive typography scaling.',
+          },
+          {
+            name: 'Recharts Visualization & Prototype Mock Layer',
+            description:
+              'Powers donut, bar, and cumulative trend charts for demonstration datasets, paired with mock handlers for CSV upload preview, static AI summaries, and contact form submission.',
+          },
+        ],
+      },
+      categorizedTechStack: [
+        {
+          category: 'Frontend',
+          items: [
+            'React 18.3',
+            'TypeScript 5.5',
+            'Vite 5.4',
+            'React State (useState / useEffect)',
+          ],
+        },
+        {
+          category: 'User Interface',
+          items: [
+            'Tailwind CSS 3.4',
+            'shadcn/ui (Radix UI)',
+            'Framer Motion 12',
+            'Lucide React Icons',
+          ],
+        },
+        {
+          category: 'Data Visualization',
+          items: [
+            'Recharts 3.2 (Pie, Bar, Line)',
+            'Frequency Word Cloud',
+            'Progress Breakdown Bars',
+            'ResponsiveContainer Grid',
+          ],
+        },
+        {
+          category: 'Text Processing & Hosting',
+          items: [
+            'Keyword & Phrase Lexicon Rules',
+            'Regex Tokenization & Stop Words',
+            '500ms Debounced Live Input',
+            'Vercel Static Deployment',
+          ],
+        },
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Multi-Word Negative Phrase Prioritization',
+          summary:
+            'In LiveAnalysisPage.tsx, negated phrases like "not good", "not working", and "too slow" are matched with -3 weight prior to single-word summation so common positive words inside negated phrases do not flip classification polarity.',
+        },
+        {
+          title: 'Debounced Live Classification Feedback',
+          summary:
+            'Using a 500ms cleanup timer on liveInput prevents unnecessary re-scoring on every keystroke while still feeling responsive as users type consultation comments.',
+        },
+        {
+          title: 'Stop-Word Normalization Pipeline',
+          summary:
+            'Punctuation stripping followed by >2-character length filtering and a 43-word COMMON_WORDS lookup prevents articles and pronouns from crowding out meaningful policy keywords in WordCloudPage.',
+        },
+        {
+          title: 'Clear Separation of UI Workflow vs. Backend ML',
+          summary:
+            'Structuring the four analysis views cleanly with isolated analyzer helper functions prepares each UI module to swap out mock timeouts and keyword lists for REST/ML endpoints without rewriting chart or card components.',
+        },
+      ],
+      futureRoadmap: {
+        navLabel: 'Future Scope',
+        eyebrow: 'Future Scope',
+        title: 'From Prototype to Intelligent Feedback Analysis.',
+        statusLabel: 'Future Scope — Not Implemented',
+        summary:
+          'This Smart India Hackathon 2025 repository establishes the frontend UX and visualization workflow. Moving from a browser-only prototype to a production public-consultation platform would introduce server-side NLP, persistent storage, and validated model inference.',
+        plannedCapabilities: [
+          'Backend API service (REST endpoints) and persistent storage for uploaded consultation batches and historical analytics',
+          'Genuine streaming CSV/Excel ingestion with column schema validation and row-level batch job queues',
+          'Trained transformer-based NLP sentiment classification handling sarcasm, domain context, and complex negation',
+          'Dynamic abstractive/LLM summarization grounded directly in user-submitted comment corpora',
+          'Multilingual feedback analysis and evaluation benchmarks before deploying to real consultation portals',
+        ],
+      },
+      results: {
+        summary:
+          'As a Smart India Hackathon 2025 prototype, eConsult AI validates how dense civic consultation comments can be surfaced cleanly through sentiment charts, keyword frequency clouds, structured summaries, and interactive live monitoring without overwhelming reviewers.',
+        learnings: [
+          'Even lightweight rule-based NLP benefits noticeably from multi-word negation phrases before single-token matching.',
+          'Validating layout, chart legibility, and information hierarchy in a fast client-side prototype accelerates iteration prior to backend ML integration.',
+          'Separating demonstrable mock stages (CSV preview, static summary) transparently keeps hackathon prototypes honest and maintainable.',
+        ],
+      },
+      screenshots: [
+        {
+          id: 'econsult-landing',
+          src: '/assets/projects/sentiment-analysis/landing.webp',
+          thumbSrc: '/assets/projects/sentiment-analysis/landing-thumb.webp',
+          alt: 'eConsult AI landing page introducing Smart India Hackathon 2025 sentiment analysis modules',
+          caption: 'Home view and 4 analysis module shortcuts.',
+          width: 1600,
+          height: 834,
+        },
+        {
+          id: 'econsult-about',
+          src: '/assets/projects/sentiment-analysis/about.webp',
+          thumbSrc: '/assets/projects/sentiment-analysis/about-thumb.webp',
+          alt: 'eConsult AI About page showing the Problem Statement, Proposed Solution, and 4-step workflow',
+          caption: 'About page — Problem Statement, Proposed Solution & 4-step flow.',
+          width: 1600,
+          height: 1251,
+        },
+        {
+          id: 'econsult-preview',
+          src: '/assets/projects/sentiment-analysis/preview.webp',
+          thumbSrc: '/assets/projects/sentiment-analysis/preview-thumb.webp',
+          alt: 'eConsult AI Sentiment Analysis page showing CSV upload status, Donut chart, and Analysis Summary',
+          caption: 'Sentiment Analysis workspace & Live Sentiment Dashboard.',
+          width: 1600,
+          height: 1263,
+        },
+        {
+          id: 'econsult-csv-upload',
+          src: '/assets/projects/sentiment-analysis/csv-upload.webp',
+          thumbSrc: '/assets/projects/sentiment-analysis/csv-upload-thumb.webp',
+          alt: 'Prototype CSV Upload Interface showing train.csv selected with 5 sample comments analyzed',
+          caption: 'Prototype CSV Upload Interface (5 sample comments demo).',
+          width: 1600,
+          height: 842,
+        },
+        {
+          id: 'econsult-sentiment-results',
+          src: '/assets/projects/sentiment-analysis/sentiment-results.webp',
+          thumbSrc: '/assets/projects/sentiment-analysis/sentiment-results-thumb.webp',
+          alt: 'Detailed Sentiment Breakdown bar chart, percentage progress bars, and Individual Results comment list',
+          caption: 'Detailed Sentiment Breakdown & Individual Results cards.',
+          width: 1600,
+          height: 831,
+        },
+        {
+          id: 'econsult-word-cloud',
+          src: '/assets/projects/sentiment-analysis/word-cloud.webp',
+          thumbSrc: '/assets/projects/sentiment-analysis/word-cloud-thumb.webp',
+          alt: 'eConsult AI Word Cloud Generator showing ranked Top Keywords sidebar and sized keyword visualization',
+          caption: 'Word Cloud Generator with top-10 ranked keyword counts.',
+          width: 1600,
+          height: 1092,
+        },
+        {
+          id: 'econsult-ai-summary',
+          src: '/assets/projects/sentiment-analysis/ai-summary.webp',
+          thumbSrc: '/assets/projects/sentiment-analysis/ai-summary-thumb.webp',
+          alt: 'AI Summary Generator upper interface displaying bulk input textarea, Executive Summary, and Positive Highlights',
+          caption: 'AI Summary prototype (Executive Summary & Positive Highlights).',
+          width: 1600,
+          height: 1333,
+        },
+        {
+          id: 'econsult-ai-summary-details',
+          src: '/assets/projects/sentiment-analysis/ai-summary-details.webp',
+          thumbSrc: '/assets/projects/sentiment-analysis/ai-summary-details-thumb.webp',
+          alt: 'AI Summary Generator scrolled details displaying Areas for Improvement and Critical Issues cards',
+          caption: 'AI Summary prototype details (Improvements & Critical Issues).',
+          width: 1600,
+          height: 1258,
+        },
+        {
+          id: 'econsult-live-input',
+          src: '/assets/projects/sentiment-analysis/live-input.webp',
+          thumbSrc: '/assets/projects/sentiment-analysis/live-input-thumb.webp',
+          alt: 'Live Comments Analysis showing real-time Positive detection box, Submit Comment action, and Overall Sentiment BarChart',
+          caption: 'Live Analysis — 500ms debounced typing feedback & count BarChart.',
+          width: 1600,
+          height: 1317,
+        },
+        {
+          id: 'econsult-live-feed',
+          src: '/assets/projects/sentiment-analysis/sentiment-input.webp',
+          thumbSrc: '/assets/projects/sentiment-analysis/sentiment-input-thumb.webp',
+          alt: 'Live Analysis scrolled view showing All Comments Analysis feed with timestamps and confidence scores',
+          caption: 'Live Analysis — All Comments Analysis feed with confidence badges.',
+          width: 1600,
+          height: 831,
+        },
+        {
+          id: 'econsult-sentiment-trends',
+          src: '/assets/projects/sentiment-analysis/sentiment-trends.webp',
+          thumbSrc: '/assets/projects/sentiment-analysis/sentiment-trends-thumb.webp',
+          alt: 'Sentiment Trend Analysis Recharts LineChart with interactive hover tooltip and bar chart comparison',
+          caption: 'Sentiment Trend Analysis — Cumulative LineChart & hover tooltip.',
+          width: 1600,
+          height: 1057,
+        },
+      ],
+    },
   },
   {
     id: 'taskflow',
