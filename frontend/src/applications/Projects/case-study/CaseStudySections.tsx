@@ -1,16 +1,19 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, ExternalLink, FolderGit2 } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, ExternalLink, FolderGit2 } from 'lucide-react';
 import type {
   Project,
   ProjectFeatureShowcaseItem,
   ProjectScreenshot,
 } from '../../../types/project.types';
+import { AIFlowArchitectureDiagram } from './AIFlowArchitectureDiagram';
+import { CaseStudyFutureRoadmapSection } from './CaseStudyFutureRoadmapSection';
 import { CaseStudyGallery } from './CaseStudyGallery';
 import { CaseStudyImageFrame } from './CaseStudyImageFrame';
 import { CaseStudyQuantitativeRiskSection } from './CaseStudyQuantitativeRiskSection';
 import { CaseStudyResearchSection } from './CaseStudyResearchSection';
 import { PortfolioProArchitectureDiagram } from './PortfolioProArchitectureDiagram';
 import { TaskFlowArchitectureDiagram } from './TaskFlowArchitectureDiagram';
+import { VerifiArchitectureDiagram } from './VerifiArchitectureDiagram';
 import { resolveProjectAccent, type EditorialAccentTokens } from './caseStudyTheme';
 
 export interface CaseStudyTocSection {
@@ -92,6 +95,9 @@ export function getAvailableCaseStudySections(project: Project): CaseStudyTocSec
   }
   if (cs?.researchPaper) {
     sections.push({ id: 'research', label: 'Research' });
+  }
+  if (cs?.futureRoadmap) {
+    sections.push({ id: 'future-roadmap', label: 'Future Roadmap' });
   }
   if (cs?.developmentProcess && cs.developmentProcess.length > 0) {
     sections.push({ id: 'process', label: 'Process' });
@@ -272,6 +278,62 @@ const FeatureShowcaseEntry: React.FC<FeatureShowcaseEntryProps> = ({
         )}
       </div>
 
+      {feature.workflowSteps && feature.workflowSteps.length > 0 && (
+        <div
+          aria-label={`${feature.navLabel || feature.title} workflow`}
+          className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#FFFFFF] dark:bg-[#181818] p-4 sm:p-5"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+            {feature.workflowSteps.map((step, sIdx) => (
+              <React.Fragment key={step}>
+                <div className="flex-1 rounded-md border border-black/[0.07] dark:border-white/[0.08] bg-[#F8F8F7] dark:bg-[#121212] px-3.5 py-2.5 text-center">
+                  <span className="block font-mono text-[10px] text-[#737373] dark:text-[#8E8E8E]">
+                    Step {String(sIdx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-xs sm:text-sm font-semibold text-[#171717] dark:text-[#F5F5F5]">
+                    {step}
+                  </span>
+                </div>
+                {sIdx < feature.workflowSteps!.length - 1 && (
+                  <ArrowRight className="hidden sm:block h-4 w-4 shrink-0 text-[#737373] dark:text-[#8E8E8E]" />
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {feature.hierarchyNodes && feature.hierarchyNodes.length > 0 && (
+        <div
+          aria-label="Organizational role hierarchy"
+          className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#FFFFFF] dark:bg-[#181818] p-5 space-y-3"
+        >
+          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#737373] dark:text-[#8E8E8E]">
+            Implemented Role Hierarchy &amp; Route Scopes
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {feature.hierarchyNodes.map((node, nIdx) => (
+              <div
+                key={node.role}
+                className="rounded-md border border-black/[0.07] dark:border-white/[0.08] bg-[#F8F8F7] dark:bg-[#121212] p-3.5 space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-[#171717] dark:text-[#F5F5F5]">
+                    {String(nIdx + 1).padStart(2, '0')} · {node.role}
+                  </span>
+                  <code className="font-mono text-[10px] text-[#737373] dark:text-[#8E8E8E]">
+                    {node.route}
+                  </code>
+                </div>
+                <p className="text-xs leading-relaxed text-[#525252] dark:text-[#B3B3B3]">
+                  {node.scope}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {feature.secondaryScreenshot && (
         <CaseStudyImageFrame
           project={project}
@@ -285,6 +347,33 @@ const FeatureShowcaseEntry: React.FC<FeatureShowcaseEntryProps> = ({
           eager={false}
           onExpand={onExpandScreenshot}
         />
+      )}
+
+      {feature.extraScreenshots && feature.extraScreenshots.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          {feature.extraScreenshots.map((extraShot) => (
+            <CaseStudyImageFrame
+              key={extraShot.id}
+              project={project}
+              src={extraShot.src}
+              thumbSrc={extraShot.thumbSrc}
+              alt={extraShot.alt}
+              caption={extraShot.caption}
+              width={extraShot.width || 1600}
+              height={extraShot.height || 836}
+              sizes="(max-width: 768px) 100vw, 520px"
+              eager={false}
+              onExpand={onExpandScreenshot}
+            />
+          ))}
+        </div>
+      )}
+
+      {feature.disclaimer && (
+        <div className="flex items-start gap-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#FFFFFF] dark:bg-[#181818] px-4 py-3.5 text-xs leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+          <AlertCircle className={`h-4 w-4 shrink-0 mt-0.5 ${accent.eyebrowText}`} />
+          <p>{feature.disclaimer}</p>
+        </div>
       )}
     </WrapperTag>
   );
@@ -325,6 +414,7 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
   const architecture = cs?.architecture;
   const engineeringHighlights = cs?.engineeringHighlights;
   const researchPaper = cs?.researchPaper;
+  const futureRoadmap = cs?.futureRoadmap;
   const developmentProcess = cs?.developmentProcess;
   const challenges = cs?.challenges;
   const results = cs?.results;
@@ -664,6 +754,8 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
 
             {architecture.diagramVariant === 'taskflow' && <TaskFlowArchitectureDiagram />}
             {architecture.diagramVariant === 'portfolio-pro' && <PortfolioProArchitectureDiagram />}
+            {architecture.diagramVariant === 'verifi' && <VerifiArchitectureDiagram />}
+            {architecture.diagramVariant === 'aiflow' && <AIFlowArchitectureDiagram />}
 
             {architecture.components && architecture.components.length > 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 pt-2">
@@ -813,6 +905,11 @@ export const CaseStudySections: React.FC<CaseStudySectionsProps> = ({
           accent={accent}
           headline={headings?.research}
         />
+      )}
+
+      {/* 8c. Planned Future Roadmap Section */}
+      {futureRoadmap && (
+        <CaseStudyFutureRoadmapSection roadmap={futureRoadmap} accent={accent} />
       )}
 
       {/* 9. Development Process (Optional) */}

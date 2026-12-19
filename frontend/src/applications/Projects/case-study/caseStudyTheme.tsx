@@ -43,10 +43,10 @@ const ACCENT_MAP: Record<ProjectAccentColor, EditorialAccentTokens> = {
   },
   violet: {
     eyebrowText: 'text-violet-700 dark:text-violet-400',
-    heroTint: 'bg-[#F5F3FF]/75 dark:bg-[#181522]',
-    heroBorder: 'border-violet-200/70 dark:border-violet-500/20',
+    heroTint: 'bg-[#EEF0FA] dark:bg-[#111226]',
+    heroBorder: 'border-indigo-900/15 dark:border-violet-400/20',
     softSurface: 'bg-violet-50/50 dark:bg-violet-950/15',
-    subtleBorder: 'border-violet-200/70 dark:border-violet-500/20',
+    subtleBorder: 'border-indigo-900/15 dark:border-violet-400/20',
     buttonBg:
       'bg-[#171717] hover:bg-[#2A2A2A] text-white dark:bg-[#F5F5F5] dark:hover:bg-white dark:text-[#121212]',
     bulletDot: 'bg-violet-600 dark:bg-violet-400',
@@ -79,6 +79,19 @@ const ACCENT_MAP: Record<ProjectAccentColor, EditorialAccentTokens> = {
     underlineBg: 'bg-teal-600 dark:bg-teal-400',
     sidebarActive:
       'bg-teal-600/[0.10] dark:bg-teal-400/[0.14] text-[#171717] dark:text-[#F5F5F5]',
+  },
+  identity: {
+    eyebrowText: 'text-cyan-700 dark:text-cyan-400',
+    heroTint: 'bg-[#EEF4FA] dark:bg-[#0B1322]',
+    heroBorder: 'border-cyan-900/10 dark:border-cyan-400/20',
+    softSurface: 'bg-slate-900/[0.03] dark:bg-[#0B1322]/70',
+    subtleBorder: 'border-cyan-900/10 dark:border-cyan-400/20',
+    buttonBg:
+      'bg-[#0F172A] hover:bg-[#1E293B] text-white dark:bg-cyan-500 dark:hover:bg-cyan-400 dark:text-[#07131E]',
+    bulletDot: 'bg-cyan-600 dark:bg-cyan-400',
+    underlineBg: 'bg-cyan-600 dark:bg-cyan-400',
+    sidebarActive:
+      'bg-cyan-600/[0.10] dark:bg-cyan-400/[0.14] text-[#171717] dark:text-[#F5F5F5]',
   },
 };
 

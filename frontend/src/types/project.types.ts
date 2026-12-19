@@ -12,7 +12,7 @@ export interface ProjectLinks {
   liveDemo?: string;
 }
 
-export type ProjectAccentColor = 'blue' | 'emerald' | 'violet' | 'amber' | 'fintech';
+export type ProjectAccentColor = 'blue' | 'emerald' | 'violet' | 'amber' | 'fintech' | 'identity';
 
 export interface ProjectScreenshot {
   id: string;
@@ -24,6 +24,12 @@ export interface ProjectScreenshot {
   height?: number;
 }
 
+export interface ProjectHierarchyNode {
+  role: string;
+  route: string;
+  scope: string;
+}
+
 export interface ProjectFeatureShowcaseItem {
   id: string;
   sectionId?: string;
@@ -32,9 +38,21 @@ export interface ProjectFeatureShowcaseItem {
   title: string;
   description: string;
   highlights: string[];
+  workflowSteps?: string[];
+  hierarchyNodes?: ProjectHierarchyNode[];
+  disclaimer?: string;
   screenshot?: ProjectScreenshot;
   secondaryScreenshot?: ProjectScreenshot;
+  extraScreenshots?: ProjectScreenshot[];
   fullWidth?: boolean;
+}
+
+export interface ProjectFutureRoadmap {
+  eyebrow?: string;
+  title: string;
+  statusLabel: string;
+  summary: string;
+  plannedCapabilities: string[];
 }
 
 export interface ProjectRiskMetricFormula {
@@ -111,6 +129,7 @@ export interface ProjectSectionHeadings {
   engineering?: string;
   risk?: string;
   research?: string;
+  roadmap?: string;
   gallery?: string;
   results?: string;
 }
@@ -135,7 +154,7 @@ export interface ProjectArchitecture {
   components?: ProjectArchitectureComponent[];
   diagramUrl?: string;
   diagramCaption?: string;
-  diagramVariant?: 'taskflow' | 'portfolio-pro';
+  diagramVariant?: 'taskflow' | 'portfolio-pro' | 'verifi' | 'aiflow';
 }
 
 export interface ProjectDevelopmentPhase {
@@ -181,6 +200,7 @@ export interface ProjectCaseStudy {
   architecture?: ProjectArchitecture;
   engineeringHighlights?: ProjectEngineeringHighlight[];
   researchPaper?: ProjectResearchPaper;
+  futureRoadmap?: ProjectFutureRoadmap;
   developmentProcess?: ProjectDevelopmentPhase[];
   challenges?: ProjectChallengeItem[];
   results?: ProjectResults;

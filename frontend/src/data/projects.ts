@@ -1023,36 +1023,954 @@ export const PROJECTS_DATA: Project[] = [
     },
   },
   {
-    id: 'aiflow',
-    name: 'AIFlow Enterprise OS',
-    category: 'AI / Enterprise Platform',
-    categorySlug: 'ai-ml',
+    id: 'verifi',
+    name: 'Verifi',
+    category: 'Decentralized Identity / Web3 / Full Stack Development',
+    categorySlug: 'full-stack',
     description:
-      'Multi-tenant enterprise workflow platform with role-based access and workflow management.',
+      'A decentralized digital identity and verifiable credentials platform combining browser-based cryptography, digital credential management, controlled credential sharing, and blockchain-backed integrity verification.',
     detailedDescription:
-      'A multi-tenant enterprise workflow management platform designed to coordinate complex team processes with role-based access control (RBAC), real-time reactive state synchronization, and automated AI assistance.',
+      'Verifi ("Your Identity. Your Credentials. Your Control.") connects browser-side W3C did:key generation and ECDSA P-256 digital signing with a reactive Next.js + Convex credential platform and Ethereum Sepolia hash anchoring. All issuance, QR sharing, internal verifier checks, and role governance operate within the Verifi application itself while keeping non-extractable private keys inside IndexedDB.',
     problemSolved:
-      'Solves organization-wide workflow fragmentation by consolidating enterprise access rules and automated task execution into a single unified interface.',
+      'Traditional digital identity workflows require users to repeatedly submit full identity documents, store fragmented credentials in centralized silos, disclose unnecessary personal details, and rely on manual checks that make tamper verification slow and error-prone.',
     keyFeatures: [
-      'Multi-tenant architecture with isolated workspaces',
-      'Granular role-based access control (RBAC) permissions',
-      'Real-time reactive state synchronization using Convex',
-      'Context-aware workflow automation and AI integrations',
+      'W3C did:key identifier provisioning in browser Web Crypto API (ECDSA P-256, non-extractable keys in IndexedDB)',
+      'Structured demonstration W3C Verifiable Credential issuance signed client-side with JsonWebSignature2020 proofs',
+      'Time-bound opaque 32-byte hex QR sharing tokens and internal Verifi verifier audit console',
+      'Ethereum Sepolia Testnet hash anchoring via AnchorRegistry.sol storing only 32-byte SHA-256 credential digests',
+      'Clerk session authentication, WebAuthn FIDO2 Passkeys, and four-role RBAC approval governance',
     ],
-    technologies: ['React', 'TypeScript', 'Convex', 'AI integrations'],
+    technologies: [
+      'Next.js 16.3',
+      'React 19',
+      'TypeScript',
+      'Convex',
+      'Clerk',
+      'WebAuthn',
+      'Web Crypto API',
+      'Ethereum Sepolia',
+      'Solidity',
+      'Ethers.js',
+    ],
     contribution:
-      'Built multi-tenant access barriers, configured real-time reactive Convex data subscriptions, and created the dashboard UI.',
-    imageUrl: '/assets/projects/aiflow/preview.png',
-    fallbackGradient: 'from-purple-600 via-indigo-700 to-blue-800',
-    iconName: 'layers',
+      'Engineered the client-side Web Crypto ECDSA P-256 & IndexedDB key custody module, server-side Convex P-256 signature verifier, W3C JSON-LD credential lifecycle, time-bound QR verification flow, Clerk + WebAuthn authentication layer, and Ethereum Sepolia AnchorRegistry smart contract integration.',
+    imageUrl: '/assets/projects/verifi/landing.webp',
+    thumbnailUrl: '/assets/projects/verifi/landing-thumb.webp',
+    fallbackGradient: 'from-slate-900 via-cyan-900 to-teal-800',
+    iconName: 'cpu',
     links: {
-      // Configure your repository and live demo URLs when ready:
-      // github: 'https://github.com/Pranav0331/AIFlow',
-      // liveDemo: 'https://aiflow.example.com',
+      github: 'https://github.com/Pranav0331/verifi',
+      liveDemo: 'https://verifi-gray.vercel.app/',
     },
     featured: true,
-    status: 'In Development',
-    date: '2024',
+    status: 'Live',
+    caseStudy: {
+      accentColor: 'identity',
+      headline: 'Reimagining digital identity through cryptographic trust.',
+      subtitle: 'Your Identity. Your Credentials. Your Control.',
+      platform: 'Web Application (Next.js + Convex + Ethereum Sepolia)',
+      coreStackSummary: 'Next.js 16 · Convex · Clerk & WebAuthn · Web Crypto · Sepolia',
+      showHeroTechBadges: false,
+      showGallerySection: false,
+      sectionHeadings: {
+        overview: 'Unifying decentralized identifiers, verifiable credentials, and internal verification.',
+        problem: 'Repeated document exposure & manual verification friction.',
+        solution: 'Prove who you are. Without revealing everything.',
+        architecture: 'Separating browser key custody, application state, and Sepolia hashes.',
+        techStack: 'Verified frontend, Convex backend, cryptography, and blockchain stack.',
+        engineering: 'Architectural decisions and security tradeoffs.',
+        results: 'Engineering takeaways across Web Crypto, Convex & Web3.',
+      },
+      overview:
+        'Verifi is a decentralized digital identity and W3C-structured verifiable credential management platform operating across four internal roles: Credential Holder (manages a browser-provisioned DID, stores received credentials, and generates temporary QR share links), Credential Issuer (signs structured demonstration credentials using ECDSA P-256 keys), Credential Verifier (validates signed payloads, expiration, revocation, and on-chain hashes inside Verifi), and Administrator (reviews issuer/verifier role requests and oversees platform governance). Browser-based cryptography and IndexedDB handle key ownership locally, Convex manages reactive application records and verification audits, and Ethereum Sepolia provides optional hash-only timestamp anchoring.',
+      overviewScreenshot: {
+        id: 'verifi-landing',
+        src: '/assets/projects/verifi/landing.webp',
+        thumbSrc: '/assets/projects/verifi/landing-thumb.webp',
+        alt: 'Verifi Platform Landing Experience',
+        caption:
+          'Verifi Landing Experience — Entry overview introducing self-sovereign DIDs, signed credentials, and controlled sharing.',
+        width: 1600,
+        height: 836,
+      },
+      problemStatement:
+        'Digital onboarding routinely forces holders to upload complete identity PDFs or scans across disconnected portals, exposing excessive personal data, multiplying breach impact, and requiring slow manual inspection because static files lack cryptographic issuer signatures or real-time revocation state.',
+      objectives: [
+        'Keep asymmetric ECDSA P-256 private signing keys inside the user’s browser via Web Crypto and IndexedDB instead of transmitting keys to a central server.',
+        'Model creation, signing, wallet inspection, QR presentation, verification, expiration, and revocation around structured W3C Verifiable Credential JSON-LD documents.',
+        'Verify cryptographic proofs deterministically inside both the browser and Convex runtime alongside database revocation status and Ethereum Sepolia hash anchors.',
+      ],
+      proposedSolution:
+        'Prove who you are. Without revealing everything. Verifi pairs Web Crypto ECDSA P-256 signing and W3C did:key identifiers with time-bound opaque QR share tokens and SHA-256 hash anchoring on Ethereum Sepolia—allowing issuers, holders, verifiers, and administrators to coordinate credential trust cleanly inside one controlled platform.',
+      featureShowcase: [
+        {
+          id: 'digital-identity',
+          sectionId: 'digital-identity',
+          navLabel: 'Digital Identity',
+          eyebrow: 'Decentralized Identity & Browser Cryptography',
+          title: 'W3C did:key provisioning backed by Web Crypto & IndexedDB.',
+          description:
+            'In lib/crypto/did-key.ts, each holder provisions an asymmetric ECDSA NIST P-256 (secp256r1) keypair directly inside the browser using window.crypto.subtle with extractable set to false. The 65-byte raw public key is compressed to 33 bytes, prefixed with the p256-pub multicodec varint ([0x80, 0x24]), and encoded with Base58-BTC to derive a standard did:key:z... identifier. The non-extractable CryptoKey stays locally in IndexedDB (verifi_identity_vault), while only the public DID string, compressed hex key, and key type are registered in Convex.',
+          highlights: [
+            'ECDSA P-256 key generation and SHA-256 digest signing performed natively via Web Crypto SubtleCrypto',
+            'IndexedDB object store (verifi_identity_vault) retains private CryptoKey objects without plaintext export',
+            'Server-side convex/lib/vcVerifier.ts decodes Base58-BTC multicodec DIDs and decompresses P-256 curve points via BigInt modular exponentiation',
+          ],
+          disclaimer:
+            'Security boundary note: Browser IndexedDB CryptoKey custody keeps private keys off central servers on the device where generated, which differs from dedicated hardware-backed security elements (such as TPM or Secure Enclave hardware HSMs). Neither absolute security nor complete decentralization is claimed.',
+          screenshot: {
+            id: 'verifi-identity',
+            src: '/assets/projects/verifi/identity.webp',
+            thumbSrc: '/assets/projects/verifi/identity-thumb.webp',
+            alt: 'Verifi Decentralized Identity did:key Management Screen',
+            caption:
+              'Identity Vault — Active W3C did:key:z... identifier, ECDSA-P256 compressed public key hex, and browser IndexedDB custody status.',
+            width: 1600,
+            height: 878,
+          },
+        },
+        {
+          id: 'credentials',
+          sectionId: 'credentials',
+          navLabel: 'Credentials',
+          eyebrow: 'Digital Credential Lifecycle',
+          title: 'Issuance, wallet management, inspection, expiration & revocation.',
+          description:
+            'Authorized issuers and admins construct W3C Verifiable Credential payloads across predefined schemas (EmploymentCredential, AcademicDegreeCredential, KycVerificationCredential, VerifiableIdCredential, MembershipCredential, or CustomCredential). lib/crypto/vc-signer.ts signs canonical JSON locally with a JsonWebSignature2020 proof using the issuer’s IndexedDB private key before Convex validates roles, checks duplicate urn:uuid IDs, and stores active records that holders can inspect or issuers can revoke with a timestamped reason.',
+          highlights: [
+            'Supports recipient DID lookup against verified Verifi accounts plus configurable expiration durations',
+            'Holders inspect full JSON-LD payloads, attribute maps, and issuer metadata from Verifiable Credentials Vault',
+            'Issuers and admins can revoke credentials with an audit reason, immediately flagging subsequent verification attempts as REVOKED',
+          ],
+          disclaimer:
+            'Demonstration scope: Credentials displayed inside this showcase (e.g., EMP-9167, Bachelor of Science sample records) are demonstration credentials issued within the Verifi environment—not officially accredited government or academic records, and no formal standards certification is claimed.',
+          screenshot: {
+            id: 'verifi-credentials',
+            src: '/assets/projects/verifi/credentials.webp',
+            thumbSrc: '/assets/projects/verifi/credentials-thumb.webp',
+            alt: 'Verifi Verifiable Credentials Vault Wallet',
+            caption:
+              'Verifiable Credentials Vault — Holder/issuer credential cards displaying status, expiration dates, Sepolia anchor links, and QR share controls.',
+            width: 1600,
+            height: 869,
+          },
+          secondaryScreenshot: {
+            id: 'verifi-issue-credential',
+            src: '/assets/projects/verifi/issue-credential.webp',
+            thumbSrc: '/assets/projects/verifi/issue-credential-thumb.webp',
+            alt: 'Verifi Credential Issuance Form Modal',
+            caption:
+              'Credential Issuance Studio — Schema selector, recipient did:key binding, structured claims editor, and optional Sepolia anchor toggle.',
+            width: 1600,
+            height: 872,
+          },
+        },
+        {
+          id: 'verification',
+          sectionId: 'verification',
+          navLabel: 'Verification',
+          eyebrow: 'Credential Sharing & Internal Verification',
+          title: 'Time-bound QR presentation and multi-layer proof audits.',
+          description:
+            'Holders share selected credentials inside Verifi by generating a short-lived 32-byte hex share token (15 minutes default, configurable up to 24 hours, stored in qrShareTokens without embedding claims inside the URL). Scanning or opening the verification route triggers resolveAndVerifyQrToken or the Verifier Console (/verifier), where Convex verifies JSON-LD structure, ECDSA P-256 signature validity, canonical SHA-256 integrity, expiration dates, active revocation state, and optional Sepolia anchoring.',
+          highlights: [
+            'Opaque 32-byte random hex QR tokens are single-credential scoped and revocable anytime by the holder',
+            'Verifier Console allows auditing stored credentials or pasted W3C JSON-LD payloads and logs every check to verifications',
+            'Displays structured pass/fail breakdown across signature validity, document integrity, revocation status, and expiration',
+          ],
+          workflowSteps: [
+            'Issuer Signs & Issues',
+            'Holder Stores & Generates QR',
+            'Verifi Verifier Validates',
+            'Audit Result Displayed',
+          ],
+          screenshot: {
+            id: 'verifi-qr-sharing',
+            src: '/assets/projects/verifi/qr-sharing.webp',
+            thumbSrc: '/assets/projects/verifi/qr-sharing-thumb.webp',
+            alt: 'Verifi Time-Bound QR Sharing Modal',
+            caption:
+              'QR Credential Presentation — Expiring 32-byte token QR modal preventing raw claim exposure inside share links.',
+            width: 1600,
+            height: 876,
+          },
+          secondaryScreenshot: {
+            id: 'verifi-verification-result',
+            src: '/assets/projects/verifi/verification-result.webp',
+            thumbSrc: '/assets/projects/verifi/verification-result-thumb.webp',
+            alt: 'Verifi Verification Result Summary Card',
+            caption:
+              'Verification Result — Multi-layer proof summary displaying ECDSA P-256 validity, SHA-256 digest match, attested claims, and Sepolia anchor confirmation.',
+            width: 1600,
+            height: 870,
+          },
+        },
+        {
+          id: 'blockchain',
+          sectionId: 'blockchain',
+          navLabel: 'Blockchain',
+          eyebrow: 'Ethereum Sepolia Integrity Anchoring',
+          title: 'On-chain 32-byte SHA-256 hash proofs without exposing PII.',
+          description:
+            'AnchorRegistry.sol (deployed on Ethereum Sepolia Testnet, chainId 11155111, contract 0xcd72...85c5) accepts a single bytes32 credentialHash computed via ethers.sha256 over the trimmed canonical rawVcJson string. The smart contract rejects zero hashes and duplicate anchors while emitting CredentialAnchored(credentialHash, msg.sender, block.timestamp). Convex tracks lifecycle states (PENDING, ANCHORED, FAILED) in blockchainAnchors while /api/blockchain/verify performs read-only on-chain existence checks.',
+          highlights: [
+            'Stores strictly 32-byte SHA-256 credential hashes and block timestamps on Sepolia Testnet—never PII or claims',
+            'Deterministic off-chain JSON remains in Convex while immutable hash timestamps are verifiable on Etherscan',
+            'Prevents duplicate hash anchoring via AnchorRegistry CredentialAlreadyAnchored custom errors',
+          ],
+          disclaimer:
+            'Integrity vs. truth scope: Ethereum Sepolia is a test network used here for prototype verification. On-chain hash anchoring provides tamper-evident proof that an exact signed JSON payload existed at a given block timestamp, but it does not independently validate the real-world truthfulness of issuer claims.',
+          screenshot: {
+            id: 'verifi-blockchain',
+            src: '/assets/projects/verifi/blockchain.webp',
+            thumbSrc: '/assets/projects/verifi/blockchain-thumb.webp',
+            alt: 'Ethereum Sepolia AnchorRegistry Transaction Details on Etherscan',
+            caption:
+              'Sepolia On-Chain Anchor — Etherscan confirmation showing anchorCredential transaction, block timestamp, and contract interaction on Sepolia Testnet.',
+            width: 1600,
+            height: 877,
+          },
+        },
+        {
+          id: 'authentication',
+          sectionId: 'authentication',
+          navLabel: 'Authentication',
+          eyebrow: 'Authentication, Passkeys & RBAC',
+          title: 'Clerk sessions, WebAuthn FIDO2 Passkeys, and four-role governance.',
+          description:
+            'Verifi layers Clerk authentication with FIDO2 / WebAuthn Passkeys via @simplewebauthn/browser and @simplewebauthn/server (generating 5-minute single-use registration/authentication challenges in Convex and enforcing signature counter increments). Authenticated users sync into Convex with four server-enforced roles: user (Holder), issuer, verifier, and admin. Onboarding users can request elevated issuer or verifier roles (roleRequests), which administrators approve or reject from the Admin Console.',
+          highlights: [
+            'Convex server guards (requireUser, requireRole) enforce holder, issuer, verifier, and admin authorization on every query and mutation',
+            'WebAuthn passkey metadata persists credential IDs and replay counters in Convex without storing biometric data',
+            'Role request workflow lets institutions apply with organization metadata and allows admins to approve/revoke authority roles',
+          ],
+          disclaimer:
+            'Audit note: While RBAC, WebAuthn counter checks, and Clerk JWT verification are implemented in the codebase, Verifi is an engineering portfolio project and has not undergone independent third-party security auditing or formal production compliance certification.',
+          screenshot: {
+            id: 'verifi-admin',
+            src: '/assets/projects/verifi/admin.webp',
+            thumbSrc: '/assets/projects/verifi/admin-thumb.webp',
+            alt: 'Verifi Admin Console and Role Governance Table',
+            caption:
+              'Admin Governance Console — Live Convex authority requests table, user/issuer/verifier role approvals, and platform oversight.',
+            width: 1600,
+            height: 836,
+          },
+          secondaryScreenshot: {
+            id: 'verifi-preview',
+            src: '/assets/projects/verifi/preview.webp',
+            thumbSrc: '/assets/projects/verifi/preview-thumb.webp',
+            alt: 'Verifi Authenticated Workspace Session and DID Status Overview',
+            caption:
+              'Workspace Overview — Synchronized Clerk & Convex session record displaying user role state and DID provisioning status.',
+            width: 1600,
+            height: 837,
+          },
+        },
+      ],
+      architecture: {
+        summary:
+          'Verifi separates client-side Web Crypto key custody and IndexedDB signing from reactive Next.js + Convex server state and Ethereum Sepolia hash anchoring. Verification workflows operate internally within Verifi without external website dependencies.',
+        diagramVariant: 'verifi',
+        components: [
+          {
+            name: 'Client Cryptography & DID Layer',
+            description:
+              'Generates non-extractable ECDSA P-256 keys via SubtleCrypto, stores CryptoKey handles in IndexedDB (verifi_identity_vault), constructs compressed p256-pub did:key URIs, and signs JSON-LD credentials locally.',
+          },
+          {
+            name: 'Next.js Route Handlers & Auth',
+            description:
+              'Coordinates Clerk authentication, @simplewebauthn/server passkey challenges/assertions, and server-side Sepolia transaction relay via /api/blockchain/anchor and /api/blockchain/verify.',
+          },
+          {
+            name: 'Convex Reactive Backend & Verifier',
+            description:
+              'Maintains indexed off-chain records (users, credentials, roleRequests, qrShareTokens, passkeys, blockchainAnchors, verifications) alongside server-runtime P-256 verification.',
+          },
+          {
+            name: 'Ethereum Sepolia Smart Contract',
+            description:
+              'AnchorRegistry.sol writes 32-byte SHA-256 digests and block timestamps via Ethers.js v6—providing immutable integrity references while keeping personal claims off-chain.',
+          },
+        ],
+      },
+      categorizedTechStack: [
+        {
+          category: 'Frontend',
+          items: [
+            'Next.js 16.3.5 (App Router)',
+            'React 19.2.8',
+            'TypeScript 5',
+            'Tailwind CSS v4',
+            'qrcode 1.5.4',
+          ],
+        },
+        {
+          category: 'Backend & Database',
+          items: [
+            'Convex 1.46.0 (Reactive DB & Functions)',
+            'Next.js Route Handlers',
+            'Node.js Runtime',
+          ],
+        },
+        {
+          category: 'Auth & Cryptography',
+          items: [
+            'Clerk (@clerk/nextjs 7.9.4)',
+            'WebAuthn (@simplewebauthn 14.x)',
+            'Web Crypto API (ECDSA P-256 / SHA-256)',
+            'IndexedDB & W3C did:key / VC',
+          ],
+        },
+        {
+          category: 'Blockchain',
+          items: [
+            'Ethereum Sepolia Testnet',
+            'Solidity ^0.8.20 (solc 0.8.37)',
+            'Hardhat 3.18.0',
+            'Ethers.js 6.17.0',
+          ],
+        },
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Client-Side Key Custody vs. Recoverability Tradeoff',
+          summary:
+            'Generating non-extractable ECDSA P-256 keys inside browser IndexedDB prevents central server key theft, trading multi-device key portability for strict local custody.',
+        },
+        {
+          title: 'Dual-Runtime ECDSA P-256 Verification',
+          summary:
+            'Implementing Base58-BTC decoding and BigInt elliptic-curve point decompression inside convex/lib/vcVerifier.ts lets Convex verify signatures directly without trusting client claims.',
+        },
+        {
+          title: 'Opaque QR Tokens Without Embedded Claims',
+          summary:
+            'Storing only 32-byte random hex references inside qrShareTokens avoids leaking holder claims inside scanned URLs while enabling instant holder revocation and expiry.',
+        },
+        {
+          title: 'Off-Chain Payload / On-Chain Hash Separation',
+          summary:
+            'Anchoring only 32-byte SHA-256 hashes in AnchorRegistry.sol satisfies immutability on Sepolia while keeping mutable revocation state and personal attributes strictly in Convex.',
+        },
+      ],
+      futureRoadmap: {
+        eyebrow: 'Future Roadmap',
+        title: 'Beyond Verifi: Connecting Digital Identity Across Applications.',
+        statusLabel: 'Planned — Not Implemented',
+        summary:
+          'Third-party website integration and external relying-party workflows are not currently operational in Verifi. A future development phase is planned to extend internal credential verification so external websites and applications can request user-approved proofs cleanly.',
+        plannedCapabilities: [
+          'Third-party website integration and external relying-party onboarding',
+          'External credential verification APIs for partner backends',
+          'Developer SDK for requesting and validating verifiable proofs',
+          'External verification sessions triggered by external applications',
+          'User consent-based verification dialogs prior to releasing claims',
+          'Cross-platform credential verification workflows beyond the Verifi dashboard',
+          'Developer application registration, key rotation, and integration governance',
+        ],
+      },
+      screenshots: [
+        {
+          id: 'verifi-landing',
+          src: '/assets/projects/verifi/landing.webp',
+          thumbSrc: '/assets/projects/verifi/landing-thumb.webp',
+          alt: 'Verifi Landing Experience',
+          caption: 'Landing Page — Platform introduction and self-sovereign identity positioning.',
+          width: 1600,
+          height: 836,
+        },
+        {
+          id: 'verifi-preview',
+          src: '/assets/projects/verifi/preview.webp',
+          thumbSrc: '/assets/projects/verifi/preview-thumb.webp',
+          alt: 'Verifi Workspace Overview',
+          caption: 'Workspace Overview — Clerk session sync, Convex user record, and DID status.',
+          width: 1600,
+          height: 837,
+        },
+        {
+          id: 'verifi-identity',
+          src: '/assets/projects/verifi/identity.webp',
+          thumbSrc: '/assets/projects/verifi/identity-thumb.webp',
+          alt: 'Verifi Decentralized Identity Provisioning',
+          caption: 'Digital Identity — Active W3C did:key:z... identifier and IndexedDB Web Crypto custody.',
+          width: 1600,
+          height: 878,
+        },
+        {
+          id: 'verifi-credentials',
+          src: '/assets/projects/verifi/credentials.webp',
+          thumbSrc: '/assets/projects/verifi/credentials-thumb.webp',
+          alt: 'Verifi Credentials Vault',
+          caption: 'Credentials Vault — Signed JSON-LD credentials with Sepolia anchor links and QR share controls.',
+          width: 1600,
+          height: 869,
+        },
+        {
+          id: 'verifi-issue-credential',
+          src: '/assets/projects/verifi/issue-credential.webp',
+          thumbSrc: '/assets/projects/verifi/issue-credential-thumb.webp',
+          alt: 'Verifi Credential Issuance Form',
+          caption: 'Credential Issuance — Schema selector, recipient DID lookup, and client-side signing.',
+          width: 1600,
+          height: 872,
+        },
+        {
+          id: 'verifi-qr-sharing',
+          src: '/assets/projects/verifi/qr-sharing.webp',
+          thumbSrc: '/assets/projects/verifi/qr-sharing-thumb.webp',
+          alt: 'Verifi QR Credential Sharing',
+          caption: 'QR Sharing — Time-bound 32-byte hex share token with expiry timer.',
+          width: 1600,
+          height: 876,
+        },
+        {
+          id: 'verifi-verification-result',
+          src: '/assets/projects/verifi/verification-result.webp',
+          thumbSrc: '/assets/projects/verifi/verification-result-thumb.webp',
+          alt: 'Verifi Verification Result',
+          caption: 'Verification Result — ECDSA P-256 signature, SHA-256 digest, and Sepolia anchor verification.',
+          width: 1600,
+          height: 870,
+        },
+        {
+          id: 'verifi-blockchain',
+          src: '/assets/projects/verifi/blockchain.webp',
+          thumbSrc: '/assets/projects/verifi/blockchain-thumb.webp',
+          alt: 'Ethereum Sepolia Anchor Transaction',
+          caption: 'Ethereum Sepolia — Etherscan confirmation of AnchorRegistry.sol hash anchoring.',
+          width: 1600,
+          height: 877,
+        },
+        {
+          id: 'verifi-admin',
+          src: '/assets/projects/verifi/admin.webp',
+          thumbSrc: '/assets/projects/verifi/admin-thumb.webp',
+          alt: 'Verifi Admin Console',
+          caption: 'Admin Console — Role governance and authority request approvals.',
+          width: 1600,
+          height: 836,
+        },
+      ],
+      results: {
+        summary:
+          'Verifi demonstrates end-to-end architecture across browser cryptography, W3C verifiable credential workflows, reactive state synchronization, WebAuthn authentication, and Ethereum Sepolia hash anchoring—with clear architectural separation between implemented internal verification and planned external ecosystem integration.',
+        learnings: [
+          'Combining Web Crypto non-extractable keys in IndexedDB with server-side NIST P-256 curve verification eliminates backend private-key exposure while retaining verifiable server trust.',
+          'Separating off-chain credentials and revocation logic (Convex) from minimal 32-byte on-chain hash proofs (AnchorRegistry.sol) preserves privacy and mutability without losing timestamp integrity.',
+          'Drawing explicit boundaries between currently shipped internal workflows and planned external relying-party integrations keeps technical documentation honest and verifiable.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'aiflow',
+    name: 'AIFlow Enterprise OS',
+    category: 'Artificial Intelligence / Enterprise SaaS / Full Stack Development',
+    categorySlug: 'ai-ml',
+    description:
+      'An AI-powered enterprise operations platform unifying multi-tenant company workspaces, role hierarchies, company policies, approval requests, multi-agent Gemini evaluations, analytics, and audit records.',
+    detailedDescription:
+      'AIFlow Enterprise OS connects isolated multi-tenant company workspaces, organizational hierarchies (Admin, HR, Manager, Employee), department budgets, stored policies, and an automated server-side request evaluation pipeline powered by Convex and Google Gemini 1.5 Flash with deterministic rule fallbacks and human-in-the-loop approvals.',
+    problemSolved:
+      'Enterprise teams often manage employee directories, department budgets, company policies, approval requests, and decision records across separate tools, leading to manual back-and-forth reviews, inconsistent policy enforcement, and fragmented operational visibility.',
+    keyFeatures: [
+      'Server-enforced multi-tenant workspaces isolated via authenticated user tenantId and company join-code onboarding',
+      'Four-role RBAC hierarchy (Admin, HR, Manager, Employee) with dedicated route guards and dashboards',
+      'Multi-agent Gemini 1.5 Flash pipeline (Policy, IT, Finance Agents + System Synthesizer) with deterministic fallback',
+      'Human-in-the-loop request lifecycle preventing AI auto-approvals before conditional GitHub/Slack/Calendar hooks',
+      'Real-time operational analytics (Recharts / Convex aggregations) and company-scoped audit & Notion sync logs',
+    ],
+    technologies: [
+      'React 19',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Convex',
+      'Gemini 1.5 Flash',
+      'Recharts',
+    ],
+    imageUrl: '/assets/projects/aiflow/preview.webp',
+    thumbnailUrl: '/assets/projects/aiflow/preview-thumb.webp',
+    fallbackGradient: 'from-indigo-950 via-violet-800 to-indigo-700',
+    iconName: 'layers',
+    links: {
+      github: 'https://github.com/Pranav0331/AIFlow-Enterprise-OS',
+      liveDemo: 'https://ai-flow-enterprise-os.vercel.app/',
+    },
+    featured: true,
+    status: 'Live',
+    caseStudy: {
+      accentColor: 'violet',
+      headline: 'Reimagining enterprise operations with AI.',
+      subtitle: 'Intelligent operations. Connected teams.',
+      platform: 'Web Application (React + Convex + Gemini)',
+      coreStackSummary: 'React 19 · TypeScript · shadcn/ui · Convex · Gemini 1.5 Flash',
+      showHeroTechBadges: false,
+      showGallerySection: false,
+      sectionHeadings: {
+        overview: 'Unifying workspaces, people, policies, and AI-assisted approvals.',
+        problem: 'Fragmented enterprise operations & manual request triage.',
+        solution: 'One workspace for people, policies, and intelligent operations.',
+        architecture: 'Tenant-isolated Convex backend with scheduled Gemini evaluation.',
+        techStack: 'Verified frontend, Convex reactive database & AI stack.',
+        results: 'Engineering takeaways across multi-tenancy & AI workflows.',
+      },
+      overview:
+        'AIFlow Enterprise OS brings company onboarding, employee and department management, HR governance, policy definitions, request submissions, scheduled multi-agent AI evaluations, real-time analytics, and audit logs into one Convex-backed platform. Every domain table enforces company-scoped isolation using server-resolved tenant identifiers while keeping humans in the loop for final approval decisions.',
+      overviewScreenshot: {
+        id: 'aiflow-landing',
+        src: '/assets/projects/aiflow/landing.webp',
+        thumbSrc: '/assets/projects/aiflow/landing-thumb.webp',
+        alt: 'AIFlow Enterprise OS Product Introduction',
+        caption:
+          'Landing Page — Introduces isolated company workspaces where employees, managers, and AI agents collaborate on operational requests.',
+        width: 1600,
+        height: 831,
+      },
+      problemStatement:
+        'Internal operations routinely break down across disconnected spreadsheets, email threads, and ad-hoc chat approvals: employee and department rosters live separately from budget caps, company policies sit in static documents rather than request workflows, managers review incomplete requests manually, and post-decision logs lack traceable reasoning.',
+      objectives: [
+        'Enforce server-derived multi-tenant isolation across company workspaces provisioned via join codes.',
+        'Model explicit Admin, HR, Manager, and Employee workflows across dedicated route hierarchies.',
+        'Run structured multi-agent pre-screening (Policy, IT, Finance) with reliable deterministic fallbacks while reserving final approval authority for human reviewers.',
+      ],
+      proposedSolution:
+        'When an employee submits a request, Convex writes the tenant-scoped record and immediately schedules processRequestWorkflow. Policy Agent, IT Agent (when relevant), Finance Agent, and System Synthesizer append structured reasoning and conflict flags—routing every request into manager_review so a human decision-maker approves or rejects before external actions fire.',
+      featureShowcase: [
+        {
+          id: 'enterprise-workspace',
+          sectionId: 'enterprise-workspace',
+          navLabel: 'Enterprise Workspace',
+          eyebrow: 'Workspace Provisioning & Multi-Tenancy',
+          title: 'Join-code company onboarding & server-enforced tenant isolation.',
+          description:
+            'In convex/tenants.ts and convex/join.ts, founders provision a workspace (createCompany) and mint a unique uppercase join code while automatically receiving the admin role. Employees redeem the code during onboarding (/join), starting as employee until promoted by Admin or HR. Every query and mutation resolves tenantId strictly from the authenticated user via convex/lib/tenant.ts rather than client payloads, with permanent company deletion protected by exact company-name confirmation.',
+          highlights: [
+            'All domain tables (users, departments, policies, budgets, requests, agents, auditLogs) carry indexed tenantId keys',
+            'Admins can copy or rotate company join codes inside Company Access (redacted in public display preview)',
+            'Server helper getCallerTenantId prevents cross-tenant data access even on direct API calls',
+          ],
+          screenshot: {
+            id: 'aiflow-preview',
+            src: '/assets/projects/aiflow/preview.webp',
+            thumbSrc: '/assets/projects/aiflow/preview-thumb.webp',
+            alt: 'AIFlow Enterprise OS Admin Workspace Overview',
+            caption:
+              'Enterprise Admin Workspace — Unified launcher for Company Access, Employees, HR, Managers, Departments, Policies, Requests, AI Agents, Analytics, and Audit Trail.',
+            width: 1600,
+            height: 830,
+          },
+          secondaryScreenshot: {
+            id: 'aiflow-company-access',
+            src: '/assets/projects/aiflow/company-access.webp',
+            thumbSrc: '/assets/projects/aiflow/company-access-thumb.webp',
+            alt: 'AIFlow Company Access and Join Code Controls',
+            caption:
+              'Company Access — Join code management, regeneration, and workspace deletion safeguards (active join code safely redacted).',
+            width: 1600,
+            height: 837,
+          },
+        },
+        {
+          id: 'organization',
+          sectionId: 'organization',
+          navLabel: 'Organization',
+          eyebrow: 'Organizational Hierarchy & RBAC',
+          title: 'Dedicated workspaces for Admin, HR, Manager, and Employee roles.',
+          description:
+            'AIFlow implements four distinct role scopes enforced by RoleProtectedRoute in src/router.tsx and requireRole on Convex mutations. Administrators and HR manage employee directories, active status toggles, role promotions, departments, and department assignments, while managers oversee department team requests and pending approvals in their own Manager Dashboard.',
+          highlights: [
+            'Inline role promotion (Employee, Manager, HR), department assignment, and reporting manager binding inside Employees table',
+            'Dedicated route trees and navigation configs for /admin, /hr, /manager, and /employee',
+            'Department creation & removal with head assignments linking users, budgets, and manager queues',
+          ],
+          hierarchyNodes: [
+            {
+              role: 'Admin',
+              route: '/admin',
+              scope: 'Full company governance, join codes, roles, agents, analytics, policies & audits',
+            },
+            {
+              role: 'HR',
+              route: '/hr',
+              scope: 'Employee directory, role promotions, departments, policies & request oversight',
+            },
+            {
+              role: 'Manager',
+              route: '/manager',
+              scope: 'Department team queue, pending human approvals, request history & self-service',
+            },
+            {
+              role: 'Employee',
+              route: '/employee',
+              scope: 'Submit leave/expense/IT/travel requests, inspect AI logs, and view company policies',
+            },
+          ],
+          screenshot: {
+            id: 'aiflow-employees',
+            src: '/assets/projects/aiflow/employees.webp',
+            thumbSrc: '/assets/projects/aiflow/employees-thumb.webp',
+            alt: 'AIFlow Employee and Role Management Table',
+            caption:
+              'Employee Roster — Role selectors, department assignments, manager links, and account status toggles.',
+            width: 1600,
+            height: 842,
+          },
+          extraScreenshots: [
+            {
+              id: 'aiflow-hr-management',
+              src: '/assets/projects/aiflow/hr-management.webp',
+              thumbSrc: '/assets/projects/aiflow/hr-management-thumb.webp',
+              alt: 'AIFlow HR Management Workspace',
+              caption: 'HR Workspace — People, departments, requests, and company policy controls.',
+              width: 1600,
+              height: 839,
+            },
+            {
+              id: 'aiflow-departments',
+              src: '/assets/projects/aiflow/departments.webp',
+              thumbSrc: '/assets/projects/aiflow/departments-thumb.webp',
+              alt: 'AIFlow Departments Manager',
+              caption: 'Departments — Company units (IT, HR, Finance, Operations, Marketing, Sales).',
+              width: 1600,
+              height: 839,
+            },
+            {
+              id: 'aiflow-manager-dashboard',
+              src: '/assets/projects/aiflow/manager-dashboard.webp',
+              thumbSrc: '/assets/projects/aiflow/manager-dashboard-thumb.webp',
+              alt: 'AIFlow Manager Dashboard View',
+              caption: 'Manager Dashboard — Pending human approvals, SLA turnaround, and team roster.',
+              width: 1600,
+              height: 833,
+            },
+          ],
+        },
+        {
+          id: 'policies',
+          sectionId: 'policies',
+          navLabel: 'Policies',
+          eyebrow: 'Company Governance Rules',
+          title: 'Structured JSON policy configuration linked to AI evaluation.',
+          description:
+            'Admins and HR create, toggle, and update categorized policies (Leave, Expense, Equipment, General) stored with structured JSON rules inside the Convex policies table. Active policies matching an incoming request type are queried automatically inside processRequestWorkflow.',
+          highlights: [
+            'Supports category selection, JSON rule editing, and active/inactive state toggles per company',
+            'Employees and managers can inspect active read-only policies directly in their portals',
+            'Prompt context passes matching active JSON rules to Policy Agent during evaluation',
+          ],
+          disclaimer:
+            'Policy enforcement scope: When Gemini 1.5 Flash is enabled, active JSON policy objects are provided in the prompt context for reasoning. When running on the deterministic fallback path, Policy Agent checks rule keywords ("prohibit", "banned", "unauthorized") and a $5,000 missing-justification heuristic rather than parsing every custom numeric JSON field automatically.',
+          screenshot: {
+            id: 'aiflow-policies',
+            src: '/assets/projects/aiflow/policies.webp',
+            thumbSrc: '/assets/projects/aiflow/policies-thumb.webp',
+            alt: 'AIFlow Company Policy Configuration Screen',
+            caption:
+              'Company Policies — Categorized Leave, Expense, Equipment, and General JSON rule definitions with active toggles.',
+            width: 1600,
+            height: 838,
+          },
+        },
+        {
+          id: 'ai-agents',
+          sectionId: 'ai-agents',
+          navLabel: 'AI Agents',
+          eyebrow: 'Primary Technical Highlight · Multi-Agent Pipeline',
+          title: 'Server-side Gemini 1.5 Flash agents with deterministic fallbacks.',
+          description:
+            'Rather than wrapping external agent frameworks like LangChain or CrewAI, convex/agentWorkflow.ts orchestrates three domain agents directly inside a scheduled Convex internalAction: Policy Agent, IT Agent (triggered for software/equipment or IT-keyword requests), and Finance Agent (checking department allocated-minus-spent budgets), followed by System Synthesizer. Each step calls Google gemini-1.5-flash:generateContent via server fetch when GEMINI_API_KEY is configured and seamlessly falls back to deterministic rules/budget math if the key is absent or unreachable.',
+          highlights: [
+            'Zero client-side AI secrets: Gemini API requests execute exclusively inside Convex server actions',
+            'Conditional agent routing skips IT Agent for pure leave/travel items and checks remaining budget only on financial requests',
+            'System Synthesizer detects agent disagreements (CONFLICT) versus aligned passes (READY_FOR_REVIEW) before manager handoff',
+            'AI agents append structured reasoningLog recommendations only—never autonomously approving or rejecting final requests',
+          ],
+          fullWidth: true,
+          screenshot: {
+            id: 'aiflow-ai-agents',
+            src: '/assets/projects/aiflow/ai-agents.webp',
+            thumbSrc: '/assets/projects/aiflow/ai-agents-thumb.webp',
+            alt: 'AIFlow AI Agent Orchestration Dashboard',
+            caption:
+              'AI Agent Orchestration — Live Policy, IT, Finance & System Synthesizer cards paired with timestamped Convex reasoning decisions.',
+            width: 1600,
+            height: 833,
+          },
+        },
+        {
+          id: 'workflows',
+          sectionId: 'workflows',
+          navLabel: 'Workflows',
+          eyebrow: 'Request Management & Human Approvals',
+          title: 'End-to-end request lifecycle with human-in-the-loop sign-off.',
+          description:
+            'Employees submit typed requests (leave, expense, equipment, software, travel, other) with amounts and justifications. After multi-agent evaluation transitions the status from policy_review and finance_review to manager_review, authorized human reviewers (Manager, HR, or Admin) inspect every AI reasoning entry and issue final approval or rejection. Post-approval externalActions optionally dispatch GitHub issues, Slack alerts, or Calendar events only when status === "approved".',
+          highlights: [
+            'Tracks eight explicit workflow states: pending, policy_review, finance_review, manager_review, approved, rejected, action_failed, completed',
+            'Appends reviewer identity, decision, timestamp, and optional manager note cleanly into reasoningLog',
+            'Safety gate blocks executeExternalAction unless a human reviewer explicitly approved the request (falls back to simulated links if optional webhook env vars are absent)',
+          ],
+          workflowSteps: [
+            'Employee Request',
+            'Policy · IT · Finance Agents',
+            'System Synthesizer',
+            'Human Manager Review',
+            'Decision & Audit Sync',
+          ],
+          screenshot: {
+            id: 'aiflow-requests',
+            src: '/assets/projects/aiflow/requests.webp',
+            thumbSrc: '/assets/projects/aiflow/requests-thumb.webp',
+            alt: 'AIFlow Requests Table with Expanded AI Reasoning',
+            caption:
+              'Requests & Approvals — Expandable request rows revealing Policy Agent, Finance Agent, and System Synthesizer reasoning alongside human approval status.',
+            width: 1600,
+            height: 831,
+          },
+        },
+        {
+          id: 'analytics',
+          sectionId: 'analytics',
+          navLabel: 'Analytics',
+          eyebrow: 'Operational Analytics',
+          title: 'Real-time request, SLA, compliance, and budget metrics.',
+          description:
+            'Powered by convex/analytics.ts (getAdminAnalytics), Admin, HR, and Manager roles monitor live Convex metrics covering total, pending, approved, rejected, and failed requests, calculated average manager turnaround time (in hours), Policy Agent compliance rate, AI conflict counts, requested vs. approved spend against allocated budgets, member counts, and per-category breakdowns.',
+          highlights: [
+            'Computed directly from tenant-scoped Convex tables using reactive useQuery subscriptions',
+            'Surfaces AI evaluation counts alongside conflict rates and human turnaround SLAs',
+            'Reproduces metrics accurately across sample demonstration workspace records shown in the screenshot',
+          ],
+          screenshot: {
+            id: 'aiflow-analytics',
+            src: '/assets/projects/aiflow/analytics.webp',
+            thumbSrc: '/assets/projects/aiflow/analytics-thumb.webp',
+            alt: 'AIFlow Enterprise Analytics Dashboard',
+            caption:
+              'Enterprise Analytics — Live Convex totals for requests, SLA turnaround, AI agent status, category breakdown, and budget utilization (demonstration workspace data).',
+            width: 1600,
+            height: 833,
+          },
+        },
+        {
+          id: 'audit-trail',
+          sectionId: 'audit-trail',
+          navLabel: 'Audit Trail',
+          eyebrow: 'Accountability & Traceability',
+          title: 'Chronological operational logs and Notion synchronization.',
+          description:
+            'Every workspace milestone—company creation, join-code redemption/rotation, individual AI agent reasoning evaluations, manager approval/rejection decisions, and external execution outcomes—inserts an entry into the Convex auditLogs table. Optional api.notion.syncRequestToNotion actions also synchronize request reasoning summaries to a configured Notion database and record sync status.',
+          highlights: [
+            'Associates tenantId, descriptive action strings, actorId where applicable, and timestamps on each event',
+            'Tracks Notion sync state (synced, failed, pending) with manual Sync All retry support',
+          ],
+          disclaimer:
+            'Auditability boundary: auditLogs and Notion records provide searchable application-level traceability for workspace actions; they are not blockchain-backed immutable WORM ledgers and are not presented as compliant with formal regulatory standards (such as SOC 2 or ISO 27001).',
+          screenshot: {
+            id: 'aiflow-audit-trail',
+            src: '/assets/projects/aiflow/audit-trail.webp',
+            thumbSrc: '/assets/projects/aiflow/audit-trail-thumb.webp',
+            alt: 'AIFlow Audit Trail and Notion Synchronization View',
+            caption:
+              'Audit Trail & Notion Sync — Searchable operational record linking workspace requests, decisions, and Notion sync states.',
+            width: 1600,
+            height: 826,
+          },
+        },
+      ],
+      architecture: {
+        summary:
+          'A reactive full-stack architecture uniting a role-routed React 19 + shadcn/ui SPA with a Convex backend that enforces tenantId isolation, runs scheduled Gemini 1.5 Flash evaluation pipelines with rule-based fallbacks, and gates optional external webhooks behind explicit human approvals.',
+        diagramVariant: 'aiflow',
+        components: [
+          {
+            name: 'React 19 + shadcn/ui Frontend',
+            description:
+              'Four protected role route trees (/admin, /hr, /manager, /employee) built with React Router DOM 7, Radix UI primitives, Tailwind CSS, and reactive Convex useQuery hooks.',
+          },
+          {
+            name: 'Convex Multi-Tenant Auth & RBAC',
+            description:
+              '@convex-dev/auth identities bound server-side to tenantId and explicit roleValidator guards (admin, hr, manager, employee) inside convex/lib/tenant.ts.',
+          },
+          {
+            name: 'Scheduled Multi-Agent Pipeline',
+            description:
+              'convex/agentWorkflow.ts coordinates Policy, IT, Finance, and System Synthesizer steps using Gemini 1.5 Flash REST inference plus deterministic budget/rule fallbacks.',
+          },
+          {
+            name: 'Human-Gated Actions & Notion Audit',
+            description:
+              'Manager review transitions approved requests into optional GitHub, Slack, or Calendar webhooks alongside chronological Convex auditLogs and Notion page syncs.',
+          },
+        ],
+      },
+      categorizedTechStack: [
+        {
+          category: 'Frontend',
+          items: [
+            'React 19.1.1',
+            'TypeScript 5.9.2',
+            'Vite 7.1.4',
+            'Tailwind CSS 3.4.17',
+            'shadcn/ui (Radix UI)',
+            'React Router DOM 7.8.2',
+            'Recharts 3.1.2 & Lucide Icons',
+          ],
+        },
+        {
+          category: 'Backend & Database',
+          items: [
+            'Convex 1.42.3',
+            'Convex Queries & Mutations',
+            'Convex internalAction Scheduler',
+            'Indexed Tenant Document Tables',
+          ],
+        },
+        {
+          category: 'Auth & Security',
+          items: [
+            '@convex-dev/auth 0.0.94',
+            'Server-Side tenantId Resolution',
+            'RoleProtectedRoute UI Guards',
+            'Four-Role RBAC Guards',
+          ],
+        },
+        {
+          category: 'Artificial Intelligence & Deploy',
+          items: [
+            'Google Gemini 1.5 Flash REST API',
+            'Deterministic Rule/Budget Fallback',
+            'Notion API Sync + GitHub/Slack/Calendar Hooks',
+            'Vercel (Frontend Hosting)',
+          ],
+        },
+      ],
+      screenshots: [
+        {
+          id: 'aiflow-preview',
+          src: '/assets/projects/aiflow/preview.webp',
+          thumbSrc: '/assets/projects/aiflow/preview-thumb.webp',
+          alt: 'AIFlow Admin Workspace Overview',
+          caption: 'Workspace Overview — Admin navigation hub across people, policies, AI agents, and audits.',
+          width: 1600,
+          height: 830,
+        },
+        {
+          id: 'aiflow-landing',
+          src: '/assets/projects/aiflow/landing.webp',
+          thumbSrc: '/assets/projects/aiflow/landing-thumb.webp',
+          alt: 'AIFlow Product Landing Page',
+          caption: 'Landing Page — Product overview and company creation entry.',
+          width: 1600,
+          height: 831,
+        },
+        {
+          id: 'aiflow-company-access',
+          src: '/assets/projects/aiflow/company-access.webp',
+          thumbSrc: '/assets/projects/aiflow/company-access-thumb.webp',
+          alt: 'AIFlow Company Access Controls',
+          caption: 'Company Access — Workspace join code controls (code redacted for privacy) and deletion guard.',
+          width: 1600,
+          height: 837,
+        },
+        {
+          id: 'aiflow-employees',
+          src: '/assets/projects/aiflow/employees.webp',
+          thumbSrc: '/assets/projects/aiflow/employees-thumb.webp',
+          alt: 'AIFlow Employee Directory and Role Promotion',
+          caption: 'Employees — Role assignment, department mapping, and manager binding.',
+          width: 1600,
+          height: 842,
+        },
+        {
+          id: 'aiflow-hr-management',
+          src: '/assets/projects/aiflow/hr-management.webp',
+          thumbSrc: '/assets/projects/aiflow/hr-management-thumb.webp',
+          alt: 'AIFlow HR Management Workspace',
+          caption: 'HR Workspace — Employee, department, policy, and request supervision.',
+          width: 1600,
+          height: 839,
+        },
+        {
+          id: 'aiflow-departments',
+          src: '/assets/projects/aiflow/departments.webp',
+          thumbSrc: '/assets/projects/aiflow/departments-thumb.webp',
+          alt: 'AIFlow Departments Manager',
+          caption: 'Departments — Company division organization.',
+          width: 1600,
+          height: 839,
+        },
+        {
+          id: 'aiflow-manager-dashboard',
+          src: '/assets/projects/aiflow/manager-dashboard.webp',
+          thumbSrc: '/assets/projects/aiflow/manager-dashboard-thumb.webp',
+          alt: 'AIFlow Manager Dashboard',
+          caption: 'Manager Dashboard — Pending human approvals and department roster.',
+          width: 1600,
+          height: 833,
+        },
+        {
+          id: 'aiflow-policies',
+          src: '/assets/projects/aiflow/policies.webp',
+          thumbSrc: '/assets/projects/aiflow/policies-thumb.webp',
+          alt: 'AIFlow Company Policies Manager',
+          caption: 'Policies — Categorized JSON rules linked to Policy Agent prompt evaluation.',
+          width: 1600,
+          height: 838,
+        },
+        {
+          id: 'aiflow-ai-agents',
+          src: '/assets/projects/aiflow/ai-agents.webp',
+          thumbSrc: '/assets/projects/aiflow/ai-agents-thumb.webp',
+          alt: 'AIFlow AI Agent Orchestration Dashboard',
+          caption: 'AI Agents — Policy, IT, Finance & System Synthesizer pipeline with live reasoning stream.',
+          width: 1600,
+          height: 833,
+        },
+        {
+          id: 'aiflow-requests',
+          src: '/assets/projects/aiflow/requests.webp',
+          thumbSrc: '/assets/projects/aiflow/requests-thumb.webp',
+          alt: 'AIFlow Request Approval Log',
+          caption: 'Requests — Multi-agent reasoning trace paired with human manager approval state.',
+          width: 1600,
+          height: 831,
+        },
+        {
+          id: 'aiflow-analytics',
+          src: '/assets/projects/aiflow/analytics.webp',
+          thumbSrc: '/assets/projects/aiflow/analytics-thumb.webp',
+          alt: 'AIFlow Enterprise Analytics View',
+          caption: 'Analytics — Real-time request distributions, SLAs, and AI evaluation totals.',
+          width: 1600,
+          height: 833,
+        },
+        {
+          id: 'aiflow-audit-trail',
+          src: '/assets/projects/aiflow/audit-trail.webp',
+          thumbSrc: '/assets/projects/aiflow/audit-trail-thumb.webp',
+          alt: 'AIFlow Audit Trail and Notion Sync',
+          caption: 'Audit Trail — Workspace action history and Notion synchronization tracking.',
+          width: 1600,
+          height: 826,
+        },
+      ],
+      results: {
+        summary:
+          'AIFlow Enterprise OS demonstrates how multi-tenant RBAC, organizational hierarchy modeling, policy/budget data, and asynchronous Gemini 1.5 Flash pre-screening can coexist cleanly inside a Convex reactive application without surrendering final human accountability.',
+        learnings: [
+          'Deriving tenantId strictly inside server helpers (getCallerTenantId, requireRole) prevents client-tampered cross-company queries across shared database tables.',
+          'Pairing external LLM API evaluation (Gemini 1.5 Flash) with deterministic rule and remaining-budget fallbacks keeps the approval pipeline operational even when external AI keys are absent or throttled.',
+          'Enforcing an explicit human approval gate (manager_review -> approved) prior to external webhooks preserves organizational control and clear audit accountability.',
+        ],
+      },
+    },
   },
   {
     id: 'aftershock',
