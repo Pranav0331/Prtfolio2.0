@@ -77,7 +77,8 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
           output = 'Frontend: React, TypeScript, Vite, Tailwind CSS, Framer Motion\nBackend: Node.js, Express, MongoDB Atlas, REST APIs\nAI & Cloud: Convex, NLP, Python, Docker';
           break;
         case 'projects':
-          output = '1. TaskFlow — Full stack task management with JWT auth\n2. AIFlow Enterprise OS — Multi-tenant workflow platform\n3. Sentiment Analysis eConsultation — SIH NLP platform\n4. Aftershock — AI-assisted incident investigation';
+          output =
+            '1. TaskFlow — Full stack productivity workspace (React + Express + MongoDB)\n2. Portfolio Pro — FinTech analytics & paper trading platform\n3. Verifi — Decentralized identity & verifiable credentials\n4. AIFlow Enterprise OS — Multi-tenant AI workflow platform\n5. eConsult AI — Sentiment Analysis for eConsultation Feedback (SIH 2025 prototype)';
           break;
         case 'contact':
           output = 'GitHub: https://github.com/Pranav0331 | LinkedIn: https://www.linkedin.com/in/pranavmathur31/ | LeetCode: https://leetcode.com/u/Pranavv31/';

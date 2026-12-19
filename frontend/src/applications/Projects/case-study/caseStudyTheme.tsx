@@ -115,8 +115,6 @@ export function resolveProjectAccent(project: Project): EditorialAccentTokens {
   switch (project.categorySlug) {
     case 'full-stack':
       return ACCENT_MAP.emerald;
-    case 'automation':
-      return ACCENT_MAP.amber;
     case 'ai-ml':
       return project.id === 'aiflow' ? ACCENT_MAP.violet : ACCENT_MAP.blue;
     default:

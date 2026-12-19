@@ -7,6 +7,7 @@ import React, {
   useRef,
   type ReactNode,
 } from 'react';
+import { PROJECTS_DATA } from '../data/projects';
 import type {
   AppId,
   WindowState,
@@ -15,6 +16,9 @@ import type {
   WindowContextType,
   SnapPreviewState,
 } from '../types/window.types';
+
+const isValidProjectId = (projectId: string | null): projectId is string =>
+  Boolean(projectId && PROJECTS_DATA.some((project) => project.id === projectId));
 
 export const WindowContext = createContext<WindowContextType | null>(null);
 
@@ -148,7 +152,8 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   });
   const [activeCaseStudyId, setActiveCaseStudyId] = useState<string | null>(() => {
     if (typeof window !== 'undefined') {
-      return new URLSearchParams(window.location.search).get('project');
+      const requestedProjectId = new URLSearchParams(window.location.search).get('project');
+      return isValidProjectId(requestedProjectId) ? requestedProjectId : null;
     }
     return null;
   });
@@ -377,6 +382,26 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
 
   // Open a project in full-screen Case Study mode inside the 'projects' window
   const openProjectCaseStudy = useCallback((projectId: string) => {
+    if (!isValidProjectId(projectId)) {
+      setActiveCaseStudyId(null);
+      setActiveWindowId('projects');
+      setWindows((prev) => {
+        const current = prev.projects;
+        if (!current) return prev;
+        topZIndexRef.current += 1;
+        return {
+          ...prev,
+          projects: {
+            ...current,
+            isOpen: true,
+            isMinimized: false,
+            zIndex: topZIndexRef.current,
+          },
+        };
+      });
+      return;
+    }
+
     topZIndexRef.current += 1;
     const nextZ = topZIndexRef.current;
 

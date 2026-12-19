@@ -27,7 +27,7 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
         </div>
         <h4 className="text-sm font-semibold text-white">No projects found</h4>
         <p className="text-xs text-slate-400 mt-1 max-w-xs">
-          No matches found for your active search or category criteria.
+          No matches found for your active search query.
         </p>
         {onResetFilters && (
           <button
@@ -36,7 +36,7 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
             className="mt-4 flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-3 py-1.5 text-xs font-medium text-white transition-colors cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            <span>Reset Search & Filters</span>
+            <span>Reset Search</span>
           </button>
         )}
       </div>
@@ -45,13 +45,13 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
 
   return (
     <div
-      className={`overflow-y-auto p-4 sm:p-5 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.1)_transparent] ${className}`}
+      className={`@container overflow-y-auto p-4 sm:p-5 lg:p-6 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.1)_transparent] ${className}`}
     >
       <AnimatePresence mode="popLayout">
         {viewMode === 'grid' ? (
           <motion.div
             layout
-            className="grid grid-cols-1 md:grid-cols-2 gap-4"
+            className="grid grid-cols-1 @[520px]:grid-cols-2 @[1060px]:grid-cols-3 gap-4 sm:gap-5 items-stretch"
           >
             {projects.map((project) => (
               <ProjectCard
@@ -63,7 +63,7 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
             ))}
           </motion.div>
         ) : (
-          <motion.div layout className="flex flex-col gap-2">
+          <motion.div layout className="flex flex-col gap-2.5">
             {projects.map((project) => (
               <ProjectCard
                 key={project.id}
@@ -80,4 +80,3 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({
 };
 
 export default ProjectGallery;
-

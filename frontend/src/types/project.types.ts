@@ -1,9 +1,4 @@
-export type ProjectCategorySlug =
-  | 'all'
-  | 'full-stack'
-  | 'ai-ml'
-  | 'automation'
-  | 'other';
+export type ProjectCategorySlug = 'full-stack' | 'ai-ml';
 
 export type ProjectStatus = 'Completed' | 'In Development' | 'Live' | 'Prototype';
 

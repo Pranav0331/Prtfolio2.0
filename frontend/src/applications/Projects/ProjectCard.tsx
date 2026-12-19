@@ -57,7 +57,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         onClick={() => onSelect(project)}
         onKeyDown={handleKeyDown}
         whileHover={{ x: 2 }}
-        className={`group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-cyan-400/30 p-3 transition-all cursor-pointer select-none ${className}`}
+        className={`group flex w-full min-w-0 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-cyan-400/30 p-3.5 transition-all cursor-pointer select-none ${className}`}
         aria-label={`View details for ${project.name}`}
       >
         <div className="flex items-center gap-3 min-w-0">
@@ -124,15 +124,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       onKeyDown={handleKeyDown}
       whileHover={{ y: -3 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className={`group flex flex-col justify-between rounded-2xl border border-white/10 bg-slate-900/80 hover:bg-slate-900/95 hover:border-cyan-500/40 p-3.5 shadow-lg shadow-black/40 backdrop-blur-xl ring-1 ring-white/5 transition-all cursor-pointer select-none overflow-hidden ${className}`}
+      className={`group flex h-full min-w-0 flex-col justify-between rounded-2xl border border-white/10 bg-slate-900/80 hover:bg-slate-900/95 hover:border-cyan-500/40 p-4 shadow-lg shadow-black/40 backdrop-blur-xl ring-1 ring-white/5 transition-all cursor-pointer select-none overflow-hidden ${className}`}
       aria-label={`View details for ${project.name}`}
     >
       <div>
         {/* Project Thumbnail with Gradient Fallback */}
         <div
-          className={`relative h-32 w-full rounded-xl bg-gradient-to-tr ${
+          className={`relative aspect-[16/9] max-h-44 w-full rounded-xl bg-gradient-to-tr ${
             project.fallbackGradient || 'from-blue-600 to-indigo-600'
-          } mb-3 shadow-inner ring-1 ring-white/10 overflow-hidden flex items-center justify-center`}
+          } mb-3.5 shadow-inner ring-1 ring-white/10 overflow-hidden flex items-center justify-center`}
         >
           {(project.thumbnailUrl || project.imageUrl) && !imageError ? (
             <img
