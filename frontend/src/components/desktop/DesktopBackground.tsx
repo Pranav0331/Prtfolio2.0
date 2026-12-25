@@ -3,6 +3,12 @@ import { useSettings } from '../../context/SettingsContext';
 import { FEATURED_WALLPAPERS, SOLID_WALLPAPERS } from '../../data/wallpapers';
 import type { DesktopBackgroundProps } from './desktop.types';
 
+interface DisplayedWallpaper {
+  src: string;
+  alt: string;
+  objectPosition: string;
+}
+
 export const DesktopBackground: React.FC<DesktopBackgroundProps> = ({
   blur = false,
   dim = false,
@@ -15,9 +21,6 @@ export const DesktopBackground: React.FC<DesktopBackgroundProps> = ({
     resolvedTheme,
   } = useSettings();
 
-  const [hasError, setHasError] = useState<boolean>(false);
-  const [useFallbackAsset, setUseFallbackAsset] = useState<boolean>(false);
-
   const activeFeatured =
     wallpaperSelection.kind === 'featured'
       ? FEATURED_WALLPAPERS.find((w) => w.id === wallpaperSelection.id) ||
@@ -29,27 +32,87 @@ export const DesktopBackground: React.FC<DesktopBackgroundProps> = ({
       ? SOLID_WALLPAPERS.find((s) => s.id === wallpaperSelection.id) || SOLID_WALLPAPERS[0]
       : null;
 
-  const activeSrc =
+  const targetSrc =
+    showWallpaperOnDesktop && !activeSolid
+      ? wallpaperSelection.kind === 'custom'
+        ? customWallpaperUrl || undefined
+        : activeFeatured?.fullUrl
+      : undefined;
+
+  const targetAlt =
     wallpaperSelection.kind === 'custom'
-      ? customWallpaperUrl || undefined
-      : activeFeatured
-        ? useFallbackAsset && activeFeatured.fallbackUrl
-          ? activeFeatured.fallbackUrl
-          : activeFeatured.fullUrl
-        : undefined;
+      ? 'Custom desktop wallpaper'
+      : `${activeFeatured?.name || 'Desktop'} wallpaper`;
 
+  const targetPosition =
+    wallpaperSelection.kind === 'custom'
+      ? '50% 50%'
+      : activeFeatured?.objectPosition || '50% 50%';
+
+  const [displayed, setDisplayed] = useState<DisplayedWallpaper | null>(() =>
+    targetSrc
+      ? { src: targetSrc, alt: targetAlt, objectPosition: targetPosition }
+      : null
+  );
+  const [hasError, setHasError] = useState<boolean>(false);
+
+  // Preload newly selected wallpaper off-screen so previous wallpaper remains visible until ready
   useEffect(() => {
-    setHasError(false);
-    setUseFallbackAsset(false);
-  }, [wallpaperSelection, customWallpaperUrl]);
-
-  const handleError = () => {
-    if (activeFeatured && !useFallbackAsset && activeFeatured.fallbackUrl) {
-      setUseFallbackAsset(true);
-    } else {
-      setHasError(true);
+    if (!targetSrc) {
+      setDisplayed(null);
+      setHasError(false);
+      return;
     }
-  };
+
+    if (displayed && displayed.src === targetSrc) {
+      if (
+        displayed.objectPosition !== targetPosition ||
+        displayed.alt !== targetAlt
+      ) {
+        setDisplayed({ src: targetSrc, alt: targetAlt, objectPosition: targetPosition });
+      }
+      setHasError(false);
+      return;
+    }
+
+    // First image paint (e.g., after returning from Solid Colour) mounts directly
+    if (!displayed) {
+      setDisplayed({ src: targetSrc, alt: targetAlt, objectPosition: targetPosition });
+      setHasError(false);
+      return;
+    }
+
+    let cancelled = false;
+    const preloader = new Image();
+    preloader.decoding = 'async';
+    preloader.src = targetSrc;
+
+    const commitSwap = () => {
+      if (cancelled) return;
+      setHasError(false);
+      setDisplayed({ src: targetSrc, alt: targetAlt, objectPosition: targetPosition });
+    };
+
+    preloader.onload = () => {
+      if (typeof preloader.decode === 'function') {
+        preloader.decode().then(commitSwap, commitSwap);
+      } else {
+        commitSwap();
+      }
+    };
+
+    preloader.onerror = () => {
+      if (!cancelled) {
+        setHasError(true);
+      }
+    };
+
+    return () => {
+      cancelled = true;
+      preloader.onload = null;
+      preloader.onerror = null;
+    };
+  }, [targetSrc, targetAlt, targetPosition, displayed]);
 
   const neutralBg = resolvedTheme === 'light' ? '#E4E7EE' : '#090C16';
 
@@ -65,7 +128,7 @@ export const DesktopBackground: React.FC<DesktopBackgroundProps> = ({
             : 'var(--desktop-bg-fallback)',
       }}
     >
-      {/* Underlying Gradient Mesh for Featured Wallpapers (instant paint before image decode) */}
+      {/* Underlying Gradient Backdrop for Featured Wallpapers (instant first paint) */}
       {showWallpaperOnDesktop && activeFeatured && (
         <div
           className="absolute inset-0 h-full w-full transition-opacity duration-500"
@@ -74,17 +137,14 @@ export const DesktopBackground: React.FC<DesktopBackgroundProps> = ({
       )}
 
       {/* Active Image Layer (Featured or Local Custom Photo) */}
-      {showWallpaperOnDesktop && activeSrc && !hasError && !activeSolid && (
+      {showWallpaperOnDesktop && displayed && !hasError && !activeSolid && (
         <img
-          src={activeSrc}
-          alt={
-            wallpaperSelection.kind === 'custom'
-              ? 'Custom desktop wallpaper'
-              : `${activeFeatured?.name || 'Desktop'} wallpaper`
-          }
+          src={displayed.src}
+          alt={displayed.alt}
           fetchPriority="high"
-          onError={handleError}
-          className={`relative h-full w-full object-cover object-center transform-gpu transition-all duration-500 ease-out ${
+          onError={() => setHasError(true)}
+          style={{ objectPosition: displayed.objectPosition }}
+          className={`relative h-full w-full object-cover transform-gpu transition-all duration-500 ease-out ${
             blur ? 'scale-105 blur-md' : 'scale-100 blur-none'
           }`}
         />

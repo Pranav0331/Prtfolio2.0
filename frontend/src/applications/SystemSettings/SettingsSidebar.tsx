@@ -21,7 +21,7 @@ const SETTINGS_NAV_ITEMS: SettingsNavItem[] = [
   {
     id: 'wallpaper',
     label: 'Wallpaper',
-    keywords: ['background', 'photo', 'upload', 'custom', 'solid', 'color', 'original', 'ambient', 'horizon', 'nebula', 'midnight'],
+    keywords: ['background', 'photo', 'upload', 'custom', 'solid', 'color', 'apple glow', 'neon pro', 'developer dog', 'liquid glass'],
     icon: ImageIcon,
   },
   {

@@ -93,7 +93,8 @@ export const LockScreenOverlay: React.FC = () => {
             <img
               src={activeFeatured.fullUrl}
               alt=""
-              className="relative h-full w-full object-cover object-center scale-105"
+              style={{ objectPosition: activeFeatured.objectPosition || '50% 50%' }}
+              className="relative h-full w-full object-cover scale-105"
             />
           </>
         ) : null}

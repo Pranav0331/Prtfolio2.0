@@ -10,6 +10,7 @@ import React, {
 } from 'react';
 import {
   ACCENT_SWATCHES,
+  DEFAULT_FEATURED_WALLPAPER_ID,
   FEATURED_WALLPAPERS,
   SOLID_WALLPAPERS,
   getAccentConfig,
@@ -44,7 +45,7 @@ const DEFAULT_SETTINGS: PersistedSettingsState = {
   glassAppearance: 'clear',
   accentColor: 'auto',
   textHighlightColor: 'auto',
-  wallpaperSelection: { kind: 'featured', id: 'original' },
+  wallpaperSelection: { kind: 'featured', id: DEFAULT_FEATURED_WALLPAPER_ID },
   showWallpaperOnDesktop: true,
   displayBrightness: 100,
   lockScreenShowDate: true,

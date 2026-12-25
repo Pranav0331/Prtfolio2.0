@@ -92,6 +92,7 @@ export const LockScreenSettings: React.FC = () => {
             <img
               src={activeFeatured.thumbUrl}
               alt=""
+              style={{ objectPosition: activeFeatured.objectPosition || '50% 50%' }}
               className="absolute inset-0 h-full w-full object-cover"
             />
           ) : null}

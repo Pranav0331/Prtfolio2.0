@@ -24,7 +24,9 @@ export const WallpaperSettings: React.FC = () => {
 
   const activeFeatured =
     wallpaperSelection.kind === 'featured'
-      ? FEATURED_WALLPAPERS.find((w) => w.id === wallpaperSelection.id) || FEATURED_WALLPAPERS[0]
+      ? FEATURED_WALLPAPERS.find((w) => w.id === wallpaperSelection.id) ||
+        FEATURED_WALLPAPERS[1] ||
+        FEATURED_WALLPAPERS[0]
       : null;
 
   const activeSolid =
@@ -38,7 +40,7 @@ export const WallpaperSettings: React.FC = () => {
       ? customWallpaperMeta.name
       : activeSolid
         ? `Solid · ${activeSolid.name}`
-        : activeFeatured?.name || 'Original';
+        : activeFeatured?.name || 'Neon Pro';
 
   const currentDescription = !showWallpaperOnDesktop
     ? 'Wallpaper visibility is disabled. Desktop widgets and windows remain intact.'
@@ -89,6 +91,7 @@ export const WallpaperSettings: React.FC = () => {
               <img
                 src={activeFeatured.thumbUrl}
                 alt={`${activeFeatured.name} wallpaper preview`}
+                style={{ objectPosition: activeFeatured.objectPosition || '50% 50%' }}
                 className="h-full w-full object-cover"
               />
             ) : null}
@@ -254,7 +257,7 @@ export const WallpaperSettings: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {FEATURED_WALLPAPERS.map((wp) => {
             const isSelected =
               showWallpaperOnDesktop &&
@@ -267,12 +270,12 @@ export const WallpaperSettings: React.FC = () => {
                 type="button"
                 onClick={() => selectFeaturedWallpaper(wp.id)}
                 aria-pressed={isSelected}
-                className="group flex flex-col items-center gap-1.5 cursor-pointer focus-visible:outline-none"
+                className="group flex flex-col items-start gap-2 cursor-pointer focus-visible:outline-none text-left"
               >
                 <div
-                  className={`relative aspect-[16/10] w-full overflow-hidden rounded-lg border-2 transition-all ${
+                  className={`relative aspect-[16/10] w-full overflow-hidden rounded-xl border-2 transition-all ${
                     isSelected
-                      ? 'border-[var(--system-accent)] shadow-sm scale-[1.01]'
+                      ? 'border-[var(--system-accent)] shadow-md scale-[1.01]'
                       : 'border-black/10 dark:border-white/15 group-hover:border-black/25 dark:group-hover:border-white/30'
                   }`}
                   style={{ background: wp.fallbackGradient }}
@@ -282,6 +285,7 @@ export const WallpaperSettings: React.FC = () => {
                     alt={`${wp.name} wallpaper thumbnail`}
                     loading="lazy"
                     decoding="async"
+                    style={{ objectPosition: wp.objectPosition || '50% 50%' }}
                     className="h-full w-full object-cover"
                   />
                   {isSelected && (
@@ -290,21 +294,23 @@ export const WallpaperSettings: React.FC = () => {
                         backgroundColor: 'var(--system-accent)',
                         color: 'var(--system-accent-contrast)',
                       }}
-                      className="absolute bottom-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full shadow"
+                      className="absolute bottom-2 right-2 flex h-5 w-5 items-center justify-center rounded-full shadow"
                     >
-                      <Check className="h-2.5 w-2.5 stroke-[3]" />
+                      <Check className="h-3 w-3 stroke-[3]" />
                     </span>
                   )}
                 </div>
-                <span
-                  className={`text-[11px] font-medium ${
-                    isSelected
-                      ? 'text-slate-900 dark:text-white'
-                      : 'text-slate-600 dark:text-neutral-300'
-                  }`}
-                >
-                  {wp.name}
-                </span>
+                <div className="w-full px-0.5">
+                  <div
+                    className={`text-xs font-semibold ${
+                      isSelected
+                        ? 'text-slate-900 dark:text-white'
+                        : 'text-slate-700 dark:text-neutral-200'
+                    }`}
+                  >
+                    {wp.name}
+                  </div>
+                </div>
               </button>
             );
           })}
