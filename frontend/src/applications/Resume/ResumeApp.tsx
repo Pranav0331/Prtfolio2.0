@@ -213,7 +213,7 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ className = '' }) => {
   return (
     <div
       ref={containerRef}
-      className={`relative flex flex-col h-full min-h-[500px] w-full bg-slate-100/90 dark:bg-slate-950/70 text-slate-900 dark:text-slate-100 select-none overflow-hidden ${
+      className={`relative flex flex-col h-full min-h-[500px] w-full bg-slate-100/90 dark:bg-[#121212] text-slate-900 dark:text-[#F5F5F5] select-none overflow-hidden ${
         isFullscreen ? 'fixed inset-0 z-50 rounded-none' : ''
       } ${className}`}
     >
@@ -240,12 +240,12 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ className = '' }) => {
       />
 
       {/* Main Body Area: Sidebar + Scrollable Document Canvas */}
-      <div className="relative flex flex-1 overflow-hidden bg-slate-100/80 dark:bg-slate-950/50 w-full h-full">
+      <div className="relative flex flex-1 overflow-hidden bg-slate-100/80 dark:bg-[#121212] w-full h-full">
         {/* Loading Spinner */}
         {isLoading && (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white/80 dark:bg-slate-950/70 backdrop-blur-sm gap-3">
-            <Loader2 className="h-8 w-8 animate-spin text-blue-600 dark:text-blue-400" />
-            <span className="text-xs text-slate-700 dark:text-slate-300 font-medium">
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white/80 dark:bg-[#121212]/90 backdrop-blur-sm gap-3">
+            <Loader2 className="h-8 w-8 animate-spin text-blue-600 dark:text-[#0A84FF]" />
+            <span className="text-xs text-slate-700 dark:text-[#A1A1AA] font-medium">
               Loading document in macOS Preview...
             </span>
           </div>
@@ -294,7 +294,7 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ className = '' }) => {
             />
 
             {/* Scrollable Document Canvas Area */}
-            <main className="flex-1 overflow-auto bg-slate-200/85 dark:bg-[#323639] flex flex-col items-center">
+            <main className="flex-1 overflow-auto bg-slate-200/85 dark:bg-[#1E1E1E] flex flex-col items-center">
               <ResumeCanvas
                 pdfDoc={pdfDoc}
                 currentPage={currentPage}

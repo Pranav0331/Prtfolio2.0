@@ -114,7 +114,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
       <div
         ref={scrollRef}
         onClick={() => inputRef.current?.focus()}
-        className={`flex-1 h-full overflow-y-auto p-4 space-y-2.5 text-xs font-mono leading-relaxed cursor-text select-text bg-slate-950/80 text-slate-100 ${className}`}
+        className={`flex-1 h-full overflow-y-auto p-4 space-y-2.5 text-xs font-mono leading-relaxed cursor-text select-text bg-[#0A0A0A] text-[#F5F5F5] ${className}`}
       >
         {history.map((item, idx) => (
           <div key={idx} className="space-y-1">
@@ -170,10 +170,10 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 16 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className={`flex flex-col w-full max-w-[640px] h-[420px] rounded-[20px] border border-white/20 bg-slate-950/95 text-slate-100 shadow-2xl shadow-black/90 backdrop-blur-3xl ring-1 ring-white/10 overflow-hidden font-mono ${className}`}
+          className={`flex flex-col w-full max-w-[640px] h-[420px] rounded-[20px] border border-[#383838] bg-[#0A0A0A]/98 text-[#F5F5F5] shadow-2xl shadow-black/90 backdrop-blur-3xl ring-1 ring-white/[0.06] overflow-hidden font-mono ${className}`}
         >
           {/* 1. Terminal Window Chrome */}
-          <div className="flex items-center justify-between border-b border-white/10 bg-slate-900/80 px-4 py-2.5 select-none">
+          <div className="flex items-center justify-between border-b border-[#2A2A2A] bg-[#181818] px-4 py-2.5 select-none">
             <div className="flex items-center gap-2">
               <button
                 type="button"

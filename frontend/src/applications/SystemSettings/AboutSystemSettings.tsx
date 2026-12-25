@@ -100,7 +100,7 @@ export const AboutSystemSettings: React.FC = () => {
         <button
           type="button"
           onClick={() => openWindow('projects')}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-white/15 bg-white/80 dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.1] px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-neutral-100 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-[#383838] bg-white/80 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#303030] px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-[#F5F5F5] transition-colors cursor-pointer"
         >
           <FolderGit2 className="h-3.5 w-3.5" />
           <span>View Projects</span>
@@ -109,7 +109,7 @@ export const AboutSystemSettings: React.FC = () => {
         <button
           type="button"
           onClick={() => openWindow('contact')}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-white/15 bg-white/80 dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.1] px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-neutral-100 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-[#383838] bg-white/80 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#303030] px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-[#F5F5F5] transition-colors cursor-pointer"
         >
           <Mail className="h-3.5 w-3.5" />
           <span>Contact Developer</span>
@@ -119,7 +119,7 @@ export const AboutSystemSettings: React.FC = () => {
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-white/15 bg-white/80 dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.1] px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-neutral-100 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-[#383838] bg-white/80 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#303030] px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-[#F5F5F5] transition-colors"
         >
           <SocialIcon type="github" className="h-3.5 w-3.5" />
           <span>GitHub Profile</span>

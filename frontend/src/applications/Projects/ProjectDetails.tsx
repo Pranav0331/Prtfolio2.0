@@ -66,10 +66,10 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className={`flex flex-col w-full max-w-[620px] max-h-[88vh] rounded-[24px] border border-white/20 bg-slate-950/95 text-white shadow-2xl shadow-black/90 backdrop-blur-3xl ring-1 ring-white/10 overflow-hidden select-text ${className}`}
+            className={`flex flex-col w-full max-w-[620px] max-h-[88vh] rounded-[24px] border border-[#383838] bg-[#121212] text-[#F5F5F5] shadow-2xl shadow-black/90 backdrop-blur-3xl ring-1 ring-white/[0.06] overflow-hidden select-text ${className}`}
           >
             {/* 1. Header Toolbar */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-slate-900/60 px-4 py-3 select-none">
+            <div className="flex items-center justify-between border-b border-[#2A2A2A] bg-[#181818] px-4 py-3 select-none">
               <div className="flex items-center gap-2">
                 <button
                   type="button"

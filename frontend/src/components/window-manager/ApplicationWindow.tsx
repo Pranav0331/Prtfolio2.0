@@ -216,17 +216,17 @@ export const ApplicationWindow: React.FC<ApplicationWindowProps> = ({
   const windowShellClasses =
     themeVariant === 'editorial'
       ? isEditorialMax
-        ? 'bg-[#F8F8F7] dark:bg-[#121212] rounded-none border-0 shadow-none ring-0'
+        ? 'bg-[#F8F8F7] dark:bg-[#121212] rounded-none border-0 shadow-none ring-0 text-[#171717] dark:text-[#F5F5F5]'
         : isFocused
-          ? 'bg-[#F8F8F7] dark:bg-[#121212] rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-white/15 ring-1 ring-black/5 dark:ring-white/15 shadow-2xl shadow-black/25 dark:shadow-black/90'
-          : 'bg-[#F8F8F7] dark:bg-[#121212] rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-white/10 opacity-95 shadow-2xl shadow-black/15 dark:shadow-black/60'
+          ? 'bg-[#F8F8F7] dark:bg-[#121212] rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-[#383838] ring-1 ring-black/5 dark:ring-white/[0.06] shadow-2xl shadow-black/25 dark:shadow-black/85 text-[#171717] dark:text-[#F5F5F5]'
+          : 'bg-[#F8F8F7] dark:bg-[#121212] rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-[#2A2A2A] opacity-95 shadow-2xl shadow-black/15 dark:shadow-black/60 text-[#171717] dark:text-[#F5F5F5]'
       : themeVariant === 'system'
         ? isFocused
-          ? 'bg-[#F5F5F7] dark:bg-[#18181b] rounded-[20px] sm:rounded-[24px] border border-black/15 dark:border-white/15 ring-1 ring-black/5 dark:ring-white/15 shadow-2xl shadow-black/25 dark:shadow-black/90 text-slate-900 dark:text-white'
-          : 'bg-[#F5F5F7] dark:bg-[#18181b] rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-white/10 opacity-95 shadow-2xl shadow-black/15 dark:shadow-black/60 text-slate-900 dark:text-white'
+          ? 'bg-[#F5F5F7] dark:bg-[#121212] rounded-[20px] sm:rounded-[24px] border border-black/15 dark:border-[#383838] ring-1 ring-black/5 dark:ring-white/[0.06] shadow-2xl shadow-black/25 dark:shadow-black/85 text-slate-900 dark:text-[#F5F5F5]'
+          : 'bg-[#F5F5F7] dark:bg-[#121212] rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-[#2A2A2A] opacity-95 shadow-2xl shadow-black/15 dark:shadow-black/60 text-slate-900 dark:text-[#F5F5F5]'
         : isFocused
-          ? 'bg-white/94 dark:bg-slate-950/90 rounded-[20px] sm:rounded-[24px] border border-black/12 dark:border-white/25 ring-1 ring-black/5 dark:ring-white/20 shadow-2xl shadow-slate-900/20 dark:shadow-black/90 backdrop-blur-3xl text-slate-900 dark:text-white'
-          : 'bg-white/86 dark:bg-slate-950/80 rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-white/10 opacity-95 ring-1 ring-transparent shadow-2xl shadow-slate-900/12 dark:shadow-black/60 backdrop-blur-3xl text-slate-900 dark:text-white';
+          ? 'bg-white/94 dark:bg-[#121212]/96 rounded-[20px] sm:rounded-[24px] border border-black/12 dark:border-[#383838] ring-1 ring-black/5 dark:ring-white/[0.06] shadow-2xl shadow-slate-900/20 dark:shadow-black/85 backdrop-blur-3xl text-slate-900 dark:text-[#F5F5F5]'
+          : 'bg-white/86 dark:bg-[#121212]/90 rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-[#2A2A2A] opacity-95 ring-1 ring-transparent shadow-2xl shadow-slate-900/12 dark:shadow-black/60 backdrop-blur-3xl text-slate-900 dark:text-[#F5F5F5]';
 
   const resolvedTitle = titleOverride || registration.title;
   const resolvedSubtitle = subtitleOverride ?? registration.subtitle;

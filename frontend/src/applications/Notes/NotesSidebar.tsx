@@ -29,11 +29,11 @@ export const NotesSidebar: React.FC<NotesSidebarProps> = ({
 
   return (
     <aside
-      className={`w-full sm:w-48 shrink-0 border-b sm:border-b-0 sm:border-r border-black/[0.08] dark:border-white/10 bg-slate-100/80 dark:bg-slate-950/60 p-3 select-none flex flex-col space-y-4 ${className}`}
+      className={`w-full sm:w-48 shrink-0 border-b sm:border-b-0 sm:border-r border-black/[0.08] dark:border-[#2A2A2A] bg-slate-100/80 dark:bg-[#181818] p-3 select-none flex flex-col space-y-4 ${className}`}
     >
       {/* 1. Main Folders */}
       <div className="space-y-1">
-        <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93]">
           Library
         </div>
 
@@ -44,7 +44,7 @@ export const NotesSidebar: React.FC<NotesSidebarProps> = ({
           className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
             activeFilter === 'all'
               ? 'bg-[var(--system-accent)] text-[var(--system-accent-contrast)] shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/5'
+              : 'text-slate-700 dark:text-[#A1A1AA] hover:text-slate-950 dark:hover:text-[#F5F5F5] hover:bg-black/[0.05] dark:hover:bg-[#303030]'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -61,7 +61,7 @@ export const NotesSidebar: React.FC<NotesSidebarProps> = ({
           className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
             activeFilter === 'pinned'
               ? 'bg-[var(--system-accent)] text-[var(--system-accent-contrast)] shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/5'
+              : 'text-slate-700 dark:text-[#A1A1AA] hover:text-slate-950 dark:hover:text-[#F5F5F5] hover:bg-black/[0.05] dark:hover:bg-[#303030]'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -78,7 +78,7 @@ export const NotesSidebar: React.FC<NotesSidebarProps> = ({
           className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
             activeFilter === 'recent'
               ? 'bg-[var(--system-accent)] text-[var(--system-accent-contrast)] shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/5'
+              : 'text-slate-700 dark:text-[#A1A1AA] hover:text-slate-950 dark:hover:text-[#F5F5F5] hover:bg-black/[0.05] dark:hover:bg-[#303030]'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -91,7 +91,7 @@ export const NotesSidebar: React.FC<NotesSidebarProps> = ({
 
       {/* 2. Color Tags */}
       <div className="space-y-1">
-        <div className="flex items-center gap-1.5 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="flex items-center gap-1.5 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93]">
           <Palette className="h-3 w-3" />
           <span>Color Tags</span>
         </div>
@@ -109,8 +109,8 @@ export const NotesSidebar: React.FC<NotesSidebarProps> = ({
                 onClick={() => onSelectFilter(color)}
                 className={`w-full flex items-center justify-between px-2.5 py-1 rounded-xl text-xs transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-black/10 dark:bg-white/15 text-slate-950 dark:text-white font-semibold ring-1 ring-black/15 dark:ring-white/20'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/5'
+                    ? 'bg-black/10 dark:bg-[#303030] text-slate-950 dark:text-[#F5F5F5] font-semibold ring-1 ring-black/15 dark:ring-[#383838]'
+                    : 'text-slate-600 dark:text-[#A1A1AA] hover:text-slate-950 dark:hover:text-[#F5F5F5] hover:bg-black/[0.05] dark:hover:bg-[#303030]'
                 }`}
               >
                 <div className="flex items-center gap-2">

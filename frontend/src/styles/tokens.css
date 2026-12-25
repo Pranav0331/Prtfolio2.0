@@ -27,17 +27,32 @@
   /* ========================================================================
      2. Glass Surfaces & Vibrancy Materials
      ======================================================================== */
+  /* Dark mode palette (Neutral macOS Charcoal & Black) */
+  --dark-bg-deep: #0a0a0a;
+  --dark-bg-window: #121212;
+  --dark-bg-header: #181818;
+  --dark-bg-card: #1c1c1e;
+  --dark-bg-secondary: #242424;
+  --dark-bg-input: #2c2c2e;
+  --dark-bg-hover: #303030;
+  --dark-border-standard: #383838;
+  --dark-border-subtle: #2a2a2a;
+  --dark-text-primary: #f5f5f5;
+  --dark-text-secondary: #a1a1aa;
+  --dark-text-muted: #8e8e93;
+  --dark-accent-default: #0a84ff;
+
   /* Light mode glass */
   --glass-bg-ultra-thin: rgba(255, 255, 255, 0.08);
   --glass-bg-thin: rgba(255, 255, 255, 0.14);
   --glass-bg-regular: rgba(255, 255, 255, 0.22);
   --glass-bg-thick: rgba(255, 255, 255, 0.35);
 
-  /* Dark mode glass (macOS Dark Vibrancy) */
-  --glass-bg-dark-ultra-thin: rgba(18, 20, 29, 0.40);
-  --glass-bg-dark-thin: rgba(22, 24, 35, 0.58);
-  --glass-bg-dark-regular: rgba(26, 28, 42, 0.72);
-  --glass-bg-dark-thick: rgba(30, 32, 48, 0.88);
+  /* Dark mode glass (Neutral Black Vibrancy — zero blue tint) */
+  --glass-bg-dark-ultra-thin: rgba(18, 18, 18, 0.48);
+  --glass-bg-dark-thin: rgba(18, 18, 18, 0.68);
+  --glass-bg-dark-regular: rgba(24, 24, 26, 0.80);
+  --glass-bg-dark-thick: rgba(28, 28, 30, 0.92);
 
   /* Blur strengths */
   --glass-blur-sm: 12px;

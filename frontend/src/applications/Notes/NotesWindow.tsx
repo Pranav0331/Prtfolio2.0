@@ -57,7 +57,7 @@ export const NotesWindow: React.FC<NotesWindowProps> = ({
 
   if (embedded) {
     return (
-      <div className={`flex flex-col h-full w-full bg-slate-50/90 dark:bg-slate-950/40 text-slate-900 dark:text-white select-none ${className}`}>
+      <div className={`flex flex-col h-full w-full bg-slate-50/90 dark:bg-[#121212] text-slate-900 dark:text-[#F5F5F5] select-none ${className}`}>
         <NoteToolbar
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
@@ -83,17 +83,17 @@ export const NotesWindow: React.FC<NotesWindowProps> = ({
 
           <div className="flex-1 flex min-w-0 overflow-hidden">
             <div
-              className={`w-full sm:w-[320px] md:w-[360px] shrink-0 border-r border-black/[0.08] dark:border-white/10 flex flex-col bg-white/80 dark:bg-slate-900/30 ${
+              className={`w-full sm:w-[320px] md:w-[360px] shrink-0 border-r border-black/[0.08] dark:border-[#2A2A2A] flex flex-col bg-white/80 dark:bg-[#181818] ${
                 mobileView === 'editor' ? 'hidden sm:flex' : 'flex'
               }`}
             >
-              <div className="px-3 py-2 border-b border-black/[0.08] dark:border-white/10 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center justify-between">
+              <div className="px-3 py-2 border-b border-black/[0.08] dark:border-[#2A2A2A] text-[11px] font-bold text-slate-500 dark:text-[#8E8E93] uppercase tracking-wider flex items-center justify-between">
                 <span>Notes ({filteredNotes.length})</span>
                 {activeFilter !== 'all' && (
                   <button
                     type="button"
                     onClick={() => setActiveFilter('all')}
-                    className="text-[10px] text-blue-600 dark:text-blue-400 hover:underline capitalize"
+                    className="text-[10px] text-blue-600 dark:text-[#0A84FF] hover:underline capitalize"
                   >
                     Clear filter
                   </button>
@@ -112,7 +112,7 @@ export const NotesWindow: React.FC<NotesWindowProps> = ({
             </div>
 
             <div
-              className={`flex-1 min-w-0 flex flex-col bg-slate-50/80 dark:bg-slate-900/50 ${
+              className={`flex-1 min-w-0 flex flex-col bg-slate-50/80 dark:bg-[#121212] ${
                 mobileView === 'list' ? 'hidden sm:flex' : 'flex'
               }`}
             >
@@ -149,10 +149,10 @@ export const NotesWindow: React.FC<NotesWindowProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 16 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className={`flex flex-col w-full max-w-[940px] h-[660px] max-h-[92vh] rounded-[24px] border border-white/20 bg-slate-950/92 text-white shadow-2xl shadow-black/85 backdrop-blur-3xl ring-1 ring-white/10 overflow-hidden ${className}`}
+          className={`flex flex-col w-full max-w-[940px] h-[660px] max-h-[92vh] rounded-[24px] border border-[#383838] bg-[#121212] text-[#F5F5F5] shadow-2xl shadow-black/85 backdrop-blur-3xl ring-1 ring-white/[0.06] overflow-hidden ${className}`}
         >
           {/* 1. macOS Window Chrome Title Bar */}
-          <div className="flex items-center justify-between border-b border-white/10 bg-slate-900/60 px-4 py-3 select-none">
+          <div className="flex items-center justify-between border-b border-[#2A2A2A] bg-[#181818] px-4 py-3 select-none">
             {/* Traffic Lights */}
             <div className="flex items-center gap-2">
               <button
@@ -229,11 +229,11 @@ export const NotesWindow: React.FC<NotesWindowProps> = ({
             <div className="flex-1 flex min-w-0 overflow-hidden">
               {/* Left Column: Notes Grid / List */}
               <div
-                className={`w-full sm:w-[320px] md:w-[360px] shrink-0 border-r border-white/10 flex flex-col bg-slate-900/30 ${
+                className={`w-full sm:w-[320px] md:w-[360px] shrink-0 border-r border-[#2A2A2A] flex flex-col bg-[#181818] ${
                   mobileView === 'editor' ? 'hidden sm:flex' : 'flex'
                 }`}
               >
-                <div className="px-3 py-2 border-b border-white/10 text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+                <div className="px-3 py-2 border-b border-[#2A2A2A] text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider flex items-center justify-between">
                   <span>Notes ({filteredNotes.length})</span>
                   {activeFilter !== 'all' && (
                     <button
@@ -259,7 +259,7 @@ export const NotesWindow: React.FC<NotesWindowProps> = ({
 
               {/* Right Column: Active Note Editor */}
               <div
-                className={`flex-1 min-w-0 flex flex-col bg-slate-900/50 ${
+                className={`flex-1 min-w-0 flex flex-col bg-[#121212] ${
                   mobileView === 'list' ? 'hidden sm:flex' : 'flex'
                 }`}
               >

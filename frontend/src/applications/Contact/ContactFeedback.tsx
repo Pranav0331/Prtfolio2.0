@@ -43,7 +43,7 @@ export const ContactFeedback: React.FC<ContactFeedbackProps> = ({
                 <p className="font-semibold text-amber-900 dark:text-amber-200">
                   Form Validated — Backend Integration Pending
                 </p>
-                <p className="mt-0.5 text-slate-600 dark:text-slate-300">
+                <p className="mt-0.5 text-slate-600 dark:text-[#A1A1AA]">
                   {message ||
                     'All contact form inputs have passed strict client-side validation. Backend database delivery will be connected in a future update. Your entered details have been preserved.'}
                 </p>
@@ -75,7 +75,7 @@ export const ContactFeedback: React.FC<ContactFeedbackProps> = ({
                 <p className="font-semibold text-rose-900 dark:text-rose-200">
                   Submission Notice
                 </p>
-                <p className="mt-0.5 text-slate-600 dark:text-slate-300">
+                <p className="mt-0.5 text-slate-600 dark:text-[#A1A1AA]">
                   {message || 'Unable to submit your message at this time. Please check your connection and try again.'}
                 </p>
               </div>
@@ -101,14 +101,14 @@ export const ContactFeedback: React.FC<ContactFeedbackProps> = ({
                 <p className="font-semibold text-emerald-900 dark:text-emerald-200">
                   Message Sent Successfully
                 </p>
-                <p className="mt-0.5 text-slate-600 dark:text-slate-300">
+                <p className="mt-0.5 text-slate-600 dark:text-[#A1A1AA]">
                   {message || 'Thank you for reaching out! Pranav will get back to you shortly.'}
                 </p>
                 {onReset && (
                   <button
                     type="button"
                     onClick={onReset}
-                    className="mt-2 text-blue-600 dark:text-blue-400 hover:underline font-medium text-[11px] cursor-pointer"
+                    className="mt-2 text-blue-600 dark:text-[#0A84FF] hover:underline font-medium text-[11px] cursor-pointer"
                   >
                     Send another message
                   </button>

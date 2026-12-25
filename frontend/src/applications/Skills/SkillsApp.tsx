@@ -57,7 +57,7 @@ export const SkillsApp: React.FC<SkillsAppProps> = ({ className = '' }) => {
   }, [activeCategory, searchQuery]);
 
   return (
-    <div className={`flex flex-col h-full w-full bg-slate-50/90 dark:bg-slate-950/40 text-slate-900 dark:text-slate-100 select-none overflow-hidden ${className}`}>
+    <div className={`flex flex-col h-full w-full bg-slate-50/90 dark:bg-[#121212] text-slate-900 dark:text-[#F5F5F5] select-none overflow-hidden ${className}`}>
       {/* Top Search & Filter Bar */}
       <SkillSearch
         searchQuery={searchQuery}
@@ -77,7 +77,7 @@ export const SkillsApp: React.FC<SkillsAppProps> = ({ className = '' }) => {
         />
 
         {/* Mobile Category Horizontal Scroll Bar */}
-        <div className="flex md:hidden items-center gap-1.5 p-2 overflow-x-auto border-b border-black/[0.08] dark:border-white/10 bg-white/80 dark:bg-slate-900/40 shrink-0 [scrollbar-width:none]">
+        <div className="flex md:hidden items-center gap-1.5 p-2 overflow-x-auto border-b border-black/[0.08] dark:border-[#2A2A2A] bg-white/80 dark:bg-[#181818] shrink-0 [scrollbar-width:none]">
           {categories.map((cat) => {
             const isSelected = activeCategory === cat.id;
             return (
@@ -88,7 +88,7 @@ export const SkillsApp: React.FC<SkillsAppProps> = ({ className = '' }) => {
                 className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                   isSelected
                     ? 'bg-[var(--system-accent)] text-[var(--system-accent-contrast)] shadow-sm'
-                    : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
+                    : 'bg-slate-100 dark:bg-[#242424] text-slate-700 dark:text-[#A1A1AA] hover:bg-slate-200 dark:hover:bg-[#303030]'
                 }`}
               >
                 <span>{cat.shortLabel}</span>
@@ -101,7 +101,7 @@ export const SkillsApp: React.FC<SkillsAppProps> = ({ className = '' }) => {
         </div>
 
         {/* Skills Cards Grid */}
-        <div className="flex-1 min-w-0 flex flex-col bg-slate-100/60 dark:bg-slate-950/20 overflow-hidden">
+        <div className="flex-1 min-w-0 flex flex-col bg-slate-100/60 dark:bg-[#121212] overflow-hidden">
           <SkillsGrid
             skills={filteredSkills}
             searchQuery={searchQuery}

@@ -29,8 +29,8 @@ export const MusicLibrary: React.FC<MusicLibraryProps> = ({
   }
 
   return (
-    <div className={`flex flex-col space-y-1 select-none overflow-y-auto max-h-[340px] pr-1 [scrollbar-width:thin] [scrollbar-color:rgba(15,23,42,0.18)_transparent] dark:[scrollbar-color:rgba(255,255,255,0.15)_transparent] ${className}`}>
-      <div className="flex items-center justify-between px-3 py-1.5 text-[11px] font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase border-b border-black/[0.08] dark:border-white/10 mb-1">
+    <div className={`flex flex-col space-y-1 select-none overflow-y-auto max-h-[340px] pr-1 [scrollbar-width:thin] [scrollbar-color:rgba(15,23,42,0.18)_transparent] dark:[scrollbar-color:rgba(255,255,255,0.22)_transparent] ${className}`}>
+      <div className="flex items-center justify-between px-3 py-1.5 text-[11px] font-semibold tracking-wider text-slate-500 dark:text-[#8E8E93] uppercase border-b border-black/[0.08] dark:border-[#2A2A2A] mb-1">
         <span>Track ({tracks.length})</span>
         <span>Duration</span>
       </div>
@@ -53,13 +53,13 @@ export const MusicLibrary: React.FC<MusicLibraryProps> = ({
             whileHover={{ x: 2 }}
             className={`group flex items-center justify-between p-2 rounded-xl transition-all cursor-pointer ${
               isActive
-                ? 'bg-blue-500/12 dark:bg-blue-600/20 border border-blue-500/30 text-slate-900 dark:text-white shadow-xs'
-                : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white border border-transparent'
+                ? 'bg-blue-500/12 dark:bg-[#0A84FF]/20 border border-blue-500/30 dark:border-[#0A84FF]/40 text-slate-900 dark:text-[#F5F5F5] shadow-xs'
+                : 'hover:bg-black/[0.04] dark:hover:bg-[#303030] text-slate-700 dark:text-[#A1A1AA] hover:text-slate-950 dark:hover:text-[#F5F5F5] border border-transparent'
             }`}
           >
             {/* Left: Track Index / Cover Thumbnail + Title */}
             <div className="flex items-center gap-3 min-w-0">
-              <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg overflow-hidden bg-slate-200 dark:bg-slate-800 shadow-xs ring-1 ring-black/10 dark:ring-white/10">
+              <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg overflow-hidden bg-slate-200 dark:bg-[#242424] shadow-xs ring-1 ring-black/10 dark:ring-[#383838]">
                 {track.cover ? (
                   <img
                     src={track.cover}

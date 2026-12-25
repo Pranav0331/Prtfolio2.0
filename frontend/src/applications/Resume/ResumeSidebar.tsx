@@ -88,11 +88,11 @@ export const ResumeSidebar: React.FC<ResumeSidebarProps> = ({
   if (!isOpen) return null;
 
   return (
-    <aside className="w-40 sm:w-48 shrink-0 border-r border-black/[0.08] dark:border-white/10 bg-slate-100/85 dark:bg-slate-900/60 backdrop-blur-md flex flex-col h-full overflow-hidden select-none">
+    <aside className="w-40 sm:w-48 shrink-0 border-r border-black/[0.08] dark:border-[#2A2A2A] bg-slate-100/85 dark:bg-[#181818] backdrop-blur-md flex flex-col h-full overflow-hidden select-none">
       {/* Header */}
-      <div className="px-3 py-2 border-b border-black/[0.06] dark:border-white/5 flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 font-medium">
+      <div className="px-3 py-2 border-b border-black/[0.06] dark:border-[#2A2A2A] flex items-center justify-between text-[11px] text-slate-600 dark:text-[#A1A1AA] font-medium">
         <span>Thumbnails</span>
-        <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-black/[0.06] dark:bg-white/5 text-slate-700 dark:text-slate-300">
+        <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-black/[0.06] dark:bg-[#242424] text-slate-700 dark:text-[#A1A1AA]">
           {numPages} {numPages === 1 ? 'Page' : 'Pages'}
         </span>
       </div>

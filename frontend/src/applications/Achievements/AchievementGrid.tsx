@@ -17,11 +17,11 @@ export const AchievementGrid: React.FC<AchievementGridProps> = ({
   if (achievements.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-200/70 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-slate-500 dark:text-slate-400 mb-4">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-200/70 dark:bg-[#1C1C1E] border border-black/10 dark:border-[#383838] text-slate-500 dark:text-[#A1A1AA] mb-4">
           <SearchX className="h-6 w-6" />
         </div>
-        <h3 className="text-sm font-bold text-slate-900 dark:text-white">No achievements found</h3>
-        <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-sm">
+        <h3 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">No achievements found</h3>
+        <p className="text-xs text-slate-600 dark:text-[#A1A1AA] mt-1 max-w-sm">
           No items match{' '}
           {searchQuery ? (
             <span className="text-blue-600 dark:text-cyan-400 font-mono">"{searchQuery}"</span>

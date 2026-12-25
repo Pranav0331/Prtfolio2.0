@@ -29,35 +29,35 @@ export const ContactInfo: React.FC<ContactInfoProps> = ({ className = '' }) => {
   return (
     <aside
       aria-label="Contact Coordinates and Information"
-      className={`w-72 flex-shrink-0 flex flex-col justify-between border-l border-black/10 dark:border-white/10 bg-slate-50/50 dark:bg-slate-900/40 p-4 select-none overflow-y-auto ${className}`}
+      className={`w-72 flex-shrink-0 flex flex-col justify-between border-l border-black/10 dark:border-[#2A2A2A] bg-slate-50/50 dark:bg-[#181818] p-4 select-none overflow-y-auto ${className}`}
     >
       <div className="space-y-4">
         {/* Recipient Card */}
-        <div className="p-3.5 rounded-2xl bg-white/70 dark:bg-white/[0.04] border border-black/5 dark:border-white/10 shadow-sm space-y-2.5">
+        <div className="p-3.5 rounded-2xl bg-white/70 dark:bg-[#1C1C1E] border border-black/5 dark:border-[#383838] shadow-sm space-y-2.5">
           <div className="flex items-center gap-3">
             <ProfileAvatar
               fallbackInitials={PROFILE_DATA.avatar.fallbackInitials}
-              className="h-10 w-10 rounded-xl shadow-md shrink-0 ring-1 ring-black/10 dark:ring-white/15"
+              className="h-10 w-10 rounded-xl shadow-md shrink-0 ring-1 ring-black/10 dark:ring-[#383838]"
               fallbackTextClassName="text-sm"
             />
             <div>
-              <h3 className="font-semibold text-sm text-slate-800 dark:text-slate-100">
+              <h3 className="font-semibold text-sm text-slate-800 dark:text-[#F5F5F5]">
                 {CONTACT_CONFIG.recipientName}
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-slate-500 dark:text-[#A1A1AA]">
                 Software Developer
               </p>
             </div>
           </div>
 
-          <div className="pt-2 border-t border-black/5 dark:border-white/5 space-y-2 text-xs">
-            <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-              <MapPin className="h-3.5 w-3.5 text-blue-500 flex-shrink-0" />
-              <span>Location: <strong className="font-medium text-slate-800 dark:text-slate-100">{CONTACT_CONFIG.location}</strong></span>
+          <div className="pt-2 border-t border-black/5 dark:border-[#2A2A2A] space-y-2 text-xs">
+            <div className="flex items-center gap-2 text-slate-600 dark:text-[#A1A1AA]">
+              <MapPin className="h-3.5 w-3.5 text-blue-500 dark:text-[#0A84FF] flex-shrink-0" />
+              <span>Location: <strong className="font-medium text-slate-800 dark:text-[#F5F5F5]">{CONTACT_CONFIG.location}</strong></span>
             </div>
 
-            <div className="flex items-start gap-2 text-slate-600 dark:text-slate-300">
-              <Briefcase className="h-3.5 w-3.5 text-blue-500 flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 text-slate-600 dark:text-[#A1A1AA]">
+              <Briefcase className="h-3.5 w-3.5 text-blue-500 dark:text-[#0A84FF] flex-shrink-0 mt-0.5" />
               <span className="leading-snug">
                 Status: <span className="font-medium text-emerald-600 dark:text-emerald-400">{CONTACT_CONFIG.availabilityStatus}</span>
               </span>
@@ -66,9 +66,9 @@ export const ContactInfo: React.FC<ContactInfoProps> = ({ className = '' }) => {
         </div>
 
         {/* Direct Email Card */}
-        <div className="p-3.5 rounded-2xl bg-white/70 dark:bg-white/[0.04] border border-black/5 dark:border-white/10 shadow-sm space-y-2">
+        <div className="p-3.5 rounded-2xl bg-white/70 dark:bg-[#1C1C1E] border border-black/5 dark:border-[#383838] shadow-sm space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-slate-400 font-medium">Direct Email</span>
+            <span className="text-slate-400 dark:text-[#8E8E93] font-medium">Direct Email</span>
             {hasValidEmail && (
               <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium">
                 Verified
@@ -114,7 +114,7 @@ export const ContactInfo: React.FC<ContactInfoProps> = ({ className = '' }) => {
       </div>
 
       {/* Footer prompt */}
-      <div className="pt-3 border-t border-black/5 dark:border-white/5 text-[11px] text-slate-400 flex items-center gap-1.5 justify-center">
+      <div className="pt-3 border-t border-black/5 dark:border-[#2A2A2A] text-[11px] text-slate-400 dark:text-[#8E8E93] flex items-center gap-1.5 justify-center">
         <UserCheck className="h-3.5 w-3.5 text-blue-500" />
         <span>Response expected within 24 hours</span>
       </div>

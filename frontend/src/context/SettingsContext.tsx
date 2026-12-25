@@ -218,9 +218,20 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
     }
 
     root.setAttribute('data-glass', settings.glassAppearance);
-    root.style.setProperty('--system-accent', resolvedAccent.hex);
-    root.style.setProperty('--system-accent-hover', resolvedAccent.hoverHex);
-    root.style.setProperty('--system-accent-soft', resolvedAccent.softRgba);
+    const isDefaultBlue =
+      resolvedAccent.id === 'auto' || resolvedAccent.id === 'blue';
+    const effectiveAccentHex =
+      resolvedTheme === 'dark' && isDefaultBlue ? '#0A84FF' : resolvedAccent.hex;
+    const effectiveHoverHex =
+      resolvedTheme === 'dark' && isDefaultBlue ? '#0071E3' : resolvedAccent.hoverHex;
+    const effectiveSoftRgba =
+      resolvedTheme === 'dark' && isDefaultBlue
+        ? 'rgba(10, 132, 255, 0.18)'
+        : resolvedAccent.softRgba;
+
+    root.style.setProperty('--system-accent', effectiveAccentHex);
+    root.style.setProperty('--system-accent-hover', effectiveHoverHex);
+    root.style.setProperty('--system-accent-soft', effectiveSoftRgba);
     root.style.setProperty('--system-accent-contrast', resolvedAccent.contrastText);
     root.style.setProperty('--system-selection-bg', resolvedHighlight.selectionRgba);
   }, [resolvedTheme, settings.glassAppearance, resolvedAccent, resolvedHighlight]);

@@ -165,42 +165,42 @@ export const ContactApp: React.FC<ContactAppProps> = ({ className = '' }) => {
 
   return (
     <div
-      className={`h-full w-full flex flex-col bg-white/95 dark:bg-slate-950/95 text-slate-800 dark:text-slate-100 overflow-hidden select-none font-sans ${className}`}
+      className={`h-full w-full flex flex-col bg-white/95 dark:bg-[#121212] text-slate-800 dark:text-[#F5F5F5] overflow-hidden select-none font-sans ${className}`}
     >
       {/* Top macOS Mail Bar / Sub-header */}
-      <header className="h-10 flex-shrink-0 flex items-center justify-between px-3 border-b border-black/10 dark:border-white/10 bg-slate-100/80 dark:bg-slate-900/80 backdrop-blur-md">
+      <header className="h-10 flex-shrink-0 flex items-center justify-between px-3 border-b border-black/10 dark:border-[#2A2A2A] bg-slate-100/80 dark:bg-[#181818] backdrop-blur-md">
         <div className="flex items-center gap-2">
           {/* Toggle sidebar button on medium screens */}
           <button
             type="button"
             onClick={() => setIsSidebarVisible((prev) => !prev)}
-            className="p-1 rounded hover:bg-black/5 dark:hover:bg-white/10 text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition-colors hidden md:block cursor-pointer"
+            className="p-1 rounded hover:bg-black/5 dark:hover:bg-[#303030] text-slate-500 dark:text-[#8E8E93] hover:text-slate-700 dark:hover:text-[#F5F5F5] transition-colors hidden md:block cursor-pointer"
             title="Toggle Sidebar"
             aria-label="Toggle Sidebar"
           >
             <Menu className="h-3.5 w-3.5" />
           </button>
 
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-            <Mail className="h-3.5 w-3.5 text-blue-500" />
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-[#F5F5F5]">
+            <Mail className="h-3.5 w-3.5 text-blue-500 dark:text-[#0A84FF]" />
             <span>Compose Message</span>
           </div>
 
-          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono text-[10px]">
+          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-[#0A84FF] font-mono text-[10px]">
             <Sparkles className="h-2.5 w-2.5" />
             <span>Apple Mail Style</span>
           </span>
         </div>
 
         {/* Mobile View Switcher (Compose vs Info) */}
-        <div className="flex md:hidden items-center bg-black/5 dark:bg-white/10 rounded-lg p-0.5 text-xs">
+        <div className="flex md:hidden items-center bg-black/5 dark:bg-[#242424] rounded-lg p-0.5 text-xs">
           <button
             type="button"
             onClick={() => setMobileTab('compose')}
             className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
               mobileTab === 'compose'
-                ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm'
-                : 'text-slate-500'
+                ? 'bg-white dark:bg-[#1C1C1E] text-blue-600 dark:text-[#0A84FF] shadow-sm'
+                : 'text-slate-500 dark:text-[#8E8E93]'
             }`}
           >
             Compose
@@ -210,8 +210,8 @@ export const ContactApp: React.FC<ContactAppProps> = ({ className = '' }) => {
             onClick={() => setMobileTab('info')}
             className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
               mobileTab === 'info'
-                ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm'
-                : 'text-slate-500'
+                ? 'bg-white dark:bg-[#1C1C1E] text-blue-600 dark:text-[#0A84FF] shadow-sm'
+                : 'text-slate-500 dark:text-[#8E8E93]'
             }`}
           >
             Info & Socials
@@ -238,7 +238,7 @@ export const ContactApp: React.FC<ContactAppProps> = ({ className = '' }) => {
 
         {/* 2. Center Compose Form (Visible on desktop, or mobile when mobileTab === 'compose') */}
         <main
-          className={`flex-1 flex flex-col min-w-0 bg-white/60 dark:bg-slate-950/60 ${
+          className={`flex-1 flex flex-col min-w-0 bg-white/60 dark:bg-[#121212] ${
             mobileTab === 'compose' ? 'flex' : 'hidden md:flex'
           }`}
         >

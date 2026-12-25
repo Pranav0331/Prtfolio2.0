@@ -40,8 +40,8 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({
 }) => {
   if (!note) {
     return (
-      <div className={`flex flex-col items-center justify-center h-full p-8 text-center text-slate-500 dark:text-slate-400 ${className}`}>
-        <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">No Note Selected</p>
+      <div className={`flex flex-col items-center justify-center h-full p-8 text-center text-slate-500 dark:text-[#A1A1AA] ${className}`}>
+        <p className="text-sm font-semibold text-slate-700 dark:text-[#F5F5F5]">No Note Selected</p>
         <p className="text-xs text-slate-500 mt-1">Select a note from the list or create a new one.</p>
       </div>
     );
@@ -52,7 +52,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({
   return (
     <div className={`flex flex-col h-full overflow-hidden ${className}`}>
       {/* 1. Editor Header Toolbar: Color Picker, Pin, Duplicate, Delete */}
-      <div className="flex flex-wrap items-center justify-between gap-2 p-3 border-b border-black/[0.08] dark:border-white/10 bg-slate-50/80 dark:bg-slate-900/30 select-none">
+      <div className="flex flex-wrap items-center justify-between gap-2 p-3 border-b border-black/[0.08] dark:border-[#2A2A2A] bg-slate-50/80 dark:bg-[#181818] select-none">
         {/* Color Palette */}
         <ColorPicker
           selectedColor={note.color}
@@ -68,8 +68,8 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({
             aria-label={note.isPinned ? 'Unpin note' : 'Pin note'}
             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
               note.isPinned
-                ? 'text-blue-600 dark:text-blue-400 bg-blue-500/15 dark:bg-blue-500/20'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'
+                ? 'text-blue-600 dark:text-[#0A84FF] bg-blue-500/15 dark:bg-[#0A84FF]/20'
+                : 'text-slate-500 dark:text-[#8E8E93] hover:text-slate-900 dark:hover:text-[#F5F5F5] hover:bg-black/5 dark:hover:bg-[#303030]'
             }`}
           >
             <Pin className={`h-4 w-4 ${note.isPinned ? 'fill-current' : ''}`} />
@@ -80,7 +80,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({
             type="button"
             onClick={() => onDuplicate(note.id)}
             aria-label="Duplicate note"
-            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-500 dark:text-[#8E8E93] hover:text-slate-900 dark:hover:text-[#F5F5F5] hover:bg-black/5 dark:hover:bg-[#303030] transition-colors cursor-pointer"
           >
             <Copy className="h-4 w-4" />
           </button>
@@ -90,7 +90,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({
             type="button"
             onClick={() => onDelete(note.id)}
             aria-label="Delete note"
-            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-500 dark:text-[#8E8E93] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
           >
             <Trash2 className="h-4 w-4" />
           </button>

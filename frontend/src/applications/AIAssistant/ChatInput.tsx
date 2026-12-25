@@ -44,9 +44,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   };
 
   return (
-    <div className="border-t border-black/[0.08] dark:border-white/10 bg-white/85 dark:bg-slate-950/70 p-3 sm:p-4 backdrop-blur-md">
+    <div className="border-t border-black/[0.08] dark:border-[#2A2A2A] bg-white/85 dark:bg-[#181818] p-3 sm:p-4 backdrop-blur-md">
       <form onSubmit={handleSubmit} className="relative flex items-end gap-2">
-        <div className="relative flex-1 rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900/80 shadow-inner focus-within:border-blue-500 dark:focus-within:border-cyan-500/70 focus-within:ring-2 focus-within:ring-blue-500/20 dark:focus-within:ring-cyan-500/20 transition-all">
+        <div className="relative flex-1 rounded-2xl border border-slate-200 dark:border-[#383838] bg-white dark:bg-[#2C2C2E] shadow-inner focus-within:border-blue-500 dark:focus-within:border-[#0A84FF] focus-within:ring-2 focus-within:ring-blue-500/20 dark:focus-within:ring-[#0A84FF]/20 transition-all">
           <label htmlFor="ai-chat-input" className="sr-only">
             Ask AI Assistant
           </label>
@@ -75,8 +75,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       </form>
 
       {/* Demo Disclaimer */}
-      <div className="mt-2 flex items-center justify-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400">
-        <Sparkles className="h-3 w-3 text-blue-600 dark:text-cyan-400" />
+      <div className="mt-2 flex items-center justify-center gap-1.5 text-[10px] text-slate-500 dark:text-[#8E8E93]">
+        <Sparkles className="h-3 w-3 text-blue-600 dark:text-[#0A84FF]" />
         <span>Frontend Demo • Responses powered by verified portfolio knowledge base</span>
       </div>
     </div>

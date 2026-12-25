@@ -34,25 +34,25 @@ export const NotesWidget: React.FC<NotesWidgetProps> = ({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -2, transition: { duration: 0.2 } }}
-      className={`group relative w-full sm:w-[320px] rounded-[22px] border border-white/70 bg-white/95 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 shadow-2xl shadow-slate-950/20 backdrop-blur-2xl ring-1 ring-black/[0.08] dark:ring-white/10 p-4 select-none transition-shadow hover:shadow-indigo-950/25 ${className}`}
+      className={`group relative w-full sm:w-[320px] rounded-[22px] border border-white/70 dark:border-[#383838] bg-white/95 dark:bg-[#1C1C1E]/95 text-slate-800 dark:text-[#F5F5F5] shadow-2xl shadow-black/20 backdrop-blur-2xl ring-1 ring-black/[0.08] dark:ring-white/[0.06] p-4 select-none transition-shadow hover:shadow-black/35 ${className}`}
       aria-label="Desktop Sticky Notes Widget"
     >
       {/* 1. Header Bar: Notes Icon, Title, Counter, and Actions */}
-      <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100 dark:border-white/10">
+      <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100 dark:border-[#2A2A2A]">
         <div className="flex items-center gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/30">
             <NoteIcon className="h-4 w-4" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
+              <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#F5F5F5] tracking-tight leading-tight">
                 Sticky Notes
               </h3>
-              <span className="flex items-center justify-center h-4 px-1.5 rounded-full bg-slate-100 dark:bg-white/10 text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-300">
+              <span className="flex items-center justify-center h-4 px-1.5 rounded-full bg-slate-100 dark:bg-[#2C2C2E] text-[10px] font-mono font-semibold text-slate-600 dark:text-[#A1A1AA]">
                 {notes.length}
               </span>
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
+            <p className="text-[10px] text-slate-500 dark:text-[#8E8E93] font-medium">
               Quick thoughts & memos
             </p>
           </div>

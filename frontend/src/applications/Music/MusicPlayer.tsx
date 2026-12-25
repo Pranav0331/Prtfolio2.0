@@ -61,9 +61,9 @@ export const MusicPlayer: React.FC<MusicPlayerModalProps> = ({
   }, [isOpen, onClose]);
 
   const playerContent = (
-    <div className={`flex-1 h-full overflow-y-auto p-4 sm:p-6 bg-slate-50/90 dark:bg-transparent text-slate-900 dark:text-white [scrollbar-width:thin] [scrollbar-color:rgba(15,23,42,0.18)_transparent] dark:[scrollbar-color:rgba(255,255,255,0.15)_transparent] ${className}`}>
+    <div className={`flex-1 h-full overflow-y-auto p-4 sm:p-6 bg-slate-50/90 dark:bg-[#121212] text-slate-900 dark:text-[#F5F5F5] [scrollbar-width:thin] [scrollbar-color:rgba(15,23,42,0.18)_transparent] dark:[scrollbar-color:rgba(255,255,255,0.22)_transparent] ${className}`}>
       {/* Mobile Tab Switcher */}
-      <div className="flex sm:hidden items-center justify-center gap-2 mb-4 p-1 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-black/[0.08] dark:border-white/10">
+      <div className="flex sm:hidden items-center justify-center gap-2 mb-4 p-1 rounded-xl bg-slate-200/70 dark:bg-[#242424] border border-black/[0.08] dark:border-[#383838]">
         <button
           type="button"
           onClick={() => setActiveTab('now-playing')}
@@ -122,10 +122,10 @@ export const MusicPlayer: React.FC<MusicPlayerModalProps> = ({
           </motion.div>
 
           <div className="space-y-1 max-w-full px-2">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight truncate">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F5F5F5] tracking-tight truncate">
               {currentTrack?.title || 'No Track Selected'}
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
+            <p className="text-xs text-slate-600 dark:text-[#A1A1AA] truncate">
               {currentTrack?.artist || 'Unknown Artist'} • {currentTrack?.album || 'Developer Waves'}
             </p>
           </div>
@@ -172,14 +172,14 @@ export const MusicPlayer: React.FC<MusicPlayerModalProps> = ({
             activeTab === 'now-playing' ? 'hidden sm:flex' : 'flex'
           }`}
         >
-          <div className="flex items-center justify-between pb-2 border-b border-black/[0.08] dark:border-white/10">
+          <div className="flex items-center justify-between pb-2 border-b border-black/[0.08] dark:border-[#2A2A2A]">
             <div className="flex items-center gap-2">
-              <ListMusic className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+              <ListMusic className="h-4 w-4 text-blue-600 dark:text-[#0A84FF]" />
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F5F5F5]">
                 Up Next
               </h4>
             </div>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+            <span className="text-[11px] text-slate-500 dark:text-[#8E8E93] font-mono">
               {tracks.length} tracks
             </span>
           </div>
@@ -219,10 +219,10 @@ export const MusicPlayer: React.FC<MusicPlayerModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 16 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className={`flex flex-col w-full max-w-[780px] max-h-[90vh] rounded-[24px] border border-white/20 bg-slate-950/92 text-white shadow-2xl shadow-black/85 backdrop-blur-3xl ring-1 ring-white/10 overflow-hidden ${className}`}
+          className={`flex flex-col w-full max-w-[780px] max-h-[90vh] rounded-[24px] border border-[#383838] bg-[#121212] text-[#F5F5F5] shadow-2xl shadow-black/85 backdrop-blur-3xl ring-1 ring-white/[0.06] overflow-hidden ${className}`}
         >
           {/* 1. macOS Window Chrome Title Bar */}
-          <div className="flex items-center justify-between border-b border-white/10 bg-slate-900/60 px-4 py-3 select-none">
+          <div className="flex items-center justify-between border-b border-[#2A2A2A] bg-[#181818] px-4 py-3 select-none">
             {/* Traffic Lights */}
             <div className="flex items-center gap-2">
               <button

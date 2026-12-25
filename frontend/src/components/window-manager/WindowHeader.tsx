@@ -33,11 +33,11 @@ export const WindowHeader: React.FC<WindowHeaderProps> = ({
   const isLightAwareChrome = themeVariant === 'editorial' || themeVariant === 'system';
   const headerTone = isLightAwareChrome
     ? isFocused
-      ? 'bg-[#FFFFFF] dark:bg-[#181818] border-black/[0.08] dark:border-white/[0.08] text-[#171717] dark:text-[#F5F5F5]'
-      : 'bg-[#F8F8F7] dark:bg-[#141414] border-black/[0.08] dark:border-white/[0.08] text-[#525252] dark:text-[#A3A3A3]'
+      ? 'bg-[#FFFFFF] dark:bg-[#181818] border-black/[0.08] dark:border-[#2A2A2A] text-[#171717] dark:text-[#F5F5F5]'
+      : 'bg-[#F8F8F7] dark:bg-[#141414] border-black/[0.08] dark:border-[#2A2A2A] text-[#525252] dark:text-[#A1A1AA]'
     : isFocused
-      ? 'bg-slate-100/90 dark:bg-slate-900/80 border-black/[0.08] dark:border-white/15 text-slate-900 dark:text-white'
-      : 'bg-slate-100/70 dark:bg-slate-950/60 border-black/[0.06] dark:border-white/10 text-slate-500 dark:text-slate-400';
+      ? 'bg-slate-100/90 dark:bg-[#181818] border-black/[0.08] dark:border-[#2A2A2A] text-slate-900 dark:text-[#F5F5F5]'
+      : 'bg-slate-100/70 dark:bg-[#141414] border-black/[0.06] dark:border-[#2A2A2A] text-slate-500 dark:text-[#8E8E93]';
 
   return (
     <div
@@ -71,14 +71,14 @@ export const WindowHeader: React.FC<WindowHeaderProps> = ({
           <span
             className={`text-xs font-semibold tracking-tight transition-colors ${
               isFocused
-                ? 'text-slate-900 dark:text-white'
-                : 'text-slate-600 dark:text-slate-300'
+                ? 'text-slate-900 dark:text-[#F5F5F5]'
+                : 'text-slate-600 dark:text-[#A1A1AA]'
             }`}
           >
             {title}
           </span>
           {subtitle && (
-            <span className="hidden sm:inline text-[11px] font-normal text-slate-500 dark:text-slate-400">
+            <span className="hidden sm:inline text-[11px] font-normal text-slate-500 dark:text-[#8E8E93]">
               — {subtitle}
             </span>
           )}

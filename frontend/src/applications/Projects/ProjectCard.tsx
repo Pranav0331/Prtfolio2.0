@@ -57,7 +57,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         onClick={() => onSelect(project)}
         onKeyDown={handleKeyDown}
         whileHover={{ x: 2 }}
-        className={`group flex w-full min-w-0 items-center justify-between gap-4 rounded-xl border border-black/[0.08] dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-slate-50 dark:hover:bg-white/[0.08] hover:border-blue-500/40 dark:hover:border-cyan-400/30 p-3.5 shadow-2xs dark:shadow-none transition-all cursor-pointer select-none ${className}`}
+        className={`group flex w-full min-w-0 items-center justify-between gap-4 rounded-xl border border-black/[0.08] dark:border-[#383838] bg-white dark:bg-[#1C1C1E] hover:bg-slate-50 dark:hover:bg-[#242424] hover:border-blue-500/40 dark:hover:border-[#4A4A4D] p-3.5 shadow-2xs dark:shadow-none transition-all cursor-pointer select-none ${className}`}
         aria-label={`View details for ${project.name}`}
       >
         <div className="flex items-center gap-3 min-w-0">
@@ -84,14 +84,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {/* Project Details */}
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h4 className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-cyan-300 transition-colors">
+              <h4 className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-[#F5F5F5] truncate group-hover:text-blue-600 dark:group-hover:text-[#0A84FF] transition-colors">
                 {project.name}
               </h4>
-              <span className="shrink-0 text-[10px] font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-white/[0.06] px-2 py-0.5 rounded-full border border-slate-200/80 dark:border-white/5">
+              <span className="shrink-0 text-[10px] font-medium text-slate-600 dark:text-[#A1A1AA] bg-slate-100 dark:bg-[#2C2C2E] px-2 py-0.5 rounded-full border border-slate-200/80 dark:border-[#383838]">
                 {project.category}
               </span>
             </div>
-            <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate mt-0.5">
+            <p className="text-[11px] text-slate-600 dark:text-[#A1A1AA] truncate mt-0.5">
               {project.description}
             </p>
           </div>
@@ -103,13 +103,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             {project.technologies.slice(0, 3).map((tech) => (
               <span
                 key={tech}
-                className="text-[10px] text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10 px-2 py-0.5 rounded-md"
+                className="text-[10px] text-slate-700 dark:text-[#A1A1AA] bg-slate-100 dark:bg-[#2C2C2E] border border-slate-200/80 dark:border-[#383838] px-2 py-0.5 rounded-md"
               >
                 {tech}
               </span>
             ))}
           </div>
-          <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white group-hover:translate-x-1 transition-all" />
+          <ArrowRight className="h-4 w-4 text-slate-400 dark:text-[#8E8E93] group-hover:text-slate-900 dark:group-hover:text-[#F5F5F5] group-hover:translate-x-1 transition-all" />
         </div>
       </motion.div>
     );
@@ -124,7 +124,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       onKeyDown={handleKeyDown}
       whileHover={{ y: -3 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className={`group flex h-full min-w-0 flex-col justify-between rounded-2xl border border-black/[0.08] dark:border-white/10 bg-white dark:bg-slate-900/80 hover:bg-slate-50/90 dark:hover:bg-slate-900/95 hover:border-blue-500/40 dark:hover:border-cyan-500/40 p-4 shadow-md shadow-slate-900/[0.06] dark:shadow-lg dark:shadow-black/40 backdrop-blur-xl ring-1 ring-black/[0.03] dark:ring-white/5 transition-all cursor-pointer select-none overflow-hidden ${className}`}
+      className={`group flex h-full min-w-0 flex-col justify-between rounded-2xl border border-black/[0.08] dark:border-[#383838] bg-white dark:bg-[#1C1C1E] hover:bg-slate-50/90 dark:hover:bg-[#242424] hover:border-blue-500/40 dark:hover:border-[#4A4A4D] p-4 shadow-md shadow-slate-900/[0.06] dark:shadow-lg dark:shadow-black/40 backdrop-blur-xl ring-1 ring-black/[0.03] dark:ring-white/[0.04] transition-all cursor-pointer select-none overflow-hidden ${className}`}
       aria-label={`View details for ${project.name}`}
     >
       <div>
@@ -174,37 +174,37 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         {/* Category & Title */}
         <div className="space-y-1 mb-2">
-          <div className="text-[10px] font-semibold text-blue-600 dark:text-cyan-400 uppercase tracking-wider">
+          <div className="text-[10px] font-semibold text-blue-600 dark:text-[#0A84FF] uppercase tracking-wider">
             {project.category}
           </div>
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-300 transition-colors line-clamp-1">
+          <h4 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5] group-hover:text-blue-600 dark:group-hover:text-[#0A84FF] transition-colors line-clamp-1">
             {project.name}
           </h4>
-          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+          <p className="text-xs text-slate-600 dark:text-[#A1A1AA] leading-relaxed line-clamp-2">
             {project.description}
           </p>
         </div>
       </div>
 
       {/* Footer: Tech Stack & Actions */}
-      <div className="pt-2 border-t border-black/[0.07] dark:border-white/10 mt-2">
+      <div className="pt-2 border-t border-black/[0.07] dark:border-[#2A2A2A] mt-2">
         <div className="flex flex-wrap items-center gap-1 mb-2.5">
           {project.technologies.slice(0, 3).map((tech) => (
             <span
               key={tech}
-              className="text-[10px] font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 px-2 py-0.5 rounded-md"
+              className="text-[10px] font-medium text-slate-700 dark:text-[#A1A1AA] bg-slate-100 dark:bg-[#2C2C2E] border border-slate-200/80 dark:border-[#383838] px-2 py-0.5 rounded-md"
             >
               {tech}
             </span>
           ))}
           {project.technologies.length > 3 && (
-            <span className="text-[9px] text-slate-500 dark:text-slate-400 font-medium px-1">
+            <span className="text-[9px] text-slate-500 dark:text-[#8E8E93] font-medium px-1">
               +{project.technologies.length - 3}
             </span>
           )}
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-cyan-300 font-medium transition-colors">
+        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#A1A1AA] group-hover:text-blue-600 dark:group-hover:text-[#0A84FF] font-medium transition-colors">
           <span>View Details</span>
           <div className="flex items-center gap-1.5">
             {/* Live Demo Quick Indicator (only if URL exists) */}

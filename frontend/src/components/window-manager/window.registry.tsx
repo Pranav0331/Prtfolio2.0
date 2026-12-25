@@ -123,7 +123,7 @@ const FinderContent: React.FC<WindowContentProps> = ({ onClose }) => {
 const ProfileContent: React.FC<WindowContentProps> = () => {
   return (
     <div className="p-6 space-y-6 text-slate-900 dark:text-white overflow-y-auto max-h-full">
-      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 pb-4 border-b border-black/10 dark:border-white/10">
+      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 pb-4 border-b border-black/10 dark:border-[#2A2A2A]">
         <ProfileAvatar
           className="h-20 w-20 rounded-2xl shadow-xl ring-2 ring-black/10 dark:ring-white/20 shrink-0"
           fallbackTextClassName="text-2xl font-black"
@@ -136,9 +136,9 @@ const ProfileContent: React.FC<WindowContentProps> = () => {
               Available
             </span>
           </div>
-          <p className="text-xs text-blue-600 dark:text-blue-400 font-medium">{PROFILE_DATA.designation}</p>
-          <p className="text-xs text-slate-600 dark:text-slate-400 flex items-center justify-center sm:justify-start gap-1">
-            <GraduationCap className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
+          <p className="text-xs text-blue-600 dark:text-[#0A84FF] font-medium">{PROFILE_DATA.designation}</p>
+          <p className="text-xs text-slate-600 dark:text-[#A1A1AA] flex items-center justify-center sm:justify-start gap-1">
+            <GraduationCap className="h-3.5 w-3.5 text-slate-500 dark:text-[#8E8E93]" />
             {PROFILE_DATA.education.institution} • {PROFILE_DATA.education.branch}
           </p>
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 pt-2">
@@ -152,11 +152,11 @@ const ProfileContent: React.FC<WindowContentProps> = () => {
                   rel="noopener noreferrer"
                   title={link.tooltip}
                   aria-label={link.name}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.12] text-[11px] font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-[#242424] dark:hover:bg-[#303030] text-[11px] font-medium text-slate-700 dark:text-[#F5F5F5] border border-slate-200 dark:border-[#383838] transition-colors"
                 >
-                  <SocialIcon type={link.iconName} className="h-3.5 w-3.5 text-slate-600 dark:text-slate-300" />
+                  <SocialIcon type={link.iconName} className="h-3.5 w-3.5 text-slate-600 dark:text-[#A1A1AA]" />
                   <span>{link.name}</span>
-                  <ExternalLink className="h-2.5 w-2.5 text-slate-400" />
+                  <ExternalLink className="h-2.5 w-2.5 text-slate-400 dark:text-[#8E8E93]" />
                 </a>
               ))}
           </div>
@@ -164,26 +164,26 @@ const ProfileContent: React.FC<WindowContentProps> = () => {
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">About Me</h3>
-        <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-white/[0.02] p-4 rounded-xl border border-slate-200/80 dark:border-white/5">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93]">About Me</h3>
+        <p className="text-xs sm:text-sm text-slate-700 dark:text-[#A1A1AA] leading-relaxed bg-slate-50 dark:bg-[#1C1C1E] p-4 rounded-xl border border-slate-200/80 dark:border-[#2A2A2A]">
           {PROFILE_DATA.intro.description}
         </p>
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Highlights</h3>
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93]">Highlights</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {PROFILE_DATA.achievements.map((item) => (
             <div
               key={item.id}
-              className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 space-y-1"
+              className="p-3 rounded-xl bg-slate-50 dark:bg-[#1C1C1E] border border-slate-200/80 dark:border-[#383838] space-y-1"
             >
               <div className="flex items-center justify-between text-[11px] text-amber-600 dark:text-amber-400 font-semibold">
                 <span>{item.badge}</span>
                 <Award className="h-3.5 w-3.5" />
               </div>
-              <p className="text-xs font-bold text-slate-900 dark:text-white">{item.value}</p>
-              <p className="text-[11px] text-slate-600 dark:text-slate-400">{item.label}</p>
+              <p className="text-xs font-bold text-slate-900 dark:text-[#F5F5F5]">{item.value}</p>
+              <p className="text-[11px] text-slate-600 dark:text-[#A1A1AA]">{item.label}</p>
             </div>
           ))}
         </div>
@@ -222,7 +222,7 @@ const SettingsContent: React.FC<WindowContentProps> = () => {
   return (
     <Suspense
       fallback={
-        <div className="flex h-full w-full items-center justify-center bg-[#F5F5F7] dark:bg-[#18181b] text-xs font-medium text-slate-500 dark:text-neutral-400">
+        <div className="flex h-full w-full items-center justify-center bg-[#F5F5F7] dark:bg-[#121212] text-xs font-medium text-slate-500 dark:text-[#8E8E93]">
           Loading System Settings...
         </div>
       }

@@ -71,12 +71,12 @@ export const WallpaperSettings: React.FC = () => {
   return (
     <div className="space-y-6 select-none">
       {/* 1. Large Current Wallpaper Preview & Controls */}
-      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] p-4">
+      <section className="rounded-xl border border-black/[0.08] dark:border-[#383838] bg-white/80 dark:bg-[#1C1C1E] p-4">
         <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
           {/* Preview Frame */}
-          <div className="relative aspect-[16/10] w-full sm:w-[236px] shrink-0 overflow-hidden rounded-lg border border-black/15 dark:border-white/15 bg-slate-900 shadow-sm">
+          <div className="relative aspect-[16/10] w-full sm:w-[236px] shrink-0 overflow-hidden rounded-lg border border-black/15 dark:border-[#383838] bg-[#121212] shadow-sm">
             {!showWallpaperOnDesktop ? (
-              <div className="h-full w-full flex items-center justify-center bg-slate-200 dark:bg-slate-900 text-[11px] font-medium text-slate-500 dark:text-neutral-400">
+              <div className="h-full w-full flex items-center justify-center bg-slate-200 dark:bg-[#181818] text-[11px] font-medium text-slate-500 dark:text-[#A1A1AA]">
                 Wallpaper Off
               </div>
             ) : wallpaperSelection.kind === 'custom' && customWallpaperUrl ? (
@@ -103,17 +103,17 @@ export const WallpaperSettings: React.FC = () => {
           {/* Info & Quick Actions */}
           <div className="flex-1 min-w-0 space-y-3">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-[#F5F5F5] truncate">
                 {currentTitle}
               </h3>
-              <p className="text-[11px] leading-relaxed text-slate-500 dark:text-neutral-400 mt-0.5">
+              <p className="text-[11px] leading-relaxed text-slate-500 dark:text-[#A1A1AA] mt-0.5">
                 {currentDescription}
               </p>
             </div>
 
             {/* Show Wallpaper Toggle */}
-            <div className="flex items-center justify-between gap-3 border-t border-black/[0.06] dark:border-white/[0.07] pt-2.5">
-              <span className="text-xs font-medium text-slate-700 dark:text-neutral-200">
+            <div className="flex items-center justify-between gap-3 border-t border-black/[0.06] dark:border-[#2A2A2A] pt-2.5">
+              <span className="text-xs font-medium text-slate-700 dark:text-[#F5F5F5]">
                 Show on Desktop
               </span>
               <button
@@ -166,7 +166,7 @@ export const WallpaperSettings: React.FC = () => {
               <button
                 type="button"
                 onClick={resetWallpaper}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-white/15 bg-white/75 dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.1] px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-neutral-200 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-[#383838] bg-white/75 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#303030] px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-[#F5F5F5] transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset Default</span>
@@ -188,17 +188,17 @@ export const WallpaperSettings: React.FC = () => {
 
       {/* 2. Your Custom Photo (Only rendered when present in IndexedDB) */}
       {customWallpaperUrl && customWallpaperMeta && (
-        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] p-4 space-y-3">
+        <section className="rounded-xl border border-black/[0.08] dark:border-[#383838] bg-white/80 dark:bg-[#1C1C1E] p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h4 className="text-[13px] font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <ImageIcon className="h-4 w-4 text-slate-500 dark:text-neutral-400" />
+            <h4 className="text-[13px] font-semibold text-slate-900 dark:text-[#F5F5F5] flex items-center gap-1.5">
+              <ImageIcon className="h-4 w-4 text-slate-500 dark:text-[#A1A1AA]" />
               <span>Your Photo (Local Only)</span>
             </h4>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="text-[11px] font-medium text-slate-600 dark:text-neutral-300 hover:underline cursor-pointer"
+                className="text-[11px] font-medium text-slate-600 dark:text-[#A1A1AA] hover:underline cursor-pointer"
               >
                 Replace
               </button>
@@ -219,13 +219,13 @@ export const WallpaperSettings: React.FC = () => {
           <button
             type="button"
             onClick={selectCustomWallpaper}
-            className="group flex items-center gap-3 w-full text-left rounded-lg border border-black/[0.07] dark:border-white/[0.08] p-2 hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors cursor-pointer"
+            className="group flex items-center gap-3 w-full text-left rounded-lg border border-black/[0.07] dark:border-[#383838] p-2 hover:bg-black/[0.03] dark:hover:bg-[#303030] transition-colors cursor-pointer"
           >
             <div
               className={`relative aspect-[16/10] w-28 shrink-0 overflow-hidden rounded-md border-2 ${
                 wallpaperSelection.kind === 'custom' && showWallpaperOnDesktop
                   ? 'border-[var(--system-accent)]'
-                  : 'border-black/10 dark:border-white/15'
+                  : 'border-black/10 dark:border-[#383838]'
               }`}
             >
               <img
@@ -235,10 +235,10 @@ export const WallpaperSettings: React.FC = () => {
               />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-medium text-slate-900 dark:text-white truncate">
+              <div className="text-xs font-medium text-slate-900 dark:text-[#F5F5F5] truncate">
                 {customWallpaperMeta.name}
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-neutral-400">
+              <div className="text-[11px] text-slate-500 dark:text-[#A1A1AA]">
                 {customWallpaperMeta.width}×{customWallpaperMeta.height} · Compressed locally to WebP (never uploaded)
               </div>
             </div>
@@ -247,12 +247,12 @@ export const WallpaperSettings: React.FC = () => {
       )}
 
       {/* 3. Featured Wallpapers Grid */}
-      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] p-4 space-y-3">
+      <section className="rounded-xl border border-black/[0.08] dark:border-[#383838] bg-white/80 dark:bg-[#1C1C1E] p-4 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="text-[13px] font-semibold text-slate-900 dark:text-white">
+          <h4 className="text-[13px] font-semibold text-slate-900 dark:text-[#F5F5F5]">
             Featured Wallpapers
           </h4>
-          <span className="text-[11px] text-slate-400 dark:text-neutral-500">
+          <span className="text-[11px] text-slate-400 dark:text-[#8E8E93]">
             JPEG, PNG &amp; WebP upload up to 10 MB supported
           </span>
         </div>
@@ -318,8 +318,8 @@ export const WallpaperSettings: React.FC = () => {
       </section>
 
       {/* 4. Solid Colours */}
-      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] p-4 space-y-3">
-        <h4 className="text-[13px] font-semibold text-slate-900 dark:text-white">
+      <section className="rounded-xl border border-black/[0.08] dark:border-[#383838] bg-white/80 dark:bg-[#1C1C1E] p-4 space-y-3">
+        <h4 className="text-[13px] font-semibold text-slate-900 dark:text-[#F5F5F5]">
           Colours
         </h4>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">

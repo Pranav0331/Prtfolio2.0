@@ -114,7 +114,7 @@ export const DesktopBackground: React.FC<DesktopBackgroundProps> = ({
     };
   }, [targetSrc, targetAlt, targetPosition, displayed]);
 
-  const neutralBg = resolvedTheme === 'light' ? '#E4E7EE' : '#090C16';
+  const neutralBg = resolvedTheme === 'light' ? '#E4E7EE' : '#0A0A0A';
 
   return (
     <div

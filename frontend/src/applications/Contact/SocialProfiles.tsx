@@ -15,7 +15,7 @@ export const SocialProfiles: React.FC<SocialProfilesProps> = ({ className = '' }
 
   return (
     <div className={`space-y-2.5 ${className}`}>
-      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-[#8E8E93]">
         Social Profiles
       </div>
 
@@ -28,17 +28,17 @@ export const SocialProfiles: React.FC<SocialProfilesProps> = ({ className = '' }
               target="_blank"
               rel="noopener noreferrer"
               title={link.tooltip || link.name}
-              className="group flex items-center justify-between p-2 rounded-xl bg-black/[0.02] dark:bg-white/[0.03] hover:bg-blue-500/10 dark:hover:bg-blue-500/15 border border-black/5 dark:border-white/10 hover:border-blue-500/30 transition-all duration-200"
+              className="group flex items-center justify-between p-2 rounded-xl bg-black/[0.02] dark:bg-[#1C1C1E] hover:bg-blue-500/10 dark:hover:bg-[#303030] border border-black/5 dark:border-[#383838] hover:border-blue-500/30 dark:hover:border-[#4A4A4D] transition-all duration-200"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="h-7 w-7 rounded-lg bg-black/5 dark:bg-white/5 group-hover:bg-blue-500 group-hover:text-white text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors">
+                <div className="h-7 w-7 rounded-lg bg-black/5 dark:bg-[#242424] group-hover:bg-blue-500 dark:group-hover:bg-[#0A84FF] group-hover:text-white text-slate-600 dark:text-[#A1A1AA] flex items-center justify-center transition-colors">
                   <SocialIcon type={link.id} className="h-3.5 w-3.5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-medium text-xs text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  <div className="font-medium text-xs text-slate-800 dark:text-[#F5F5F5] group-hover:text-blue-600 dark:group-hover:text-[#0A84FF] transition-colors">
                     {link.name}
                   </div>
-                  <div className="text-[10px] text-slate-400 truncate max-w-[140px]">
+                  <div className="text-[10px] text-slate-400 dark:text-[#8E8E93] truncate max-w-[140px]">
                     {link.url.replace(/^https?:\/\/(www\.)?/, '')}
                   </div>
                 </div>

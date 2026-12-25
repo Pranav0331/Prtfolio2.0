@@ -64,7 +64,7 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
   return (
     <aside
       aria-label="System Settings Navigation"
-      className="w-full md:w-[228px] shrink-0 border-b md:border-b-0 md:border-r border-black/[0.08] dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.03] p-3 flex flex-col gap-3 select-none"
+      className="w-full md:w-[228px] shrink-0 border-b md:border-b-0 md:border-r border-black/[0.08] dark:border-[#2A2A2A] bg-slate-100/80 dark:bg-[#181818] p-3 flex flex-col gap-3 select-none"
     >
       {/* Portfolio Owner Identity */}
       <div className="flex items-center gap-2.5 px-1.5 pt-0.5">
@@ -72,13 +72,13 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
           src={PROFILE_DATA.avatar.src}
           alt={PROFILE_DATA.avatar.alt}
           fallbackInitials={PROFILE_DATA.avatar.fallbackInitials}
-          className="h-9 w-9 shrink-0 rounded-full ring-1 ring-black/10 dark:ring-white/15"
+          className="h-9 w-9 shrink-0 rounded-full ring-1 ring-black/10 dark:ring-[#383838]"
         />
         <div className="min-w-0">
-          <div className="text-[13px] font-semibold text-slate-900 dark:text-white truncate leading-tight">
+          <div className="text-[13px] font-semibold text-slate-900 dark:text-[#F5F5F5] truncate leading-tight">
             {PROFILE_DATA.name}
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-neutral-400 truncate mt-0.5">
+          <div className="text-[11px] text-slate-500 dark:text-[#A1A1AA] truncate mt-0.5">
             Portfolio Owner
           </div>
         </div>
@@ -86,14 +86,14 @@ export const SettingsSidebar: React.FC<SettingsSidebarProps> = ({
 
       {/* Functional Settings Search */}
       <div className="relative">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-neutral-500" />
+        <Search className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-[#8E8E93]" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search"
           aria-label="Search settings"
-          className="w-full rounded-lg border border-black/10 dark:border-white/10 bg-white/80 dark:bg-white/[0.06] pl-8 pr-7 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[var(--system-accent)]"
+          className="w-full rounded-lg border border-black/10 dark:border-[#383838] bg-white/80 dark:bg-[#2C2C2E] pl-8 pr-7 py-1.5 text-xs text-slate-900 dark:text-[#F5F5F5] placeholder-slate-400 dark:placeholder-[#8E8E93] focus:outline-none focus:ring-2 focus:ring-[var(--system-accent)]"
         />
         {searchQuery && (
           <button

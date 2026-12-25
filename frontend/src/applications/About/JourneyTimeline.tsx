@@ -33,9 +33,9 @@ export const JourneyTimeline: React.FC = () => {
 
   return (
     <section className="space-y-3.5 select-none">
-      <div className="flex items-center gap-2 pb-1 border-b border-black/10 dark:border-white/10">
+      <div className="flex items-center gap-2 pb-1 border-b border-black/10 dark:border-[#2A2A2A]">
         <Milestone className="h-4 w-4 text-purple-600 dark:text-purple-400" />
-        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-[#F5F5F5]">
           Developer Journey
         </h2>
       </div>
@@ -44,28 +44,28 @@ export const JourneyTimeline: React.FC = () => {
         {JOURNEY_MILESTONES.map((item) => (
           <div key={item.id} className="relative group">
             {/* Timeline Glowing Node */}
-            <div className="absolute -left-6 top-1.5 flex h-5 w-5 -translate-x-[3px] items-center justify-center rounded-full bg-white dark:bg-slate-950 border border-black/15 dark:border-white/20 text-blue-600 dark:text-cyan-400 shadow-md ring-2 ring-blue-500/20 group-hover:scale-110 group-hover:border-blue-500 dark:group-hover:border-cyan-400 transition-all">
+            <div className="absolute -left-6 top-1.5 flex h-5 w-5 -translate-x-[3px] items-center justify-center rounded-full bg-white dark:bg-[#1C1C1E] border border-black/15 dark:border-[#383838] text-blue-600 dark:text-[#0A84FF] shadow-md ring-2 ring-blue-500/20 group-hover:scale-110 group-hover:border-blue-500 dark:group-hover:border-[#0A84FF] transition-all">
               {renderIcon(item.iconName)}
             </div>
 
             {/* Milestone Card */}
-            <div className="p-3.5 rounded-xl bg-white dark:bg-white/[0.03] hover:bg-slate-50 dark:hover:bg-white/[0.05] border border-black/[0.08] dark:border-white/10 space-y-1 shadow-2xs dark:shadow-none transition-colors">
+            <div className="p-3.5 rounded-xl bg-white dark:bg-[#1C1C1E] hover:bg-slate-50 dark:hover:bg-[#242424] border border-black/[0.08] dark:border-[#383838] space-y-1 shadow-2xs dark:shadow-none transition-colors">
               <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <h3 className="text-xs font-bold text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-xs font-bold text-slate-900 dark:text-[#F5F5F5] tracking-tight">
                   {item.title}
                 </h3>
                 <div className="flex items-center gap-2">
                   {item.year && (
-                    <span className="font-mono text-[10px] text-blue-700 dark:text-cyan-400 bg-blue-500/10 dark:bg-cyan-500/10 px-2 py-0.5 rounded-md border border-blue-500/20 dark:border-cyan-500/20">
+                    <span className="font-mono text-[10px] text-blue-700 dark:text-[#0A84FF] bg-blue-500/10 dark:bg-[#0A84FF]/15 px-2 py-0.5 rounded-md border border-blue-500/20 dark:border-[#0A84FF]/25">
                       {item.year}
                     </span>
                   )}
-                  <span className="text-[10px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md">
+                  <span className="text-[10px] text-slate-600 dark:text-[#A1A1AA] bg-slate-100 dark:bg-[#2C2C2E] px-2 py-0.5 rounded-md">
                     {item.tag}
                   </span>
                 </div>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-[#A1A1AA] leading-relaxed">
                 {item.description}
               </p>
             </div>

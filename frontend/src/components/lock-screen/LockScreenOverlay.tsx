@@ -73,9 +73,9 @@ export const LockScreenOverlay: React.FC = () => {
       }`}
     >
       {/* Selected Wallpaper Layer */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#060919]">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0A0A0A]">
         {!showWallpaperOnDesktop ? (
-          <div className="h-full w-full bg-[#0B0E18]" />
+          <div className="h-full w-full bg-[#0A0A0A]" />
         ) : wallpaperSelection.kind === 'custom' && customWallpaperUrl ? (
           <img
             src={customWallpaperUrl}

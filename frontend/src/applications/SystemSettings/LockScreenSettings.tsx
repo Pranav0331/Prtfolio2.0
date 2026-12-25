@@ -51,13 +51,13 @@ export const LockScreenSettings: React.FC = () => {
   return (
     <div className="space-y-6 select-none">
       {/* 1. Live Lock Screen Preview */}
-      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] p-4 space-y-4">
+      <section className="rounded-xl border border-black/[0.08] dark:border-[#383838] bg-white/80 dark:bg-[#1C1C1E] p-4 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h3 className="text-[13px] font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-[13px] font-semibold text-slate-900 dark:text-[#F5F5F5]">
               Lock Screen Preview
             </h3>
-            <p className="text-[11px] text-slate-500 dark:text-neutral-400 mt-0.5">
+            <p className="text-[11px] text-slate-500 dark:text-[#A1A1AA] mt-0.5">
               Visual portfolio lock overlay displaying local time and active wallpaper.
             </p>
           </div>
@@ -76,10 +76,10 @@ export const LockScreenSettings: React.FC = () => {
         </div>
 
         {/* Miniature Live Canvas Preview */}
-        <div className="relative aspect-[16/9] max-h-[240px] w-full overflow-hidden rounded-xl border border-black/15 dark:border-white/15 bg-slate-950 flex flex-col items-center justify-between py-5 px-4 text-white">
+        <div className="relative aspect-[16/9] max-h-[240px] w-full overflow-hidden rounded-xl border border-black/15 dark:border-[#383838] bg-[#0A0A0A] flex flex-col items-center justify-between py-5 px-4 text-white">
           {/* Background Mirror */}
           {!showWallpaperOnDesktop ? (
-            <div className="absolute inset-0 bg-slate-900" />
+            <div className="absolute inset-0 bg-[#121212]" />
           ) : wallpaperSelection.kind === 'custom' && customWallpaperUrl ? (
             <img
               src={customWallpaperUrl}
@@ -128,18 +128,18 @@ export const LockScreenSettings: React.FC = () => {
       </section>
 
       {/* 2. Functional Lock Screen Preferences */}
-      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] divide-y divide-black/[0.06] dark:divide-white/[0.07]">
+      <section className="rounded-xl border border-black/[0.08] dark:border-[#383838] bg-white/80 dark:bg-[#1C1C1E] divide-y divide-black/[0.06] dark:divide-[#2A2A2A]">
         {/* Clock Format */}
         <div className="p-4 flex items-center justify-between gap-4">
           <div>
-            <div className="text-[13px] font-medium text-slate-900 dark:text-white">
+            <div className="text-[13px] font-medium text-slate-900 dark:text-[#F5F5F5]">
               Clock format
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-neutral-400">
+            <div className="text-[11px] text-slate-500 dark:text-[#A1A1AA]">
               Synchronized across menu bar clock and Lock Screen overlay.
             </div>
           </div>
-          <div className="inline-flex rounded-lg border border-black/10 dark:border-white/15 bg-black/[0.04] dark:bg-white/[0.06] p-0.5">
+          <div className="inline-flex rounded-lg border border-black/10 dark:border-[#383838] bg-black/[0.04] dark:bg-[#242424] p-0.5">
             {(['12h', '24h'] as const).map((fmt) => {
               const active = clockFormat === fmt;
               return (

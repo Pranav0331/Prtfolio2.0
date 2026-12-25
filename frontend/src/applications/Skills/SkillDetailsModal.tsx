@@ -53,7 +53,7 @@ export const SkillDetailsModal: React.FC<SkillDetailsModalProps> = ({ skill, onC
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
           transition={{ duration: 0.18, ease: 'easeOut' }}
-          className="flex flex-col w-full max-w-md rounded-2xl border border-black/10 dark:border-white/20 bg-white/95 dark:bg-slate-950/95 text-slate-900 dark:text-white shadow-2xl shadow-slate-900/20 dark:shadow-black/90 p-5 space-y-4"
+          className="flex flex-col w-full max-w-md rounded-2xl border border-black/10 dark:border-[#383838] bg-white/95 dark:bg-[#1C1C1E] text-slate-900 dark:text-[#F5F5F5] shadow-2xl shadow-slate-900/20 dark:shadow-black/90 p-5 space-y-4"
         >
           {/* Header */}
           <div className="flex items-start justify-between gap-3">
@@ -66,11 +66,11 @@ export const SkillDetailsModal: React.FC<SkillDetailsModalProps> = ({ skill, onC
                 {skill.name.slice(0, 3)}
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F5F5] tracking-tight">
                   {skill.name}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
-                  <Layers className="h-3 w-3 text-blue-600 dark:text-cyan-400" />
+                <p className="text-xs text-slate-500 dark:text-[#A1A1AA] flex items-center gap-1 mt-0.5">
+                  <Layers className="h-3 w-3 text-blue-600 dark:text-[#0A84FF]" />
                   <span>{skill.categoryLabel}</span>
                 </p>
               </div>
@@ -80,7 +80,7 @@ export const SkillDetailsModal: React.FC<SkillDetailsModalProps> = ({ skill, onC
               type="button"
               onClick={onClose}
               aria-label="Close skill details"
-              className="p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1 rounded-lg text-slate-400 dark:text-[#8E8E93] hover:text-slate-900 dark:hover:text-[#F5F5F5] hover:bg-black/5 dark:hover:bg-[#303030] transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -91,10 +91,10 @@ export const SkillDetailsModal: React.FC<SkillDetailsModalProps> = ({ skill, onC
 
           {/* Overview */}
           <div className="space-y-1.5 select-text">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93]">
               Overview & Experience
             </span>
-            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-slate-100/80 dark:bg-white/[0.03] p-3.5 rounded-xl border border-slate-200/80 dark:border-white/5">
+            <p className="text-xs sm:text-sm text-slate-700 dark:text-[#F5F5F5] leading-relaxed bg-slate-100/80 dark:bg-[#242424] p-3.5 rounded-xl border border-slate-200/80 dark:border-[#383838]">
               {skill.description}
             </p>
           </div>
@@ -102,16 +102,16 @@ export const SkillDetailsModal: React.FC<SkillDetailsModalProps> = ({ skill, onC
           {/* Highlights */}
           {skill.highlights && skill.highlights.length > 0 && (
             <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93]">
                 Core Competencies
               </span>
               <div className="space-y-1.5">
                 {skill.highlights.map((h, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 p-2 rounded-lg bg-slate-50 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/5"
+                    className="flex items-center gap-2 text-xs text-slate-700 dark:text-[#A1A1AA] p-2 rounded-lg bg-slate-50 dark:bg-[#242424] border border-slate-200/70 dark:border-[#383838]"
                   >
-                    <ArrowRight className="h-3 w-3 text-blue-600 dark:text-blue-400 shrink-0" />
+                    <ArrowRight className="h-3 w-3 text-blue-600 dark:text-[#0A84FF] shrink-0" />
                     <span>{h}</span>
                   </div>
                 ))}
@@ -123,7 +123,7 @@ export const SkillDetailsModal: React.FC<SkillDetailsModalProps> = ({ skill, onC
           <button
             type="button"
             onClick={onClose}
-            className="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md transition-colors cursor-pointer"
+            className="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#0A84FF] dark:hover:bg-[#0071E3] text-white text-xs font-semibold shadow-md transition-colors cursor-pointer"
           >
             Done
           </button>

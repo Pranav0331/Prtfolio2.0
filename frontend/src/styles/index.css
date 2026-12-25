@@ -24,11 +24,11 @@
 
   .dark {
     color-scheme: dark;
-    --desktop-bg-fallback: #060919;
+    --desktop-bg-fallback: #0a0a0a;
   }
 
   .dark, .dark body, .dark #root {
-    color: #f8fafc;
+    color: #f5f5f5;
   }
 
   /* Prevent text selection across desktop wallpaper and UI chrome by default */
@@ -53,26 +53,26 @@
   background-color: rgba(255, 255, 255, 0.68);
 }
 .dark .macos-menubar-surface {
-  background-color: rgba(12, 13, 20, 0.62);
+  background-color: rgba(18, 18, 18, 0.72);
 }
 [data-glass="tinted"] .macos-menubar-surface {
   background-color: rgba(248, 250, 252, 0.88);
 }
 .dark[data-glass="tinted"] .macos-menubar-surface {
-  background-color: rgba(10, 12, 20, 0.86);
+  background-color: rgba(10, 10, 10, 0.90);
 }
 
 .macos-popover-surface {
   background-color: rgba(255, 255, 255, 0.78);
 }
 .dark .macos-popover-surface {
-  background-color: rgba(22, 25, 39, 0.82);
+  background-color: rgba(28, 28, 30, 0.86);
 }
 [data-glass="tinted"] .macos-popover-surface {
   background-color: rgba(255, 255, 255, 0.94);
 }
 .dark[data-glass="tinted"] .macos-popover-surface {
-  background-color: rgba(16, 18, 30, 0.95);
+  background-color: rgba(24, 24, 24, 0.96);
 }
 
 .macos-dock-surface {
@@ -80,16 +80,16 @@
   border-color: rgba(15, 23, 42, 0.14);
 }
 .dark .macos-dock-surface {
-  background-color: rgba(10, 13, 24, 0.56);
-  border-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(18, 18, 18, 0.64);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 [data-glass="tinted"] .macos-dock-surface {
   background-color: rgba(248, 250, 252, 0.84);
   border-color: rgba(15, 23, 42, 0.18);
 }
 .dark[data-glass="tinted"] .macos-dock-surface {
-  background-color: rgba(8, 10, 20, 0.84);
-  border-color: rgba(255, 255, 255, 0.22);
+  background-color: rgba(12, 12, 12, 0.88);
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 /* Glassmorphism utility tokens for macOS aesthetic */

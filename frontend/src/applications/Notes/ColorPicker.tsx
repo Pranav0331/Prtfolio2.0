@@ -28,7 +28,7 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
             aria-label={`${config.name} color`}
             onClick={() => onSelectColor(color)}
             className={`h-4.5 w-4.5 rounded-full transition-transform cursor-pointer relative flex items-center justify-center ${
-              isSelected ? 'scale-120 ring-2 ring-slate-800 dark:ring-white ring-offset-1' : 'hover:scale-110 opacity-80 hover:opacity-100'
+              isSelected ? 'scale-120 ring-2 ring-slate-800 dark:ring-[#F5F5F5] ring-offset-1' : 'hover:scale-110 opacity-80 hover:opacity-100'
             }`}
             style={{ backgroundColor: config.hex }}
           >
