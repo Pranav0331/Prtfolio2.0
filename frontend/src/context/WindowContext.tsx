@@ -44,6 +44,7 @@ const DEFAULT_WINDOW_CONFIGS: Record<
   achievements: { defaultWidth: 860, defaultHeight: 600, defaultX: 380, defaultY: 80 },
   resume: { defaultWidth: 880, defaultHeight: 640, defaultX: 200, defaultY: 65 },
   contact: { defaultWidth: 920, defaultHeight: 620, defaultX: 200, defaultY: 65 },
+  settings: { defaultWidth: 840, defaultHeight: 580, defaultX: 190, defaultY: 64 },
 };
 
 const getInitialWindows = (): Record<AppId, WindowState> => {
@@ -72,9 +73,12 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
       if (params.get('notes') === 'true') initialOpenApps.push('notes');
       if (params.get('terminal') === 'true') initialOpenApps.push('terminal');
       if (params.get('finder') === 'true') initialOpenApps.push('about');
+      if (params.get('settings') === 'true' || params.get('app') === 'settings') initialOpenApps.push('settings');
     }
 
-    const maxParam = params.get('maximized') || (params.get('project') ? 'projects' : null);
+    const reqProject = params.get('project');
+    const maxParam =
+      params.get('maximized') || (isValidProjectId(reqProject) ? 'projects' : null);
     if (maxParam) {
       initialMaximizedApp = maxParam as AppId;
       if (!initialOpenApps.includes(initialMaximizedApp)) {
@@ -147,6 +151,7 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       if (params.get('notes') === 'true') return 'notes';
       if (params.get('terminal') === 'true') return 'terminal';
       if (params.get('finder') === 'true') return 'about';
+      if (params.get('settings') === 'true' || params.get('app') === 'settings') return 'settings';
     }
     return null;
   });

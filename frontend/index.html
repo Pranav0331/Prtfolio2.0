@@ -9,9 +9,13 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('portfolio-theme') || 'dark';
-          document.documentElement.classList.add(t === 'light' ? 'light' : 'dark');
-          document.documentElement.classList.remove(t === 'light' ? 'dark' : 'light');
+          var raw = localStorage.getItem('portfolio-os-settings');
+          var mode = raw ? (JSON.parse(raw).themeMode || 'dark') : (localStorage.getItem('portfolio-theme') || 'dark');
+          var resolved = mode === 'auto'
+            ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+            : (mode === 'light' ? 'light' : 'dark');
+          document.documentElement.classList.add(resolved);
+          document.documentElement.classList.remove(resolved === 'light' ? 'dark' : 'light');
         } catch (e) {
           document.documentElement.classList.add('dark');
         }

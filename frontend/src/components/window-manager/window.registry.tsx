@@ -15,12 +15,16 @@ import {
   GraduationCap,
   Award,
   ExternalLink,
+  Settings,
 } from 'lucide-react';
 import type { AppRegistration, WindowContentProps, AppId } from '../../types/window.types';
 import { ProjectsExplorer } from '../../applications/Projects/ProjectsExplorer';
 
 const CaseStudyView = React.lazy(
   () => import('../../applications/Projects/case-study/CaseStudyView')
+);
+const SystemSettingsApp = React.lazy(
+  () => import('../../applications/SystemSettings/SystemSettingsApp')
 );
 import { PROJECTS_DATA } from '../../data/projects';
 import { useWindowManager } from '../../hooks/useWindowManager';
@@ -213,6 +217,21 @@ const ContactContent: React.FC<WindowContentProps> = ({ onClose }) => {
   return <ContactApp isOpen={true} onClose={onClose} embedded={true} />;
 };
 
+// 13. System Settings App Content (Step 22 — Lazy-loaded)
+const SettingsContent: React.FC<WindowContentProps> = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex h-full w-full items-center justify-center bg-[#F5F5F7] dark:bg-[#18181b] text-xs font-medium text-slate-500 dark:text-neutral-400">
+          Loading System Settings...
+        </div>
+      }
+    >
+      <SystemSettingsApp />
+    </Suspense>
+  );
+};
+
 export const APP_REGISTRY: Record<AppId, AppRegistration> = {
   about: {
     id: 'about',
@@ -382,6 +401,19 @@ export const APP_REGISTRY: Record<AppId, AppRegistration> = {
     minHeight: 420,
     resizable: true,
     content: ContactContent,
+  },
+  settings: {
+    id: 'settings',
+    title: 'System Settings',
+    subtitle: 'Portfolio OS Preferences',
+    icon: Settings,
+    iconBgColor: 'bg-slate-500/20 text-slate-300 ring-slate-400/30',
+    defaultWidth: 840,
+    defaultHeight: 580,
+    minWidth: 560,
+    minHeight: 420,
+    resizable: true,
+    content: SettingsContent,
   },
 };
 

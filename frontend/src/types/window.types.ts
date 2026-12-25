@@ -13,7 +13,8 @@ export type AppId =
   | 'experience'
   | 'achievements'
   | 'resume'
-  | 'contact';
+  | 'contact'
+  | 'settings';
 
 export interface WindowPosition {
   x: number;

@@ -56,7 +56,7 @@ export const Dock: React.FC<DockProps> = ({
       }}
       className={`fixed bottom-2 sm:bottom-3.5 left-1/2 -translate-x-1/2 z-dock select-none ${className}`}
     >
-      <div className="flex items-end gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-[22px] sm:rounded-[26px] bg-slate-950/65 dark:bg-black/70 backdrop-blur-2xl border border-white/20 dark:border-white/15 shadow-2xl shadow-black/80 ring-1 ring-white/10 max-w-[96vw] overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="macos-dock-surface flex items-end gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-[22px] sm:rounded-[26px] backdrop-blur-2xl border shadow-2xl shadow-black/50 ring-1 ring-black/5 dark:ring-white/10 max-w-[96vw] overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {DOCK_ITEMS.map((item) => {
           const isRunning = activeAppIds.includes(item.id);
 

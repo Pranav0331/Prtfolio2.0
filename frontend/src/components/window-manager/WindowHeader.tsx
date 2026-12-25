@@ -12,7 +12,7 @@ interface WindowHeaderProps {
   onMinimize: () => void;
   onMaximize: () => void;
   onPointerDownDrag?: (e: React.PointerEvent<HTMLDivElement>) => void;
-  themeVariant?: 'default' | 'editorial';
+  themeVariant?: 'default' | 'editorial' | 'system';
   className?: string;
 }
 
@@ -30,8 +30,8 @@ export const WindowHeader: React.FC<WindowHeaderProps> = ({
   themeVariant = 'default',
   className = '',
 }) => {
-  const isEditorial = themeVariant === 'editorial';
-  const headerTone = isEditorial
+  const isLightAwareChrome = themeVariant === 'editorial' || themeVariant === 'system';
+  const headerTone = isLightAwareChrome
     ? isFocused
       ? 'bg-[#FFFFFF] dark:bg-[#181818] border-black/[0.08] dark:border-white/[0.08] text-[#171717] dark:text-[#F5F5F5]'
       : 'bg-[#F8F8F7] dark:bg-[#141414] border-black/[0.08] dark:border-white/[0.08] text-[#525252] dark:text-[#A3A3A3]'
@@ -70,7 +70,7 @@ export const WindowHeader: React.FC<WindowHeaderProps> = ({
         <div className="flex items-baseline gap-1.5 truncate">
           <span
             className={`text-xs font-semibold tracking-tight transition-colors ${
-              isEditorial
+              isLightAwareChrome
                 ? isFocused
                   ? 'text-slate-900 dark:text-white'
                   : 'text-slate-600 dark:text-slate-300'
@@ -84,7 +84,7 @@ export const WindowHeader: React.FC<WindowHeaderProps> = ({
           {subtitle && (
             <span
               className={`hidden sm:inline text-[11px] font-normal ${
-                isEditorial ? 'text-slate-500 dark:text-slate-400' : 'text-slate-400'
+                isLightAwareChrome ? 'text-slate-500 dark:text-slate-400' : 'text-slate-400'
               }`}
             >
               — {subtitle}

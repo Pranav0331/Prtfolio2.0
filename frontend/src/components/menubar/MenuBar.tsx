@@ -4,9 +4,10 @@ import { Bell } from 'lucide-react';
 import { MenuBarLeft } from './MenuBarLeft';
 import { MenuBarRight } from './MenuBarRight';
 import { ControlCenter } from './ControlCenter';
-import { AboutModal } from './AboutModal';
 import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
 import { useAudioPlayer } from '../../hooks/useAudioPlayer';
+import { useSettings } from '../../context/SettingsContext';
+import { useWindowManager } from '../../hooks/useWindowManager';
 import type {
   ActiveMenuId,
   ControlCenterState,
@@ -14,19 +15,18 @@ import type {
 } from './menubar.types';
 
 interface MenuBarProps {
-  onBrightnessChange?: (value: number) => void;
   externalToast?: ToastNotification | null;
   className?: string;
 }
 
 export const MenuBar: React.FC<MenuBarProps> = ({
-  onBrightnessChange,
   externalToast,
   className = '',
 }) => {
   const [activeMenu, setActiveMenu] = useState<ActiveMenuId>(() => {
     if (typeof window !== 'undefined') {
-      return (new URLSearchParams(window.location.search).get('menu') as ActiveMenuId) || null;
+      const m = new URLSearchParams(window.location.search).get('menu');
+      return m === 'home' ? 'home' : null;
     }
     return null;
   });
@@ -38,13 +38,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     return false;
   });
 
-  const [activeModal, setActiveModal] = useState<'about' | 'shortcuts' | null>(() => {
-    if (typeof window !== 'undefined') {
-      const modalParam = new URLSearchParams(window.location.search).get('modal');
-      if (modalParam === 'about' || modalParam === 'shortcuts') return modalParam;
-    }
-    return null;
-  });
+  const [isShortcutsOpen, setIsShortcutsOpen] = useState<boolean>(false);
 
   const [toast, setToast] = useState<ToastNotification | null>(() => {
     if (typeof window !== 'undefined') {
@@ -60,7 +54,6 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     return externalToast || null;
   });
 
-  // Sync external toast requests
   useEffect(() => {
     if (externalToast) {
       setToast(externalToast);
@@ -80,34 +73,25 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     isPlaying,
   } = useAudioPlayer();
 
-  // Initialize theme from localStorage
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    return (localStorage.getItem('portfolio-theme') as 'dark' | 'light') || 'dark';
-  });
-  const [wifi, setWifi] = useState<boolean>(true);
-  const [bluetooth, setBluetooth] = useState<boolean>(true);
-  const [displayBrightness, setDisplayBrightness] = useState<number>(100);
+  const {
+    themeMode,
+    resolvedTheme,
+    displayBrightness,
+    toggleQuickTheme,
+    setDisplayBrightness,
+    navigateSettingsPage,
+    lockScreen,
+  } = useSettings();
+
+  const { openWindow } = useWindowManager();
 
   const controlCenterState: ControlCenterState = {
-    theme,
-    wifi,
-    bluetooth,
+    themeMode,
+    resolvedTheme,
     displayBrightness,
     soundVolume: Math.round(audioVolume * 100),
     isMuted: audioMuted,
   };
-
-  // Apply theme class to document element on mount & update
-  useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-    } else {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-    }
-    localStorage.setItem('portfolio-theme', theme);
-  }, [theme]);
 
   // Global keyboard shortcut for Keyboard Shortcuts modal (Cmd/Ctrl + /)
   useEffect(() => {
@@ -121,63 +105,38 @@ export const MenuBar: React.FC<MenuBarProps> = ({
       }
       if ((e.metaKey || e.ctrlKey) && e.key === '/') {
         e.preventDefault();
-        setActiveModal((prev) => (prev === 'shortcuts' ? null : 'shortcuts'));
+        setIsShortcutsOpen((prev) => !prev);
       }
     };
     window.addEventListener('keydown', handleGlobalShortcuts);
     return () => window.removeEventListener('keydown', handleGlobalShortcuts);
   }, []);
 
-  // Toggle Theme action
-  const handleToggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  // Toggle Wi-Fi
-  const handleToggleWifi = () => {
-    setWifi((prev) => !prev);
-  };
-
-  // Toggle Bluetooth
-  const handleToggleBluetooth = () => {
-    setBluetooth((prev) => !prev);
-  };
-
-  // Adjust display brightness
-  const handleBrightnessChange = (value: number) => {
-    setDisplayBrightness(value);
-    if (onBrightnessChange) {
-      onBrightnessChange(value);
-    }
-  };
-
-  // Adjust sound volume (wired directly to shared MusicContext)
   const handleVolumeChange = (value: number) => {
     const normalized = Math.max(0, Math.min(1, value / 100));
     setAudioVolume(normalized);
   };
 
-  // Toggle sound mute (wired directly to shared MusicContext)
-  const handleToggleMute = () => {
-    toggleAudioMute();
+  const handleOpenAboutSystem = () => {
+    navigateSettingsPage('about');
+    openWindow('settings');
   };
 
-  // Show Toast
-  const showToast = (title: string, message: string) => {
-    const newToast: ToastNotification = {
-      id: String(Date.now()),
-      title,
-      message,
-    };
-    setToast(newToast);
-
-    // Auto dismiss after 3s
-    setTimeout(() => {
-      setToast((current) => (current?.id === newToast.id ? null : current));
-    }, 3000);
+  const handleOpenSystemSettings = () => {
+    openWindow('settings');
   };
 
-  // Toggle Control Center (and close any open dropdowns)
+  const handleOpenAppearanceSettings = () => {
+    navigateSettingsPage('appearance');
+    openWindow('settings');
+  };
+
+  const handleLockScreen = () => {
+    setActiveMenu(null);
+    setIsControlCenterOpen(false);
+    lockScreen();
+  };
+
   const handleToggleControlCenter = () => {
     if (!isControlCenterOpen) {
       setActiveMenu(null);
@@ -185,7 +144,6 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     setIsControlCenterOpen((prev) => !prev);
   };
 
-  // Close Control Center when a left menu opens
   const handleSetActiveMenu = (menu: ActiveMenuId) => {
     if (menu !== null) {
       setIsControlCenterOpen(false);
@@ -197,53 +155,41 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     <>
       <header
         role="banner"
-        className={`fixed top-0 left-0 right-0 z-menubar flex h-[38px] items-center justify-between border-b border-white/[0.08] bg-[#0c0d14]/70 px-2 sm:px-3 shadow-sm backdrop-blur-xl transition-colors select-none ${className}`}
+        className={`macos-menubar-surface fixed top-0 left-0 right-0 z-menubar flex h-[38px] items-center justify-between border-b border-black/10 dark:border-white/[0.08] px-2.5 sm:px-3.5 shadow-sm backdrop-blur-xl transition-colors select-none ${className}`}
       >
-        {/* Left Section: Apple icon, Pranav brand, File, View, Window, Help */}
         <MenuBarLeft
           activeMenu={activeMenu}
           setActiveMenu={handleSetActiveMenu}
-          onOpenAbout={() => setActiveModal('about')}
-          onOpenShortcuts={() => setActiveModal('shortcuts')}
-          onShowToast={showToast}
+          onOpenAboutSystem={handleOpenAboutSystem}
+          onOpenSystemSettings={handleOpenSystemSettings}
+          onLockScreen={handleLockScreen}
         />
 
-        {/* Right Section: Wi-Fi, Battery, Control Center, Clock */}
         <MenuBarRight
           isControlCenterOpen={isControlCenterOpen}
           onToggleControlCenter={handleToggleControlCenter}
-          wifiEnabled={controlCenterState.wifi}
         />
       </header>
 
-      {/* Control Center Popover */}
       <ControlCenter
         isOpen={isControlCenterOpen}
         onClose={() => setIsControlCenterOpen(false)}
         state={controlCenterState}
         activeTrackTitle={currentTrack?.title}
         isMusicPlaying={isPlaying}
-        onToggleTheme={handleToggleTheme}
-        onToggleWifi={handleToggleWifi}
-        onToggleBluetooth={handleToggleBluetooth}
-        onBrightnessChange={handleBrightnessChange}
+        onToggleTheme={toggleQuickTheme}
+        onBrightnessChange={setDisplayBrightness}
         onVolumeChange={handleVolumeChange}
-        onToggleMute={handleToggleMute}
+        onToggleMute={toggleAudioMute}
+        onOpenAppearanceSettings={handleOpenAppearanceSettings}
+        onOpenSystemSettings={handleOpenSystemSettings}
       />
 
-      {/* About Modal */}
-      <AboutModal
-        isOpen={activeModal === 'about'}
-        onClose={() => setActiveModal(null)}
-      />
-
-      {/* Keyboard Shortcuts Modal */}
       <KeyboardShortcutsModal
-        isOpen={activeModal === 'shortcuts'}
-        onClose={() => setActiveModal(null)}
+        isOpen={isShortcutsOpen}
+        onClose={() => setIsShortcutsOpen(false)}
       />
 
-      {/* macOS Floating Toast Notification */}
       <AnimatePresence>
         {toast && (
           <motion.div
@@ -253,7 +199,10 @@ export const MenuBar: React.FC<MenuBarProps> = ({
             transition={{ duration: 0.2, ease: 'easeOut' }}
             className="fixed top-12 right-4 z-notification flex max-w-sm items-start gap-3 rounded-2xl border border-white/15 bg-[#181a28]/95 p-3.5 shadow-2xl backdrop-blur-3xl ring-1 ring-black/40 text-white"
           >
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600/80 text-white shadow-sm">
+            <div
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--system-accent-contrast)] shadow-sm"
+              style={{ backgroundColor: 'var(--system-accent)' }}
+            >
               <Bell className="h-3.5 w-3.5" />
             </div>
             <div className="flex flex-col text-left">

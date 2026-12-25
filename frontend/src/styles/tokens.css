@@ -8,6 +8,11 @@
      1. Color Palette & Accents
      ======================================================================== */
   --desktop-bg-fallback: #060919;
+  --system-accent: #007aff;
+  --system-accent-hover: #0062cc;
+  --system-accent-soft: rgba(0, 122, 255, 0.16);
+  --system-accent-contrast: #ffffff;
+  --system-selection-bg: rgba(0, 122, 255, 0.30);
   --color-accent-blue: #007aff;
   --color-accent-blue-hover: #0062cc;
   --color-accent-purple: #af52de;

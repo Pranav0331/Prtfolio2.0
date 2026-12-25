@@ -1,60 +1,98 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSettings } from '../../context/SettingsContext';
+import { FEATURED_WALLPAPERS, SOLID_WALLPAPERS } from '../../data/wallpapers';
 import type { DesktopBackgroundProps } from './desktop.types';
 
 export const DesktopBackground: React.FC<DesktopBackgroundProps> = ({
-  wallpaperUrl = '/wallpapers/macos-abstract-flow.svg',
-  fallbackWallpaperUrl = '/wallpapers/macos-abstract-flow.svg',
-  altText = 'macOS Abstract Blue & Purple Desktop Wallpaper',
   blur = false,
   dim = false,
   className = '',
 }) => {
-  const [currentSrc, setCurrentSrc] = useState<string>(wallpaperUrl);
-  const [hasError, setHasError] = useState<boolean>(false);
+  const {
+    wallpaperSelection,
+    showWallpaperOnDesktop,
+    customWallpaperUrl,
+    resolvedTheme,
+  } = useSettings();
 
-  // Graceful fallback if primary image URL fails
+  const [hasError, setHasError] = useState<boolean>(false);
+  const [useFallbackAsset, setUseFallbackAsset] = useState<boolean>(false);
+
+  const activeFeatured =
+    wallpaperSelection.kind === 'featured'
+      ? FEATURED_WALLPAPERS.find((w) => w.id === wallpaperSelection.id) ||
+        FEATURED_WALLPAPERS[0]
+      : null;
+
+  const activeSolid =
+    wallpaperSelection.kind === 'solid'
+      ? SOLID_WALLPAPERS.find((s) => s.id === wallpaperSelection.id) || SOLID_WALLPAPERS[0]
+      : null;
+
+  const activeSrc =
+    wallpaperSelection.kind === 'custom'
+      ? customWallpaperUrl || undefined
+      : activeFeatured
+        ? useFallbackAsset && activeFeatured.fallbackUrl
+          ? activeFeatured.fallbackUrl
+          : activeFeatured.fullUrl
+        : undefined;
+
+  useEffect(() => {
+    setHasError(false);
+    setUseFallbackAsset(false);
+  }, [wallpaperSelection, customWallpaperUrl]);
+
   const handleError = () => {
-    if (currentSrc !== fallbackWallpaperUrl) {
-      setCurrentSrc(fallbackWallpaperUrl);
+    if (activeFeatured && !useFallbackAsset && activeFeatured.fallbackUrl) {
+      setUseFallbackAsset(true);
     } else {
       setHasError(true);
     }
   };
 
+  const neutralBg = resolvedTheme === 'light' ? '#E4E7EE' : '#090C16';
+
   return (
     <div
       aria-hidden="true"
-      className={`absolute inset-0 z-wallpaper h-full w-full select-none overflow-hidden pointer-events-none transition-all duration-700 ease-out ${className}`}
-      style={{ backgroundColor: 'var(--desktop-bg-fallback)' }}
+      className={`absolute inset-0 z-wallpaper h-full w-full select-none overflow-hidden pointer-events-none transition-colors duration-500 ease-out ${className}`}
+      style={{
+        backgroundColor: !showWallpaperOnDesktop
+          ? neutralBg
+          : activeSolid
+            ? activeSolid.hex
+            : 'var(--desktop-bg-fallback)',
+      }}
     >
-      {/* 1. Underlying CSS Radial Mesh: Guarantees instant color rendering before image decode */}
-      <div
-        className="absolute inset-0 h-full w-full"
-        style={{
-          background: `
-            radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.25) 0%, transparent 55%),
-            radial-gradient(circle at 25% 75%, rgba(124, 58, 237, 0.28) 0%, transparent 60%),
-            linear-gradient(135deg, #050814 0%, #070f26 40%, #0d143b 75%, #14092d 100%)
-          `,
-        }}
-      />
+      {/* Underlying Gradient Mesh for Featured Wallpapers (instant paint before image decode) */}
+      {showWallpaperOnDesktop && activeFeatured && (
+        <div
+          className="absolute inset-0 h-full w-full transition-opacity duration-500"
+          style={{ background: activeFeatured.fallbackGradient }}
+        />
+      )}
 
-      {/* 2. High-Resolution Vector/WebP Wallpaper Layer */}
-      {!hasError && (
+      {/* Active Image Layer (Featured or Local Custom Photo) */}
+      {showWallpaperOnDesktop && activeSrc && !hasError && !activeSolid && (
         <img
-          src={currentSrc}
-          alt={altText}
+          src={activeSrc}
+          alt={
+            wallpaperSelection.kind === 'custom'
+              ? 'Custom desktop wallpaper'
+              : `${activeFeatured?.name || 'Desktop'} wallpaper`
+          }
           fetchPriority="high"
           onError={handleError}
-          className={`h-full w-full object-cover object-center transform-gpu transition-all duration-700 ease-out ${
+          className={`relative h-full w-full object-cover object-center transform-gpu transition-all duration-500 ease-out ${
             blur ? 'scale-105 blur-md' : 'scale-100 blur-none'
           }`}
         />
       )}
 
-      {/* 3. Subtle macOS Ambient Depth Overlay (Vignette & Contrast Layer for window legibility) */}
+      {/* Subtle Ambient Dim Layer (when brightness < 60% or dim requested) */}
       <div
-        className={`absolute inset-0 transition-opacity duration-500 pointer-events-none ${
+        className={`absolute inset-0 transition-opacity duration-300 pointer-events-none ${
           dim ? 'opacity-80 bg-black/40' : 'opacity-0'
         }`}
       />

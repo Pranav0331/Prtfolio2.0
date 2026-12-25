@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { ResolvedTheme, ThemeMode } from '../../types/settings.types';
 
 export interface DropdownItem {
   id: string;
@@ -11,18 +12,11 @@ export interface DropdownItem {
   danger?: boolean;
 }
 
-export interface MenuSection {
-  id: string;
-  label: string;
-  items: DropdownItem[];
-}
-
-export type ActiveMenuId = 'apple' | 'pranav' | 'file' | 'view' | 'window' | 'help' | null;
+export type ActiveMenuId = 'home' | null;
 
 export interface ControlCenterState {
-  theme: 'dark' | 'light';
-  wifi: boolean;
-  bluetooth: boolean;
+  themeMode: ThemeMode;
+  resolvedTheme: ResolvedTheme;
   displayBrightness: number;
   soundVolume: number;
   isMuted: boolean;
@@ -34,4 +28,3 @@ export interface ToastNotification {
   message: string;
   icon?: ReactNode;
 }
-

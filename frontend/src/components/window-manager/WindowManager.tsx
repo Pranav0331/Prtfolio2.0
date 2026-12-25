@@ -53,7 +53,9 @@ export const WindowManager: React.FC = () => {
                 ? `${activeCaseStudyProject.category} • Case Study`
                 : undefined
             }
-            themeVariant={activeCaseStudyProject ? 'editorial' : 'default'}
+            themeVariant={
+              activeCaseStudyProject ? 'editorial' : id === 'settings' ? 'system' : 'default'
+            }
             onFocus={() => focusWindow(id)}
             onClose={() => closeWindow(id)}
             onMinimize={() => minimizeWindow(id)}

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { Suspense, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { DesktopBackground } from './DesktopBackground';
 import { DesktopCanvas } from './DesktopCanvas';
@@ -10,11 +10,16 @@ import { MusicWidget } from '../../applications/Music';
 import { MusicProvider } from '../../hooks/useAudioPlayer';
 import { NotesProvider } from '../../context/NotesContext';
 import { WindowProvider } from '../../context/WindowContext';
+import { SettingsProvider, useSettings } from '../../context/SettingsContext';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import { WindowManager } from '../window-manager';
 import type { DesktopProps } from './desktop.types';
 import type { ToastNotification } from '../menubar/menubar.types';
 import type { AppId } from '../../types/window.types';
+
+const LockScreenOverlay = React.lazy(
+  () => import('../lock-screen/LockScreenOverlay')
+);
 
 const DesktopInner: React.FC<DesktopProps> = ({
   children,
@@ -25,7 +30,7 @@ const DesktopInner: React.FC<DesktopProps> = ({
   onDesktopClick,
   className = '',
 }) => {
-  const [brightness, setBrightness] = useState<number>(100);
+  const { displayBrightness, isLocked } = useSettings();
 
   const {
     activeAppIds,
@@ -63,8 +68,8 @@ const DesktopInner: React.FC<DesktopProps> = ({
     if (id === 'trash') {
       setToast({
         id: String(Date.now()),
-        title: "Trash",
-        message: "Trash is currently empty.",
+        title: 'Trash',
+        message: 'Trash is currently empty.',
       });
       return;
     }
@@ -94,19 +99,19 @@ const DesktopInner: React.FC<DesktopProps> = ({
       className={`relative h-[100dvh] w-full overflow-hidden bg-[var(--desktop-bg-fallback)] select-none ${className}`}
       onClick={onDesktopClick}
     >
-      {/* 1. Fixed macOS Top Menu Bar */}
-      <MenuBar onBrightnessChange={setBrightness} externalToast={toast} />
+      {/* 1. Fixed Simplified Top Menu Bar */}
+      <MenuBar externalToast={toast} />
 
-      {/* 2. Fixed macOS Desktop Wallpaper with Dynamic Brightness Control */}
+      {/* 2. Fixed Desktop Wallpaper with Dynamic Simulated Brightness */}
       <div
         className="absolute inset-0 h-full w-full transition-[filter] duration-300 pointer-events-none"
-        style={{ filter: `brightness(${brightness}%)` }}
+        style={{ filter: `brightness(${displayBrightness}%)` }}
       >
         <DesktopBackground
           wallpaperUrl={wallpaperUrl}
           fallbackWallpaperUrl={fallbackWallpaperUrl}
           blur={blurWallpaper}
-          dim={dimWallpaper || brightness < 60}
+          dim={dimWallpaper || displayBrightness < 60}
         />
       </div>
 
@@ -123,27 +128,36 @@ const DesktopInner: React.FC<DesktopProps> = ({
         {children}
       </DesktopCanvas>
 
-      {/* Step 10: Centralized Multi-Window Manager */}
+      {/* Centralized Multi-Window Manager */}
       <WindowManager />
 
-      {/* Step 09: Premium Interactive macOS Dock */}
+      {/* Interactive 9-Icon macOS Dock */}
       <Dock
         activeAppIds={dockActiveAppIds}
         onOpenApp={handleOpenApp}
       />
+
+      {/* Lazy-mounted Portfolio Lock Screen Overlay (never mounted until activated) */}
+      {isLocked && (
+        <Suspense fallback={null}>
+          <LockScreenOverlay />
+        </Suspense>
+      )}
     </motion.div>
   );
 };
 
 export const Desktop: React.FC<DesktopProps> = (props) => {
   return (
-    <WindowProvider>
-      <MusicProvider>
-        <NotesProvider>
-          <DesktopInner {...props} />
-        </NotesProvider>
-      </MusicProvider>
-    </WindowProvider>
+    <SettingsProvider>
+      <WindowProvider>
+        <MusicProvider>
+          <NotesProvider>
+            <DesktopInner {...props} />
+          </NotesProvider>
+        </MusicProvider>
+      </WindowProvider>
+    </SettingsProvider>
   );
 };
 
