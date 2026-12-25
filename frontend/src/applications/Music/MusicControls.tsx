@@ -42,8 +42,8 @@ export const MusicControls: React.FC<ExtendedMusicControlsProps> = ({
 }) => {
   const renderVolumeIcon = () => {
     if (isMuted || volume === 0) return <VolumeX className="h-4 w-4 text-slate-400" />;
-    if (volume < 0.5) return <Volume1 className="h-4 w-4 text-slate-300" />;
-    return <Volume2 className="h-4 w-4 text-slate-300" />;
+    if (volume < 0.5) return <Volume1 className="h-4 w-4 text-slate-600 dark:text-slate-300" />;
+    return <Volume2 className="h-4 w-4 text-slate-600 dark:text-slate-300" />;
   };
 
   return (
@@ -61,8 +61,8 @@ export const MusicControls: React.FC<ExtendedMusicControlsProps> = ({
             aria-label={isShuffled ? 'Disable shuffle' : 'Enable shuffle'}
             className={`relative p-1.5 rounded-lg transition-colors cursor-pointer ${
               isShuffled
-                ? 'text-blue-500 bg-blue-500/10'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                ? 'text-blue-600 dark:text-blue-500 bg-blue-500/10'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5'
             }`}
           >
             <Shuffle className="h-4 w-4" />
@@ -128,8 +128,8 @@ export const MusicControls: React.FC<ExtendedMusicControlsProps> = ({
             aria-label={`Repeat mode: ${repeatMode}`}
             className={`relative p-1.5 rounded-lg transition-colors cursor-pointer ${
               repeatMode !== 'off'
-                ? 'text-blue-500 bg-blue-500/10'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                ? 'text-blue-600 dark:text-blue-500 bg-blue-500/10'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5'
             }`}
           >
             {repeatMode === 'one' ? (
@@ -151,7 +151,7 @@ export const MusicControls: React.FC<ExtendedMusicControlsProps> = ({
             type="button"
             onClick={onToggleMute}
             aria-label={isMuted ? 'Unmute' : 'Mute'}
-            className="p-1 rounded-md text-slate-400 hover:text-slate-200 hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
           >
             {renderVolumeIcon()}
           </button>
@@ -163,7 +163,7 @@ export const MusicControls: React.FC<ExtendedMusicControlsProps> = ({
             value={isMuted ? 0 : volume}
             onChange={(e) => onVolumeChange(parseFloat(e.target.value))}
             aria-label="Volume slider"
-            className="w-18 sm:w-24 h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer accent-blue-500"
+            className="w-18 sm:w-24 h-1.5 bg-slate-300 dark:bg-white/20 rounded-lg appearance-none cursor-pointer accent-blue-500"
           />
         </div>
       )}

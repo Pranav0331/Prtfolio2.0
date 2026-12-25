@@ -21,23 +21,23 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
         y: -3,
         transition: { duration: 0.2, ease: 'easeOut' },
       }}
-      className={`group relative flex flex-col items-center justify-between w-full sm:w-[215px] h-[215px] rounded-[22px] border border-white/20 bg-gradient-to-b from-[#181a32]/85 via-[#121426]/90 to-[#0e1022]/95 p-3.5 shadow-2xl shadow-indigo-950/40 backdrop-blur-2xl ring-1 ring-white/10 select-none overflow-hidden ${className}`}
+      className={`group relative flex flex-col items-center justify-between w-full sm:w-[215px] h-[215px] rounded-[22px] border border-indigo-200/80 dark:border-white/20 bg-gradient-to-b from-indigo-50/95 via-white/95 to-violet-50/95 dark:from-[#181a32]/85 dark:via-[#121426]/90 dark:to-[#0e1022]/95 p-3.5 shadow-2xl shadow-indigo-950/20 dark:shadow-indigo-950/40 backdrop-blur-2xl ring-1 ring-black/[0.06] dark:ring-white/10 select-none overflow-hidden ${className}`}
       aria-label="AI Assistant Desktop Widget"
     >
       {/* Background ambient lighting */}
       <div
-        className="absolute -top-12 -left-12 h-28 w-28 rounded-full bg-blue-500/25 blur-2xl pointer-events-none"
+        className="absolute -top-12 -left-12 h-28 w-28 rounded-full bg-blue-500/15 dark:bg-blue-500/25 blur-2xl pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute -bottom-10 -right-10 h-28 w-28 rounded-full bg-purple-500/25 blur-2xl pointer-events-none"
+        className="absolute -bottom-10 -right-10 h-28 w-28 rounded-full bg-purple-500/15 dark:bg-purple-500/25 blur-2xl pointer-events-none"
         aria-hidden="true"
       />
 
       {/* Top Header Badge */}
       <div className="flex w-full items-center justify-between px-1">
-        <span className="flex items-center gap-1 rounded-full border border-cyan-500/30 bg-cyan-950/40 px-2 py-0.5 text-[9px] font-semibold text-cyan-300">
-          <Sparkles className="h-2.5 w-2.5 text-cyan-400" />
+        <span className="flex items-center gap-1 rounded-full border border-indigo-300/60 dark:border-cyan-500/30 bg-indigo-100/80 dark:bg-cyan-950/40 px-2 py-0.5 text-[9px] font-semibold text-indigo-700 dark:text-cyan-300">
+          <Sparkles className="h-2.5 w-2.5 text-indigo-600 dark:text-cyan-400" />
           <span>AI Lab</span>
         </span>
         <span className="relative flex h-2 w-2">
@@ -53,10 +53,10 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
 
       {/* Typography Content */}
       <div className="text-center w-full px-1">
-        <h3 className="text-xs font-bold text-white tracking-tight leading-tight">
+        <h3 className="text-xs font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
           Meet My AI Assistant
         </h3>
-        <p className="text-[10px] text-blue-200/80 leading-snug mt-0.5">
+        <p className="text-[10px] text-slate-600 dark:text-blue-200/80 leading-snug mt-0.5">
           Explore my developer journey with AI.
         </p>
       </div>

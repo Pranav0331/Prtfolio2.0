@@ -57,7 +57,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         onClick={() => onSelect(project)}
         onKeyDown={handleKeyDown}
         whileHover={{ x: 2 }}
-        className={`group flex w-full min-w-0 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-cyan-400/30 p-3.5 transition-all cursor-pointer select-none ${className}`}
+        className={`group flex w-full min-w-0 items-center justify-between gap-4 rounded-xl border border-black/[0.08] dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-slate-50 dark:hover:bg-white/[0.08] hover:border-blue-500/40 dark:hover:border-cyan-400/30 p-3.5 shadow-2xs dark:shadow-none transition-all cursor-pointer select-none ${className}`}
         aria-label={`View details for ${project.name}`}
       >
         <div className="flex items-center gap-3 min-w-0">
@@ -65,7 +65,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <div
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-tr ${
               project.fallbackGradient || 'from-blue-600 to-indigo-600'
-            } shadow-sm ring-1 ring-white/10 overflow-hidden`}
+            } shadow-sm ring-1 ring-black/10 dark:ring-white/10 overflow-hidden`}
           >
             {(project.thumbnailUrl || project.imageUrl) && !imageError ? (
               <img
@@ -84,14 +84,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {/* Project Details */}
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h4 className="text-xs sm:text-sm font-semibold text-white truncate group-hover:text-cyan-300 transition-colors">
+              <h4 className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-cyan-300 transition-colors">
                 {project.name}
               </h4>
-              <span className="shrink-0 text-[10px] font-medium text-slate-400 bg-white/[0.06] px-2 py-0.5 rounded-full border border-white/5">
+              <span className="shrink-0 text-[10px] font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-white/[0.06] px-2 py-0.5 rounded-full border border-slate-200/80 dark:border-white/5">
                 {project.category}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 truncate mt-0.5">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate mt-0.5">
               {project.description}
             </p>
           </div>
@@ -103,13 +103,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             {project.technologies.slice(0, 3).map((tech) => (
               <span
                 key={tech}
-                className="text-[10px] text-slate-300 bg-white/[0.05] border border-white/10 px-2 py-0.5 rounded-md"
+                className="text-[10px] text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10 px-2 py-0.5 rounded-md"
               >
                 {tech}
               </span>
             ))}
           </div>
-          <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-white group-hover:translate-x-1 transition-all" />
+          <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white group-hover:translate-x-1 transition-all" />
         </div>
       </motion.div>
     );
@@ -124,7 +124,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       onKeyDown={handleKeyDown}
       whileHover={{ y: -3 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className={`group flex h-full min-w-0 flex-col justify-between rounded-2xl border border-white/10 bg-slate-900/80 hover:bg-slate-900/95 hover:border-cyan-500/40 p-4 shadow-lg shadow-black/40 backdrop-blur-xl ring-1 ring-white/5 transition-all cursor-pointer select-none overflow-hidden ${className}`}
+      className={`group flex h-full min-w-0 flex-col justify-between rounded-2xl border border-black/[0.08] dark:border-white/10 bg-white dark:bg-slate-900/80 hover:bg-slate-50/90 dark:hover:bg-slate-900/95 hover:border-blue-500/40 dark:hover:border-cyan-500/40 p-4 shadow-md shadow-slate-900/[0.06] dark:shadow-lg dark:shadow-black/40 backdrop-blur-xl ring-1 ring-black/[0.03] dark:ring-white/5 transition-all cursor-pointer select-none overflow-hidden ${className}`}
       aria-label={`View details for ${project.name}`}
     >
       <div>
@@ -132,7 +132,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         <div
           className={`relative aspect-[16/9] max-h-44 w-full rounded-xl bg-gradient-to-tr ${
             project.fallbackGradient || 'from-blue-600 to-indigo-600'
-          } mb-3.5 shadow-inner ring-1 ring-white/10 overflow-hidden flex items-center justify-center`}
+          } mb-3.5 shadow-inner ring-1 ring-black/[0.08] dark:ring-white/10 overflow-hidden flex items-center justify-center`}
         >
           {(project.thumbnailUrl || project.imageUrl) && !imageError ? (
             <img
@@ -174,44 +174,44 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         {/* Category & Title */}
         <div className="space-y-1 mb-2">
-          <div className="text-[10px] font-semibold text-cyan-400 uppercase tracking-wider">
+          <div className="text-[10px] font-semibold text-blue-600 dark:text-cyan-400 uppercase tracking-wider">
             {project.category}
           </div>
-          <h4 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
+          <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-300 transition-colors line-clamp-1">
             {project.name}
           </h4>
-          <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">
+          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
             {project.description}
           </p>
         </div>
       </div>
 
       {/* Footer: Tech Stack & Actions */}
-      <div className="pt-2 border-t border-white/10 mt-2">
+      <div className="pt-2 border-t border-black/[0.07] dark:border-white/10 mt-2">
         <div className="flex flex-wrap items-center gap-1 mb-2.5">
           {project.technologies.slice(0, 3).map((tech) => (
             <span
               key={tech}
-              className="text-[10px] font-medium text-slate-300 bg-white/[0.06] border border-white/10 px-2 py-0.5 rounded-md"
+              className="text-[10px] font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 px-2 py-0.5 rounded-md"
             >
               {tech}
             </span>
           ))}
           {project.technologies.length > 3 && (
-            <span className="text-[9px] text-slate-400 font-medium px-1">
+            <span className="text-[9px] text-slate-500 dark:text-slate-400 font-medium px-1">
               +{project.technologies.length - 3}
             </span>
           )}
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-400 group-hover:text-cyan-300 font-medium transition-colors">
+        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-cyan-300 font-medium transition-colors">
           <span>View Details</span>
           <div className="flex items-center gap-1.5">
             {/* Live Demo Quick Indicator (only if URL exists) */}
             {project.links.liveDemo && (
               <span
                 title="Live Demo Available"
-                className="flex h-5 w-5 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400"
+                className="flex h-5 w-5 items-center justify-center rounded-md bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
               >
                 <ExternalLink className="h-3 w-3" />
               </span>

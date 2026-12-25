@@ -58,18 +58,18 @@ const ThumbnailItem: React.FC<ThumbnailItemProps> = ({
       onClick={() => onSelect(pageNumber)}
       className={`group flex flex-col items-center gap-1.5 p-2 rounded-xl transition-all cursor-pointer ${
         isActive
-          ? 'bg-blue-600/20 ring-2 ring-blue-500 shadow-md'
-          : 'hover:bg-white/[0.04]'
+          ? 'bg-blue-500/15 dark:bg-blue-600/20 ring-2 ring-blue-500 shadow-md'
+          : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.04]'
       }`}
     >
-      <div className="relative rounded border border-white/10 bg-white overflow-hidden shadow-sm transition-transform group-hover:scale-[1.02]">
+      <div className="relative rounded border border-black/10 dark:border-white/10 bg-white overflow-hidden shadow-sm transition-transform group-hover:scale-[1.02]">
         <canvas ref={canvasRef} className="block w-full h-auto max-w-[120px]" />
       </div>
       <span
         className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full ${
           isActive
             ? 'bg-blue-600 text-white'
-            : 'text-slate-400 group-hover:text-slate-200'
+            : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'
         }`}
       >
         Page {pageNumber}
@@ -88,11 +88,11 @@ export const ResumeSidebar: React.FC<ResumeSidebarProps> = ({
   if (!isOpen) return null;
 
   return (
-    <aside className="w-40 sm:w-48 shrink-0 border-r border-white/10 bg-slate-900/60 backdrop-blur-md flex flex-col h-full overflow-hidden select-none">
+    <aside className="w-40 sm:w-48 shrink-0 border-r border-black/[0.08] dark:border-white/10 bg-slate-100/85 dark:bg-slate-900/60 backdrop-blur-md flex flex-col h-full overflow-hidden select-none">
       {/* Header */}
-      <div className="px-3 py-2 border-b border-white/5 flex items-center justify-between text-[11px] text-slate-400 font-medium">
+      <div className="px-3 py-2 border-b border-black/[0.06] dark:border-white/5 flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 font-medium">
         <span>Thumbnails</span>
-        <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-white/5 text-slate-300">
+        <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-black/[0.06] dark:bg-white/5 text-slate-700 dark:text-slate-300">
           {numPages} {numPages === 1 ? 'Page' : 'Pages'}
         </span>
       </div>

@@ -33,7 +33,7 @@ export const SuggestedQuestions: React.FC<SuggestedQuestionsProps> = ({
 
   return (
     <div className={`space-y-1.5 ${className}`}>
-      <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-1">
+      <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-1">
         Suggested Inquiries
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -44,7 +44,7 @@ export const SuggestedQuestions: React.FC<SuggestedQuestionsProps> = ({
             whileHover={{ scale: 1.02, y: -1 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => onSelect(q.question)}
-            className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.06] hover:bg-white/[0.12] hover:border-cyan-400/40 px-2.5 py-1.5 text-left text-xs font-medium text-slate-200 transition-colors shadow-2xs cursor-pointer select-none"
+            className="flex items-center gap-1.5 rounded-xl border border-black/[0.08] dark:border-white/10 bg-white dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.12] hover:border-blue-500/40 dark:hover:border-cyan-400/40 px-2.5 py-1.5 text-left text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors shadow-2xs cursor-pointer select-none"
           >
             {getIcon(q.iconName)}
             <span>{q.shortLabel}</span>

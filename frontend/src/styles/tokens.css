@@ -4,10 +4,11 @@
  */
 
 :root {
+  color-scheme: light;
   /* ========================================================================
      1. Color Palette & Accents
      ======================================================================== */
-  --desktop-bg-fallback: #060919;
+  --desktop-bg-fallback: #e4e7ee;
   --system-accent: #007aff;
   --system-accent-hover: #0062cc;
   --system-accent-soft: rgba(0, 122, 255, 0.16);

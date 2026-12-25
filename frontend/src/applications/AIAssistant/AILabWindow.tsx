@@ -123,15 +123,15 @@ export const AILabWindow: React.FC<AILabWindowProps> = ({
 
   if (embedded) {
     return (
-      <div className={`flex flex-col h-full w-full bg-slate-950/40 text-white overflow-hidden ${className}`}>
-        <div className="flex items-center justify-between px-3 py-1.5 border-b border-white/10 bg-slate-900/40 text-xs">
-          <span className="text-[11px] text-slate-400">
+      <div className={`flex flex-col h-full w-full bg-slate-50/95 dark:bg-slate-950/40 text-slate-900 dark:text-white overflow-hidden ${className}`}>
+        <div className="flex items-center justify-between px-3 py-1.5 border-b border-black/[0.08] dark:border-white/10 bg-white/85 dark:bg-slate-900/40 text-xs">
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">
             {messages.length} message{messages.length === 1 ? '' : 's'}
           </span>
           <button
             type="button"
             onClick={handleReset}
-            className="text-[11px] text-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer"
+            className="text-[11px] text-blue-600 dark:text-cyan-400 hover:text-blue-500 dark:hover:text-cyan-300 transition-colors cursor-pointer"
           >
             Clear History
           </button>
@@ -165,7 +165,7 @@ export const AILabWindow: React.FC<AILabWindowProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className={`flex flex-col w-full max-w-[560px] h-[600px] max-h-[90vh] rounded-[24px] border border-white/20 bg-slate-950/90 text-white shadow-2xl shadow-black/80 backdrop-blur-3xl ring-1 ring-white/10 overflow-hidden ${className}`}
+            className={`flex flex-col w-full max-w-[560px] h-[600px] max-h-[90vh] rounded-[24px] border border-black/10 dark:border-white/20 bg-white/95 dark:bg-slate-950/90 text-slate-900 dark:text-white shadow-2xl shadow-slate-900/20 dark:shadow-black/80 backdrop-blur-3xl ring-1 ring-black/5 dark:ring-white/10 overflow-hidden ${className}`}
           >
             {/* 1. macOS Header */}
             <ChatHeader

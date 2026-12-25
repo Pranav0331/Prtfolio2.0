@@ -61,14 +61,16 @@ export const MusicPlayer: React.FC<MusicPlayerModalProps> = ({
   }, [isOpen, onClose]);
 
   const playerContent = (
-    <div className={`flex-1 h-full overflow-y-auto p-4 sm:p-6 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.15)_transparent] ${className}`}>
+    <div className={`flex-1 h-full overflow-y-auto p-4 sm:p-6 bg-slate-50/90 dark:bg-transparent text-slate-900 dark:text-white [scrollbar-width:thin] [scrollbar-color:rgba(15,23,42,0.18)_transparent] dark:[scrollbar-color:rgba(255,255,255,0.15)_transparent] ${className}`}>
       {/* Mobile Tab Switcher */}
-      <div className="flex sm:hidden items-center justify-center gap-2 mb-4 p-1 rounded-xl bg-white/5 border border-white/10">
+      <div className="flex sm:hidden items-center justify-center gap-2 mb-4 p-1 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-black/[0.08] dark:border-white/10">
         <button
           type="button"
           onClick={() => setActiveTab('now-playing')}
           className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-            activeTab === 'now-playing' ? 'bg-blue-600 text-white' : 'text-slate-400'
+            activeTab === 'now-playing'
+              ? 'bg-[var(--system-accent)] text-[var(--system-accent-contrast)]'
+              : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <Sliders className="h-3.5 w-3.5" />
@@ -78,7 +80,9 @@ export const MusicPlayer: React.FC<MusicPlayerModalProps> = ({
           type="button"
           onClick={() => setActiveTab('library')}
           className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-            activeTab === 'library' ? 'bg-blue-600 text-white' : 'text-slate-400'
+            activeTab === 'library'
+              ? 'bg-[var(--system-accent)] text-[var(--system-accent-contrast)]'
+              : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <ListMusic className="h-3.5 w-3.5" />
@@ -118,10 +122,10 @@ export const MusicPlayer: React.FC<MusicPlayerModalProps> = ({
           </motion.div>
 
           <div className="space-y-1 max-w-full px-2">
-            <h3 className="text-base sm:text-lg font-bold text-white tracking-tight truncate">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight truncate">
               {currentTrack?.title || 'No Track Selected'}
             </h3>
-            <p className="text-xs text-slate-400 truncate">
+            <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
               {currentTrack?.artist || 'Unknown Artist'} • {currentTrack?.album || 'Developer Waves'}
             </p>
           </div>
@@ -168,14 +172,14 @@ export const MusicPlayer: React.FC<MusicPlayerModalProps> = ({
             activeTab === 'now-playing' ? 'hidden sm:flex' : 'flex'
           }`}
         >
-          <div className="flex items-center justify-between pb-2 border-b border-white/10">
+          <div className="flex items-center justify-between pb-2 border-b border-black/[0.08] dark:border-white/10">
             <div className="flex items-center gap-2">
-              <ListMusic className="h-4 w-4 text-blue-400" />
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">
+              <ListMusic className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
                 Up Next
               </h4>
             </div>
-            <span className="text-[11px] text-slate-400 font-mono">
+            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
               {tracks.length} tracks
             </span>
           </div>

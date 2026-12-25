@@ -30,31 +30,31 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, embedde
       </div>
 
       <div>
-        <h3 className="text-xl font-bold tracking-tight text-white">Pranav Mathur</h3>
-        <p className="text-xs text-neutral-400 mt-0.5">macOS-Inspired Developer Portfolio</p>
-        <span className="inline-block mt-2 rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-blue-400 ring-1 ring-blue-500/20">
+        <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Pranav Mathur</h3>
+        <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">macOS-Inspired Developer Portfolio</p>
+        <span className="inline-block mt-2 rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-blue-600 dark:text-blue-400 ring-1 ring-blue-500/20">
           macOS Sonoma v2.0 • Window Manager
         </span>
       </div>
 
-      <div className="w-full space-y-2 rounded-xl bg-white/[0.04] p-3.5 text-xs text-left">
-        <div className="flex items-center justify-between text-neutral-300">
-          <span className="text-neutral-400 flex items-center gap-1.5">
-            <Code2 className="h-3.5 w-3.5 text-blue-400" /> Frontend:
+      <div className="w-full space-y-2 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] p-3.5 text-xs text-left">
+        <div className="flex items-center justify-between text-slate-700 dark:text-neutral-300">
+          <span className="text-slate-500 dark:text-neutral-400 flex items-center gap-1.5">
+            <Code2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" /> Frontend:
           </span>
-          <span className="font-medium text-neutral-200">React 19 + TypeScript</span>
+          <span className="font-medium text-slate-900 dark:text-neutral-200">React 19 + TypeScript</span>
         </div>
-        <div className="flex items-center justify-between text-neutral-300">
-          <span className="text-neutral-400 flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-purple-400" /> UI Engine:
+        <div className="flex items-center justify-between text-slate-700 dark:text-neutral-300">
+          <span className="text-slate-500 dark:text-neutral-400 flex items-center gap-1.5">
+            <Sparkles className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" /> UI Engine:
           </span>
-          <span className="font-medium text-neutral-200">Tailwind CSS v4 + Framer Motion</span>
+          <span className="font-medium text-slate-900 dark:text-neutral-200">Tailwind CSS v4 + Framer Motion</span>
         </div>
-        <div className="flex items-center justify-between text-neutral-300">
-          <span className="text-neutral-400 flex items-center gap-1.5">
-            <Cpu className="h-3.5 w-3.5 text-emerald-400" /> Window Manager:
+        <div className="flex items-center justify-between text-slate-700 dark:text-neutral-300">
+          <span className="text-slate-500 dark:text-neutral-400 flex items-center gap-1.5">
+            <Cpu className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> Window Manager:
           </span>
-          <span className="font-medium text-neutral-200">macOS Multi-Window Context</span>
+          <span className="font-medium text-slate-900 dark:text-neutral-200">macOS Multi-Window Context</span>
         </div>
       </div>
 
@@ -91,10 +91,10 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, embedde
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative z-10 w-full max-w-sm rounded-2xl border border-white/15 bg-[#181a28]/95 p-6 shadow-2xl backdrop-blur-3xl ring-1 ring-black/60 text-white"
+            className="relative z-10 w-full max-w-sm rounded-2xl border border-black/10 dark:border-white/15 bg-white/95 dark:bg-[#181a28]/95 p-6 shadow-2xl backdrop-blur-3xl ring-1 ring-black/5 dark:ring-black/60 text-slate-900 dark:text-white"
           >
             {/* Window Controls Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+            <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -108,7 +108,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, embedde
               <button
                 type="button"
                 onClick={onClose}
-                className="text-neutral-400 hover:text-white transition-colors"
+                className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -118,38 +118,38 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, embedde
             <div className="flex flex-col items-center text-center mt-5 space-y-4">
               <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 shadow-xl ring-2 ring-white/20">
                 <Laptop className="h-8 w-8 text-white" />
-                <div className="absolute -bottom-1 -right-1 rounded-full bg-purple-600 p-1 ring-2 ring-black">
+                <div className="absolute -bottom-1 -right-1 rounded-full bg-purple-600 p-1 ring-2 ring-white dark:ring-black">
                   <Sparkles className="h-3 w-3 text-white" />
                 </div>
               </div>
 
               <div>
-                <h3 className="text-xl font-bold tracking-tight text-white">Pranav Mathur</h3>
-                <p className="text-xs text-neutral-400 mt-0.5">macOS-Inspired Developer Portfolio</p>
-                <span className="inline-block mt-2 rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-blue-400 ring-1 ring-blue-500/20">
+                <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Pranav Mathur</h3>
+                <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">macOS-Inspired Developer Portfolio</p>
+                <span className="inline-block mt-2 rounded-full bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-blue-600 dark:text-blue-400 ring-1 ring-blue-500/20">
                   macOS Sonoma v2.0 • Portfolio OS
                 </span>
               </div>
 
               {/* Specs List */}
-              <div className="w-full space-y-2 rounded-xl bg-white/[0.04] p-3.5 text-xs text-left">
-                <div className="flex items-center justify-between text-neutral-300">
-                  <span className="text-neutral-400 flex items-center gap-1.5">
-                    <Code2 className="h-3.5 w-3.5 text-blue-400" /> Frontend:
+              <div className="w-full space-y-2 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] p-3.5 text-xs text-left">
+                <div className="flex items-center justify-between text-slate-700 dark:text-neutral-300">
+                  <span className="text-slate-500 dark:text-neutral-400 flex items-center gap-1.5">
+                    <Code2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" /> Frontend:
                   </span>
-                  <span className="font-medium text-neutral-200">React 19 + TypeScript</span>
+                  <span className="font-medium text-slate-900 dark:text-neutral-200">React 19 + TypeScript</span>
                 </div>
-                <div className="flex items-center justify-between text-neutral-300">
-                  <span className="text-neutral-400 flex items-center gap-1.5">
-                    <Sparkles className="h-3.5 w-3.5 text-purple-400" /> UI Engine:
+                <div className="flex items-center justify-between text-slate-700 dark:text-neutral-300">
+                  <span className="text-slate-500 dark:text-neutral-400 flex items-center gap-1.5">
+                    <Sparkles className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" /> UI Engine:
                   </span>
-                  <span className="font-medium text-neutral-200">Tailwind CSS v4 + Framer Motion</span>
+                  <span className="font-medium text-slate-900 dark:text-neutral-200">Tailwind CSS v4 + Framer Motion</span>
                 </div>
-                <div className="flex items-center justify-between text-neutral-300">
-                  <span className="text-neutral-400 flex items-center gap-1.5">
-                    <Cpu className="h-3.5 w-3.5 text-emerald-400" /> Backend API:
+                <div className="flex items-center justify-between text-slate-700 dark:text-neutral-300">
+                  <span className="text-slate-500 dark:text-neutral-400 flex items-center gap-1.5">
+                    <Cpu className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> Backend API:
                   </span>
-                  <span className="font-medium text-neutral-200">Node.js + Express (TypeScript)</span>
+                  <span className="font-medium text-slate-900 dark:text-neutral-200">Node.js + Express (TypeScript)</span>
                 </div>
               </div>
 

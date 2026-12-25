@@ -59,7 +59,7 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
   const zoomPercent = Math.round(scale * 100);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-white/10 bg-slate-900/80 backdrop-blur-md shrink-0 text-slate-200 select-none text-xs">
+    <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-black/[0.08] dark:border-white/10 bg-white/90 dark:bg-slate-900/80 backdrop-blur-md shrink-0 text-slate-700 dark:text-slate-200 select-none text-xs">
       {/* Left: Sidebar Toggle & File Metadata */}
       <div className="flex items-center gap-2">
         <button
@@ -67,7 +67,7 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
           onClick={onToggleSidebar}
           title={isSidebarOpen ? 'Hide Thumbnails' : 'Show Thumbnails'}
           disabled={disabled}
-          className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/5 transition-colors disabled:opacity-40 cursor-pointer"
+          className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-black/[0.06] dark:border-white/5 transition-colors disabled:opacity-40 cursor-pointer"
         >
           {isSidebarOpen ? (
             <PanelLeftClose className="h-3.5 w-3.5" />
@@ -77,11 +77,11 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
         </button>
 
         <div className="flex items-center gap-1.5 pl-1">
-          <FileText className="h-3.5 w-3.5 text-rose-400 shrink-0" />
-          <span className="font-semibold text-white truncate max-w-[140px] sm:max-w-[220px]">
+          <FileText className="h-3.5 w-3.5 text-rose-500 dark:text-rose-400 shrink-0" />
+          <span className="font-semibold text-slate-900 dark:text-white truncate max-w-[140px] sm:max-w-[220px]">
             {fileName}
           </span>
-          <span className="hidden sm:inline-block text-[10px] px-1.5 py-0.2 rounded bg-white/[0.06] text-slate-400 font-mono">
+          <span className="hidden sm:inline-block text-[10px] px-1.5 py-0.2 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 font-mono">
             PDF
           </span>
         </div>
@@ -90,44 +90,44 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
       {/* Middle: Page Navigation & Zoom Controls */}
       <div className="flex items-center gap-1 sm:gap-2">
         {/* Page Navigation */}
-        <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-white/[0.03] border border-white/5">
+        <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-slate-100/80 dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/5">
           <button
             type="button"
             onClick={() => onPageChange(currentPage - 1)}
             disabled={disabled || currentPage <= 1}
             title="Previous Page"
-            className="flex h-6 w-6 items-center justify-center rounded hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
+            className="flex h-6 w-6 items-center justify-center rounded hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
-          <span className="px-1 font-mono text-[11px] text-slate-300 whitespace-nowrap">
-            {currentPage} <span className="text-slate-500">/</span> {numPages || 1}
+          <span className="px-1 font-mono text-[11px] text-slate-700 dark:text-slate-300 whitespace-nowrap">
+            {currentPage} <span className="text-slate-400 dark:text-slate-500">/</span> {numPages || 1}
           </span>
           <button
             type="button"
             onClick={() => onPageChange(currentPage + 1)}
             disabled={disabled || currentPage >= numPages}
             title="Next Page"
-            className="flex h-6 w-6 items-center justify-center rounded hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
+            className="flex h-6 w-6 items-center justify-center rounded hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="h-4 w-[1px] bg-white/10 hidden sm:block" />
+        <div className="h-4 w-[1px] bg-black/10 dark:bg-white/10 hidden sm:block" />
 
         {/* Zoom Controls */}
-        <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-white/[0.03] border border-white/5">
+        <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-slate-100/80 dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/5">
           <button
             type="button"
             onClick={onZoomOut}
             disabled={disabled || scale <= 0.5}
             title="Zoom Out"
-            className="flex h-6 w-6 items-center justify-center rounded hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
+            className="flex h-6 w-6 items-center justify-center rounded hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
           >
             <ZoomOut className="h-3.5 w-3.5" />
           </button>
-          <span className="w-11 text-center font-mono text-[11px] text-slate-300">
+          <span className="w-11 text-center font-mono text-[11px] text-slate-700 dark:text-slate-300">
             {zoomPercent}%
           </span>
           <button
@@ -135,7 +135,7 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
             onClick={onZoomIn}
             disabled={disabled || scale >= 2.5}
             title="Zoom In"
-            className="flex h-6 w-6 items-center justify-center rounded hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
+            className="flex h-6 w-6 items-center justify-center rounded hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
           >
             <ZoomIn className="h-3.5 w-3.5" />
           </button>
@@ -148,7 +148,7 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
             onClick={onFitWidth}
             disabled={disabled}
             title="Fit to Width"
-            className="flex h-7 px-2 items-center gap-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/5 text-[11px] transition-colors cursor-pointer"
+            className="flex h-7 px-2 items-center gap-1 rounded-lg bg-slate-100/80 hover:bg-slate-200 dark:bg-white/[0.03] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-black/[0.06] dark:border-white/5 text-[11px] transition-colors cursor-pointer"
           >
             <Scan className="h-3 w-3" />
             <span>Fit Width</span>
@@ -158,7 +158,7 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
             onClick={onFitPage}
             disabled={disabled}
             title="Fit to Page"
-            className="flex h-7 px-2 items-center gap-1 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/5 text-[11px] transition-colors cursor-pointer"
+            className="flex h-7 px-2 items-center gap-1 rounded-lg bg-slate-100/80 hover:bg-slate-200 dark:bg-white/[0.03] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-black/[0.06] dark:border-white/5 text-[11px] transition-colors cursor-pointer"
           >
             <Maximize2 className="h-3 w-3" />
             <span>Fit Page</span>
@@ -175,8 +175,8 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
           disabled={disabled}
           className={`flex h-7 px-2 items-center gap-1 rounded-lg border transition-colors cursor-pointer ${
             isFullscreen
-              ? 'bg-blue-600/30 border-blue-500/40 text-blue-300'
-              : 'bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border-white/5'
+              ? 'bg-blue-500/15 dark:bg-blue-600/30 border-blue-500/40 text-blue-700 dark:text-blue-300'
+              : 'bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border-black/[0.06] dark:border-white/5'
           }`}
         >
           {isFullscreen ? (
@@ -196,9 +196,9 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
             rel="noopener noreferrer"
             title="Open Resume in New Tab"
             aria-label="Open Resume in New Tab"
-            className="flex h-7 px-2.5 items-center gap-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/5 transition-colors"
+            className="flex h-7 px-2.5 items-center gap-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-black/[0.06] dark:border-white/5 transition-colors"
           >
-            <ExternalLink className="h-3.5 w-3.5 text-slate-300" />
+            <ExternalLink className="h-3.5 w-3.5" />
             <span className="hidden md:inline text-[11px]">Open</span>
           </a>
         ) : (
@@ -207,9 +207,9 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
             disabled
             title="Open Resume in New Tab"
             aria-label="Open Resume in New Tab"
-            className="flex h-7 px-2.5 items-center gap-1.5 rounded-lg bg-white/[0.04] text-slate-300 border border-white/5 opacity-40 cursor-not-allowed"
+            className="flex h-7 px-2.5 items-center gap-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] text-slate-500 dark:text-slate-300 border border-black/[0.06] dark:border-white/5 opacity-40 cursor-not-allowed"
           >
-            <ExternalLink className="h-3.5 w-3.5 text-slate-300" />
+            <ExternalLink className="h-3.5 w-3.5" />
             <span className="hidden md:inline text-[11px]">Open</span>
           </button>
         )}
@@ -219,9 +219,9 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
           onClick={onPrint}
           disabled={disabled}
           title="Print Document"
-          className="flex h-7 px-2.5 items-center gap-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/5 transition-colors cursor-pointer disabled:opacity-40"
+          className="flex h-7 px-2.5 items-center gap-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-black/[0.06] dark:border-white/5 transition-colors cursor-pointer disabled:opacity-40"
         >
-          <Printer className="h-3.5 w-3.5 text-slate-300" />
+          <Printer className="h-3.5 w-3.5" />
           <span className="hidden sm:inline text-[11px]">Print</span>
         </button>
 

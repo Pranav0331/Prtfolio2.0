@@ -57,7 +57,7 @@ export const NotesWindow: React.FC<NotesWindowProps> = ({
 
   if (embedded) {
     return (
-      <div className={`flex flex-col h-full w-full bg-slate-950/40 text-white select-none ${className}`}>
+      <div className={`flex flex-col h-full w-full bg-slate-50/90 dark:bg-slate-950/40 text-slate-900 dark:text-white select-none ${className}`}>
         <NoteToolbar
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
@@ -83,17 +83,17 @@ export const NotesWindow: React.FC<NotesWindowProps> = ({
 
           <div className="flex-1 flex min-w-0 overflow-hidden">
             <div
-              className={`w-full sm:w-[320px] md:w-[360px] shrink-0 border-r border-white/10 flex flex-col bg-slate-900/30 ${
+              className={`w-full sm:w-[320px] md:w-[360px] shrink-0 border-r border-black/[0.08] dark:border-white/10 flex flex-col bg-white/80 dark:bg-slate-900/30 ${
                 mobileView === 'editor' ? 'hidden sm:flex' : 'flex'
               }`}
             >
-              <div className="px-3 py-2 border-b border-white/10 text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+              <div className="px-3 py-2 border-b border-black/[0.08] dark:border-white/10 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center justify-between">
                 <span>Notes ({filteredNotes.length})</span>
                 {activeFilter !== 'all' && (
                   <button
                     type="button"
                     onClick={() => setActiveFilter('all')}
-                    className="text-[10px] text-blue-400 hover:underline capitalize"
+                    className="text-[10px] text-blue-600 dark:text-blue-400 hover:underline capitalize"
                   >
                     Clear filter
                   </button>
@@ -112,7 +112,7 @@ export const NotesWindow: React.FC<NotesWindowProps> = ({
             </div>
 
             <div
-              className={`flex-1 min-w-0 flex flex-col bg-slate-900/50 ${
+              className={`flex-1 min-w-0 flex flex-col bg-slate-50/80 dark:bg-slate-900/50 ${
                 mobileView === 'list' ? 'hidden sm:flex' : 'flex'
               }`}
             >

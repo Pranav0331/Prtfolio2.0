@@ -48,17 +48,17 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative z-10 w-full max-w-sm rounded-2xl border border-white/15 bg-[#181a28]/95 p-5 shadow-2xl backdrop-blur-3xl ring-1 ring-black/60 text-white"
+            className="relative z-10 w-full max-w-sm rounded-2xl border border-black/10 dark:border-white/15 bg-white/95 dark:bg-[#181a28]/95 p-5 shadow-2xl backdrop-blur-3xl ring-1 ring-black/5 dark:ring-black/60 text-slate-900 dark:text-white"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+            <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
               <div className="flex items-center gap-2">
-                <Command className="h-4 w-4 text-blue-400" />
+                <Command className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                 <h4 className="text-sm font-semibold tracking-tight">Keyboard Shortcuts</h4>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="text-neutral-400 hover:text-white transition-colors"
+                className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -68,10 +68,10 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
               {SHORTCUTS.map((item) => (
                 <div
                   key={item.key}
-                  className="flex items-center justify-between rounded-lg bg-white/[0.03] px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded-lg bg-slate-100/80 dark:bg-white/[0.03] px-3 py-2 text-xs"
                 >
-                  <span className="text-neutral-300">{item.description}</span>
-                  <kbd className="rounded border border-white/15 bg-white/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-neutral-200 shadow-sm">
+                  <span className="text-slate-700 dark:text-neutral-300">{item.description}</span>
+                  <kbd className="rounded border border-slate-300 dark:border-white/15 bg-white dark:bg-white/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-800 dark:text-neutral-200 shadow-sm">
                     {item.key}
                   </kbd>
                 </div>

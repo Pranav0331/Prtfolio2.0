@@ -49,8 +49,8 @@ export const SkillsSidebar: React.FC<SkillsSidebarProps> = ({
   };
 
   return (
-    <aside className={`flex flex-col border-r border-white/10 bg-slate-900/40 p-3 select-none ${className}`}>
-      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2.5 mb-2">
+    <aside className={`flex flex-col border-r border-black/[0.08] dark:border-white/10 bg-slate-100/75 dark:bg-slate-900/40 p-3 select-none ${className}`}>
+      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2.5 mb-2">
         Categories
       </span>
 
@@ -64,8 +64,8 @@ export const SkillsSidebar: React.FC<SkillsSidebarProps> = ({
               onClick={() => onSelectCategory(cat.id)}
               className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 isSelected
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                  ? 'bg-[var(--system-accent)] text-[var(--system-accent-contrast)] shadow-sm'
+                  : 'text-slate-700 dark:text-slate-300 hover:bg-black/[0.05] dark:hover:bg-white/5 hover:text-slate-950 dark:hover:text-white'
               }`}
             >
               <div className="flex items-center gap-2 truncate">
@@ -74,7 +74,9 @@ export const SkillsSidebar: React.FC<SkillsSidebarProps> = ({
               </div>
               <span
                 className={`font-mono text-[10px] px-1.5 py-0.5 rounded-full ${
-                  isSelected ? 'bg-white/20 text-white' : 'bg-white/5 text-slate-400'
+                  isSelected
+                    ? 'bg-white/20 text-current'
+                    : 'bg-black/[0.06] dark:bg-white/5 text-slate-500 dark:text-slate-400'
                 }`}
               >
                 {cat.count}

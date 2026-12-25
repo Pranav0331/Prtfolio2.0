@@ -71,7 +71,7 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
 
   const appearanceLabel =
     state.themeMode === 'auto'
-      ? `Auto (${state.resolvedTheme === 'dark' ? 'Dark' : 'Light'})`
+      ? `Auto — currently ${state.resolvedTheme === 'dark' ? 'Dark' : 'Light'}`
       : state.themeMode === 'dark'
         ? 'Dark Mode'
         : 'Light Mode';

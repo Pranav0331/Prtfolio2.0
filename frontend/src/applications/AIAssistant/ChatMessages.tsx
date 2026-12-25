@@ -33,7 +33,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
       const parsedLine = parts.map((part, pIdx) => {
         if (part.startsWith('**') && part.endsWith('**')) {
           return (
-            <strong key={pIdx} className="font-semibold text-white">
+            <strong key={pIdx} className="font-semibold text-slate-900 dark:text-white">
               {part.slice(2, -2)}
             </strong>
           );
@@ -49,7 +49,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
         <p
           key={idx}
           className={`leading-relaxed ${
-            isBullet ? 'pl-2 text-slate-200' : 'text-slate-300'
+            isBullet ? 'pl-2 text-slate-800 dark:text-slate-200' : 'text-slate-700 dark:text-slate-300'
           }`}
         >
           {parsedLine}
@@ -63,7 +63,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
       role="log"
       aria-live="polite"
       aria-label="Chat messages"
-      className="flex-1 overflow-y-auto px-4 py-4 space-y-4 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.1)_transparent]"
+      className="flex-1 overflow-y-auto px-4 py-4 space-y-4 [scrollbar-width:thin] [scrollbar-color:rgba(15,23,42,0.18)_transparent] dark:[scrollbar-color:rgba(255,255,255,0.1)_transparent]"
     >
       <AnimatePresence initial={false}>
         {messages.map((msg) => {
@@ -82,7 +82,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl select-none ${
                   isUser
                     ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-cyan-950/80 border border-cyan-500/30 text-cyan-300 shadow-xs'
+                    : 'bg-blue-500/12 dark:bg-cyan-950/80 border border-blue-500/25 dark:border-cyan-500/30 text-blue-600 dark:text-cyan-300 shadow-xs'
                 }`}
               >
                 {isUser ? <User className="h-3.5 w-3.5" /> : <Bot className="h-4 w-4" />}
@@ -93,7 +93,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
                 className={`group relative max-w-[85%] sm:max-w-[78%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] shadow-sm ${
                   isUser
                     ? 'bg-blue-600 text-white rounded-tr-xs'
-                    : 'bg-slate-900/90 border border-white/10 text-slate-200 backdrop-blur-md rounded-tl-xs ring-1 ring-white/5'
+                    : 'bg-white dark:bg-slate-900/90 border border-black/[0.08] dark:border-white/10 text-slate-800 dark:text-slate-200 backdrop-blur-md rounded-tl-xs ring-1 ring-black/[0.03] dark:ring-white/5'
                 }`}
               >
                 <div className="space-y-1">
@@ -103,7 +103,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
                 {/* Timestamp */}
                 <div
                   className={`mt-1.5 text-[10px] select-none ${
-                    isUser ? 'text-blue-200/80 text-right' : 'text-slate-500 text-left'
+                    isUser ? 'text-blue-100/90 text-right' : 'text-slate-400 dark:text-slate-500 text-left'
                   }`}
                 >
                   {msg.timestamp}
@@ -121,14 +121,14 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
           animate={{ opacity: 1, y: 0 }}
           className="flex items-center gap-2.5"
         >
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-cyan-950/80 border border-cyan-500/30 text-cyan-300">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-blue-500/12 dark:bg-cyan-950/80 border border-blue-500/25 dark:border-cyan-500/30 text-blue-600 dark:text-cyan-300">
             <Bot className="h-4 w-4" />
           </div>
-          <div className="rounded-2xl rounded-tl-xs border border-white/10 bg-slate-900/90 px-4 py-2.5 text-xs text-slate-300">
+          <div className="rounded-2xl rounded-tl-xs border border-black/[0.08] dark:border-white/10 bg-white dark:bg-slate-900/90 px-4 py-2.5 text-xs text-slate-700 dark:text-slate-300">
             <div className="flex items-center gap-1.5 py-0.5">
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:-0.3s]" />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:-0.15s]" />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400" />
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-blue-500 dark:bg-cyan-400 [animation-delay:-0.3s]" />
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-blue-500 dark:bg-cyan-400 [animation-delay:-0.15s]" />
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-blue-500 dark:bg-cyan-400" />
             </div>
           </div>
         </motion.div>

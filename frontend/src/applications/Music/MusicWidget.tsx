@@ -39,15 +39,15 @@ export const MusicWidget: React.FC<MusicWidgetProps> = ({
   if (!currentTrack) {
     return (
       <div
-        className={`w-full sm:w-[320px] rounded-[22px] border border-white/70 bg-white/95 text-slate-800 shadow-2xl backdrop-blur-2xl p-4 select-none ${className}`}
+        className={`w-full sm:w-[320px] rounded-[22px] border border-white/70 dark:border-white/15 bg-white/95 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 shadow-2xl backdrop-blur-2xl p-4 select-none ${className}`}
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400">
             <Disc3 className="h-6 w-6" />
           </div>
           <div>
-            <h4 className="text-xs font-bold text-slate-800">Music Player</h4>
-            <p className="text-[11px] text-slate-500">No tracks available</p>
+            <h4 className="text-xs font-bold text-slate-800 dark:text-white">Music Player</h4>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">No tracks available</p>
           </div>
         </div>
       </div>

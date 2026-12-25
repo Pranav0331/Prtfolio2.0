@@ -29,9 +29,9 @@ export const NotesGrid: React.FC<NotesGridProps> = ({
 }) => {
   if (notes.length === 0) {
     return (
-      <div className={`flex flex-col items-center justify-center p-8 text-center text-slate-400 ${className}`}>
-        <FileX className="h-10 w-10 text-slate-500 mb-2 opacity-50" />
-        <p className="text-sm font-semibold text-slate-300">No matching notes found</p>
+      <div className={`flex flex-col items-center justify-center p-8 text-center text-slate-500 dark:text-slate-400 ${className}`}>
+        <FileX className="h-10 w-10 text-slate-400 dark:text-slate-500 mb-2 opacity-50" />
+        <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">No matching notes found</p>
         <p className="text-xs text-slate-500 mt-1">Try adjusting your search query or filter.</p>
       </div>
     );

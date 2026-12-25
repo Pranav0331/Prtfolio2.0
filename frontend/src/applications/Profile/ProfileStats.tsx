@@ -47,22 +47,22 @@ export const ProfileStats: React.FC<ProfileStatsProps> = ({ achievements }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
             whileHover={{ y: -2, transition: { duration: 0.15 } }}
-            className="group flex flex-col justify-between rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition-colors"
+            className="group flex flex-col justify-between rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.04] p-3 shadow-xs hover:border-slate-300 dark:hover:border-white/20 hover:bg-slate-50 dark:hover:bg-white/[0.07] transition-colors"
           >
             <div className="flex items-center justify-between gap-2 mb-2">
               {renderIcon(item.iconName)}
               {item.badge && (
-                <span className="text-[10px] font-semibold text-slate-500 bg-white border border-slate-200/80 px-2 py-0.5 rounded-full shadow-2xs">
+                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-300 bg-white dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 px-2 py-0.5 rounded-full shadow-2xs">
                   {item.badge}
                 </span>
               )}
             </div>
 
             <div>
-              <div className="text-[13px] sm:text-sm font-bold text-slate-900 tracking-tight leading-snug">
+              <div className="text-[13px] sm:text-sm font-bold text-slate-900 dark:text-white tracking-tight leading-snug">
                 {item.value}
               </div>
-              <div className="text-[11px] text-slate-500 font-medium mt-0.5 leading-snug">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 leading-snug">
                 {item.label}
               </div>
             </div>

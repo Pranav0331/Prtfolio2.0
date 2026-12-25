@@ -42,9 +42,9 @@ const INTERESTS = [
 export const InterestsSection: React.FC = () => {
   return (
     <section className="space-y-3.5 select-none">
-      <div className="flex items-center gap-2 pb-1 border-b border-white/10">
-        <Layers className="h-4 w-4 text-emerald-400" />
-        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-200">
+      <div className="flex items-center gap-2 pb-1 border-b border-black/10 dark:border-white/10">
+        <Layers className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
           Technical Interests
         </h2>
       </div>
@@ -55,7 +55,7 @@ export const InterestsSection: React.FC = () => {
           return (
             <div
               key={item.id}
-              className="p-4 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 space-y-2 transition-colors"
+              className="p-4 rounded-xl bg-white dark:bg-white/[0.03] hover:bg-slate-50 dark:hover:bg-white/[0.06] border border-black/[0.08] dark:border-white/10 shadow-2xs dark:shadow-none space-y-2 transition-colors"
             >
               <div className="flex items-center gap-2.5">
                 <div
@@ -63,11 +63,11 @@ export const InterestsSection: React.FC = () => {
                 >
                   <Icon className="h-4 w-4" />
                 </div>
-                <h3 className="text-xs font-bold text-white tracking-tight">
+                <h3 className="text-xs font-bold text-slate-900 dark:text-white tracking-tight">
                   {item.title}
                 </h3>
               </div>
-              <p className="text-[11px] text-slate-300 leading-relaxed">
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                 {item.description}
               </p>
             </div>

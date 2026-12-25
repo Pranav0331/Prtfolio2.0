@@ -24,7 +24,7 @@ export const ProfileWidget: React.FC<ProfileWidgetProps> = ({
         y: -3,
         transition: { duration: 0.2, ease: 'easeOut' },
       }}
-      className={`group relative w-full min-w-0 max-w-[590px] rounded-[22px] border border-white/70 bg-white/95 text-slate-800 shadow-2xl shadow-slate-950/30 backdrop-blur-2xl ring-1 ring-black/[0.08] transition-shadow duration-300 hover:shadow-indigo-950/35 overflow-hidden select-text ${className}`}
+      className={`group relative w-full min-w-0 max-w-[590px] rounded-[22px] border border-white/70 dark:border-white/15 bg-white/95 dark:bg-slate-900/92 text-slate-800 dark:text-slate-100 shadow-2xl shadow-slate-950/30 dark:shadow-black/60 backdrop-blur-2xl ring-1 ring-black/[0.08] dark:ring-white/10 transition-shadow duration-300 hover:shadow-indigo-950/35 overflow-hidden select-text ${className}`}
       aria-label={`${data.name} — Developer Profile`}
     >
       {/* 1. Header with Cover Banner, Avatar, Name, Designation & Education */}

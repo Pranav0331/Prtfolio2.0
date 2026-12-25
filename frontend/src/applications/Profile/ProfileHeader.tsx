@@ -81,7 +81,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           <motion.div
             whileHover={{ scale: 1.05 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-            className="relative h-20 w-20 sm:h-[84px] sm:w-[84px] shrink-0 rounded-full border-4 border-white bg-slate-100 shadow-md ring-1 ring-black/10 overflow-hidden"
+            className="relative h-20 w-20 sm:h-[84px] sm:w-[84px] shrink-0 rounded-full border-4 border-white dark:border-slate-900 bg-slate-100 dark:bg-slate-800 shadow-md ring-1 ring-black/10 dark:ring-white/15 overflow-hidden"
           >
             <ProfileAvatar
               src={avatar.src}
@@ -94,30 +94,30 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           </motion.div>
 
           {/* Quick Tag / Branch highlight on desktop */}
-          <div className="hidden sm:flex items-center gap-1 text-[11px] font-medium text-slate-500 bg-slate-100/90 border border-slate-200/80 px-2.5 py-1 rounded-full">
-            <Sparkles className="h-3 w-3 text-indigo-600 shrink-0" />
+          <div className="hidden sm:flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-300 bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 px-2.5 py-1 rounded-full">
+            <Sparkles className="h-3 w-3 text-indigo-600 dark:text-indigo-400 shrink-0" />
             <span>Developer & Tech Explorer</span>
           </div>
         </div>
 
         {/* 3. Name & Designation */}
         <div className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             {name}
           </h1>
-          <p className="text-sm font-semibold text-blue-600 sm:text-[15px]">
+          <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 sm:text-[15px]">
             {designation}
           </p>
         </div>
 
         {/* 4. Education & Academic Affiliation */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-slate-600">
-          <div className="flex items-center gap-1.5 font-medium text-slate-700">
-            <GraduationCap className="h-4 w-4 text-indigo-600 shrink-0" />
+        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+          <div className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-200">
+            <GraduationCap className="h-4 w-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
             <span>{education.institution}</span>
           </div>
-          <span className="hidden sm:inline text-slate-300">•</span>
-          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-600">
+          <span className="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
+          <span className="rounded-md bg-slate-100 dark:bg-white/[0.07] px-2 py-0.5 font-medium text-slate-600 dark:text-slate-300">
             {education.branch}
           </span>
         </div>

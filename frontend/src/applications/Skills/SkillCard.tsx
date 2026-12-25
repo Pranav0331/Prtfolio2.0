@@ -25,21 +25,21 @@ export const SkillCard: React.FC<SkillCardProps> = ({ skill, onSelect }) => {
     switch (status) {
       case 'Comfortable':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25">
             <CheckCircle className="h-2.5 w-2.5" />
             <span>Comfortable</span>
           </span>
         );
       case 'Working Knowledge':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold text-blue-400 bg-blue-500/10 border border-blue-500/25">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold text-blue-700 dark:text-blue-400 bg-blue-500/10 border border-blue-500/25">
             <Clock className="h-2.5 w-2.5" />
             <span>Working Knowledge</span>
           </span>
         );
       case 'Currently Learning':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/25">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/25">
             <Sparkles className="h-2.5 w-2.5" />
             <span>Currently Learning</span>
           </span>
@@ -101,14 +101,14 @@ export const SkillCard: React.FC<SkillCardProps> = ({ skill, onSelect }) => {
       whileHover={{ y: -2, scale: 1.01 }}
       whileTap={{ scale: 0.99 }}
       onClick={() => onSelect(skill)}
-      className="flex flex-col text-left p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-white/20 shadow-md hover:shadow-xl hover:shadow-black/40 transition-all select-none group cursor-pointer"
+      className="flex flex-col text-left p-4 rounded-2xl bg-white dark:bg-white/[0.03] hover:bg-slate-50/90 dark:hover:bg-white/[0.07] border border-black/[0.08] dark:border-white/10 hover:border-blue-500/35 dark:hover:border-white/20 shadow-sm shadow-slate-900/[0.04] dark:shadow-md hover:shadow-md dark:hover:shadow-xl dark:hover:shadow-black/40 transition-all select-none group cursor-pointer"
     >
       <div className="flex items-center justify-between w-full gap-2 mb-3">
         {/* Technology Icon Squircle */}
         <div
           className={`h-10 w-10 rounded-xl bg-gradient-to-tr ${
             skill.gradient || 'from-blue-600 to-indigo-600'
-          } flex items-center justify-center shadow-lg ring-1 ring-white/20 group-hover:scale-105 transition-transform`}
+          } flex items-center justify-center shadow-lg ring-1 ring-black/10 dark:ring-white/20 group-hover:scale-105 transition-transform`}
         >
           {renderIcon(skill.iconName)}
         </div>
@@ -118,31 +118,31 @@ export const SkillCard: React.FC<SkillCardProps> = ({ skill, onSelect }) => {
       </div>
 
       {/* Name and Category */}
-      <h3 className="text-sm font-bold text-white tracking-tight group-hover:text-cyan-300 transition-colors">
+      <h3 className="text-sm font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-blue-600 dark:group-hover:text-cyan-300 transition-colors">
         {skill.name}
       </h3>
-      <span className="text-[10px] text-slate-400 font-medium mb-2">
+      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mb-2">
         {skill.categoryLabel}
       </span>
 
       {/* Short Description */}
-      <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
+      <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
         {skill.description}
       </p>
 
       {/* Highlights / Tags */}
       {skill.highlights && skill.highlights.length > 0 && (
-        <div className="flex flex-wrap gap-1 mt-3 pt-2.5 border-t border-white/5 w-full">
+        <div className="flex flex-wrap gap-1 mt-3 pt-2.5 border-t border-black/[0.06] dark:border-white/5 w-full">
           {skill.highlights.slice(0, 2).map((h, i) => (
             <span
               key={i}
-              className="text-[9px] font-mono text-slate-400 bg-white/5 px-1.5 py-0.5 rounded"
+              className="text-[9px] font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-white/5 px-1.5 py-0.5 rounded"
             >
               {h}
             </span>
           ))}
           {skill.highlights.length > 2 && (
-            <span className="text-[9px] font-mono text-slate-400 px-1 py-0.5">
+            <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 px-1 py-0.5">
               +{skill.highlights.length - 2}
             </span>
           )}

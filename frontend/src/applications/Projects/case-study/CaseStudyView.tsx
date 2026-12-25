@@ -338,14 +338,14 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
           }}
           className="fixed inset-0 z-[110] flex items-center justify-center bg-black/85 p-4 sm:p-8 backdrop-blur-xs"
         >
-          <div className="relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-white/15 bg-[#181818] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-xs text-[#E5E5E5]">
+          <div className="relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-black/15 dark:border-white/15 bg-white dark:bg-[#181818] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 px-4 py-2.5 text-xs text-[#171717] dark:text-[#E5E5E5]">
               <span className="truncate font-medium">
                 {activeLightboxItem.caption || activeLightboxItem.alt}
               </span>
               <div className="flex items-center gap-2 shrink-0">
                 {lightbox.items.length > 1 && (
-                  <span className="font-mono text-[11px] text-[#A3A3A3]">
+                  <span className="font-mono text-[11px] text-[#525252] dark:text-[#A3A3A3]">
                     {lightbox.index + 1} / {lightbox.items.length}
                   </span>
                 )}
@@ -353,14 +353,14 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
                   type="button"
                   onClick={() => setLightbox(null)}
                   aria-label="Close expanded preview"
-                  className="rounded p-1 text-[#A3A3A3] hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                  className="rounded p-1 text-[#525252] dark:text-[#A3A3A3] hover:bg-black/5 dark:hover:bg-white/10 hover:text-[#171717] dark:hover:text-white transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            <div className="relative flex items-center justify-center bg-[#121212] p-2 sm:p-4 max-h-[82vh]">
+            <div className="relative flex items-center justify-center bg-[#F4F4F2] dark:bg-[#121212] p-2 sm:p-4 max-h-[82vh]">
               <img
                 src={activeLightboxItem.src}
                 alt={activeLightboxItem.alt}

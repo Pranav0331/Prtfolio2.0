@@ -222,11 +222,11 @@ export const ApplicationWindow: React.FC<ApplicationWindowProps> = ({
           : 'bg-[#F8F8F7] dark:bg-[#121212] rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-white/10 opacity-95 shadow-2xl shadow-black/15 dark:shadow-black/60'
       : themeVariant === 'system'
         ? isFocused
-          ? 'bg-[#F5F5F7] dark:bg-[#18181b] rounded-[20px] sm:rounded-[24px] border border-black/15 dark:border-white/15 ring-1 ring-black/5 dark:ring-white/15 shadow-2xl shadow-black/25 dark:shadow-black/90'
-          : 'bg-[#F5F5F7] dark:bg-[#18181b] rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-white/10 opacity-95 shadow-2xl shadow-black/15 dark:shadow-black/60'
+          ? 'bg-[#F5F5F7] dark:bg-[#18181b] rounded-[20px] sm:rounded-[24px] border border-black/15 dark:border-white/15 ring-1 ring-black/5 dark:ring-white/15 shadow-2xl shadow-black/25 dark:shadow-black/90 text-slate-900 dark:text-white'
+          : 'bg-[#F5F5F7] dark:bg-[#18181b] rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-white/10 opacity-95 shadow-2xl shadow-black/15 dark:shadow-black/60 text-slate-900 dark:text-white'
         : isFocused
-          ? 'bg-slate-950/90 dark:bg-black/90 rounded-[20px] sm:rounded-[24px] border border-white/25 ring-1 ring-white/20 shadow-2xl shadow-black/90 backdrop-blur-3xl'
-          : 'bg-slate-950/80 dark:bg-black/80 rounded-[20px] sm:rounded-[24px] border border-white/10 opacity-95 ring-1 ring-transparent shadow-2xl shadow-black/60 backdrop-blur-3xl';
+          ? 'bg-white/94 dark:bg-slate-950/90 rounded-[20px] sm:rounded-[24px] border border-black/12 dark:border-white/25 ring-1 ring-black/5 dark:ring-white/20 shadow-2xl shadow-slate-900/20 dark:shadow-black/90 backdrop-blur-3xl text-slate-900 dark:text-white'
+          : 'bg-white/86 dark:bg-slate-950/80 rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-white/10 opacity-95 ring-1 ring-transparent shadow-2xl shadow-slate-900/12 dark:shadow-black/60 backdrop-blur-3xl text-slate-900 dark:text-white';
 
   const resolvedTitle = titleOverride || registration.title;
   const resolvedSubtitle = subtitleOverride ?? registration.subtitle;

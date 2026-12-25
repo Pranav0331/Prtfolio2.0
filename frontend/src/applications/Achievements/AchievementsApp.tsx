@@ -63,26 +63,26 @@ export const AchievementsApp: React.FC<AchievementsAppProps> = ({ className = ''
 
   return (
     <div
-      className={`flex flex-col h-full w-full bg-slate-950/40 text-slate-100 select-none overflow-hidden ${className}`}
+      className={`flex flex-col h-full w-full bg-slate-50/90 dark:bg-slate-950/40 text-slate-900 dark:text-slate-100 select-none overflow-hidden ${className}`}
     >
       {/* Top Header */}
-      <header className="border-b border-white/10 bg-slate-900/60 p-5 md:p-6 backdrop-blur-md shrink-0 space-y-4">
+      <header className="border-b border-black/[0.08] dark:border-white/10 bg-white/85 dark:bg-slate-900/60 p-5 md:p-6 backdrop-blur-md shrink-0 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-500 to-yellow-600 text-white shadow-lg ring-1 ring-white/20">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-500 to-yellow-600 text-white shadow-lg ring-1 ring-black/10 dark:ring-white/20">
               <Award className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg md:text-xl font-bold tracking-tight text-white">
+                <h1 className="text-lg md:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                   Achievements & Recognition
                 </h1>
-                <span className="flex items-center gap-1 text-[10px] font-semibold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full ring-1 ring-amber-500/20">
+                <span className="flex items-center gap-1 text-[10px] font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/12 dark:bg-amber-500/10 px-2 py-0.5 rounded-full ring-1 ring-amber-500/25">
                   <ShieldCheck className="h-3 w-3" />
                   Verified
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                 Hackathon awards, competitive programming milestones, and technical recognitions.
               </p>
             </div>
@@ -90,18 +90,18 @@ export const AchievementsApp: React.FC<AchievementsAppProps> = ({ className = ''
 
           {/* Quick Metrics Badges */}
           <div className="flex items-center gap-2">
-            <div className="px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs flex items-center gap-2">
-              <Trophy className="h-3.5 w-3.5 text-amber-400" />
+            <div className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 text-xs flex items-center gap-2">
+              <Trophy className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
               <div>
-                <span className="text-slate-400 text-[10px] block">Total</span>
-                <span className="font-bold text-white font-mono">{ACHIEVEMENTS_DATA.length} Honors</span>
+                <span className="text-slate-500 dark:text-slate-400 text-[10px] block">Total</span>
+                <span className="font-bold text-slate-900 dark:text-white font-mono">{ACHIEVEMENTS_DATA.length} Honors</span>
               </div>
             </div>
-            <div className="px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs flex items-center gap-2">
-              <Star className="h-3.5 w-3.5 text-rose-400" />
+            <div className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 text-xs flex items-center gap-2">
+              <Star className="h-3.5 w-3.5 text-rose-500 dark:text-rose-400" />
               <div>
-                <span className="text-slate-400 text-[10px] block">Rating</span>
-                <span className="font-bold text-cyan-400 font-mono">3★ CodeChef</span>
+                <span className="text-slate-500 dark:text-slate-400 text-[10px] block">Rating</span>
+                <span className="font-bold text-blue-600 dark:text-cyan-400 font-mono">3★ CodeChef</span>
               </div>
             </div>
           </div>

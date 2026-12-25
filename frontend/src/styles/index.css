@@ -15,11 +15,20 @@
     padding: 0;
     overflow: hidden;
     background-color: var(--desktop-bg-fallback);
-    color: #ffffff;
+    color: #0f172a;
     font-family: var(--font-system);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     touch-action: manipulation;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --desktop-bg-fallback: #060919;
+  }
+
+  .dark, .dark body, .dark #root {
+    color: #f8fafc;
   }
 
   /* Prevent text selection across desktop wallpaper and UI chrome by default */

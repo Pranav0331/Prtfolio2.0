@@ -67,7 +67,7 @@ export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
   if (embedded) {
     return (
       <div
-        className={`flex flex-col h-full w-full min-w-0 bg-slate-950/40 text-white select-none ${className}`}
+        className={`flex flex-col h-full w-full min-w-0 bg-slate-50/90 dark:bg-slate-950/40 text-slate-900 dark:text-white select-none ${className}`}
       >
         <ProjectToolbar
           searchQuery={searchQuery}
@@ -81,7 +81,7 @@ export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
           onBack={() => setSearchQuery('')}
         />
 
-        <div className="flex-1 min-h-0 min-w-0 flex flex-col bg-slate-900/40 overflow-hidden">
+        <div className="flex-1 min-h-0 min-w-0 flex flex-col bg-slate-100/70 dark:bg-slate-900/40 overflow-hidden">
           <ProjectGallery
             projects={filteredProjects}
             viewMode={viewMode}
@@ -111,10 +111,10 @@ export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className={`flex flex-col w-full max-w-[920px] h-[640px] max-h-[90vh] rounded-[24px] border border-white/20 bg-slate-950/90 text-white shadow-2xl shadow-black/85 backdrop-blur-3xl ring-1 ring-white/10 overflow-hidden ${className}`}
+            className={`flex flex-col w-full max-w-[920px] h-[640px] max-h-[90vh] rounded-[24px] border border-black/10 dark:border-white/20 bg-white/95 dark:bg-slate-950/90 text-slate-900 dark:text-white shadow-2xl shadow-slate-900/20 dark:shadow-black/85 backdrop-blur-3xl ring-1 ring-black/5 dark:ring-white/10 overflow-hidden ${className}`}
           >
             {/* Window Chrome Title Bar */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-slate-950/70 px-4 py-3 select-none">
+            <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 bg-slate-100/90 dark:bg-slate-950/70 px-4 py-3 select-none">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -129,10 +129,10 @@ export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-600/30 text-cyan-400 ring-1 ring-cyan-500/30">
+                <div className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-600/15 dark:bg-blue-600/30 text-blue-600 dark:text-cyan-400 ring-1 ring-blue-500/30 dark:ring-cyan-500/30">
                   <FolderGit2 className="h-3.5 w-3.5" />
                 </div>
-                <span className="text-xs font-semibold text-white tracking-tight">
+                <span className="text-xs font-semibold text-slate-900 dark:text-white tracking-tight">
                   Projects — Finder
                 </span>
               </div>
@@ -141,7 +141,7 @@ export const ProjectsExplorer: React.FC<ProjectsExplorerProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="rounded-lg p-1 text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="rounded-lg p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
