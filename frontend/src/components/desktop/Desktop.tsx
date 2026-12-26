@@ -6,7 +6,6 @@ import { MenuBar } from '../menubar';
 import { Dock, type DockItemId } from '../dock';
 import { ProfileWidget } from '../../applications/Profile';
 import { AIAssistantWidget } from '../../applications/AIAssistant';
-import { NotesProvider } from '../../context/NotesContext';
 import { WindowProvider } from '../../context/WindowContext';
 import { SettingsProvider, useSettings } from '../../context/SettingsContext';
 import { useWindowManager } from '../../hooks/useWindowManager';
@@ -36,11 +35,12 @@ const DesktopInner: React.FC<DesktopProps> = ({
     toggleWindow,
   } = useWindowManager();
 
-  // Clean up legacy music storage keys if present from earlier sessions
+  // Clean up legacy music and sticky notes storage keys if present from earlier sessions
   useEffect(() => {
     try {
       localStorage.removeItem('portfolio_music_volume');
       localStorage.removeItem('portfolio_music_muted');
+      localStorage.removeItem('pranav_portfolio_notes_v1');
     } catch {
       // Ignore storage access errors
     }
@@ -136,7 +136,7 @@ const DesktopInner: React.FC<DesktopProps> = ({
       {/* Centralized Multi-Window Manager */}
       <WindowManager />
 
-      {/* Interactive 8-Icon macOS Dock */}
+      {/* Interactive 7-Icon macOS Dock */}
       <Dock
         activeAppIds={dockActiveAppIds}
         onOpenApp={handleOpenApp}
@@ -156,9 +156,7 @@ export const Desktop: React.FC<DesktopProps> = (props) => {
   return (
     <SettingsProvider>
       <WindowProvider>
-        <NotesProvider>
-          <DesktopInner {...props} />
-        </NotesProvider>
+        <DesktopInner {...props} />
       </WindowProvider>
     </SettingsProvider>
   );

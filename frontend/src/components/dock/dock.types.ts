@@ -6,7 +6,6 @@ export type DockItemId =
   | 'projects'
   | 'terminal'
   | 'aiLab'
-  | 'notes'
   | 'skills'
   | 'experience'
   | 'achievements'

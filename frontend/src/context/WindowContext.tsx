@@ -35,7 +35,6 @@ const DEFAULT_WINDOW_CONFIGS: Record<
   skills: { defaultWidth: 860, defaultHeight: 600, defaultX: 420, defaultY: 85 },
   projects: { defaultWidth: 880, defaultHeight: 620, defaultX: 180, defaultY: 60 },
   aiLab: { defaultWidth: 580, defaultHeight: 620, defaultX: 240, defaultY: 70 },
-  notes: { defaultWidth: 840, defaultHeight: 580, defaultX: 220, defaultY: 90 },
   terminal: { defaultWidth: 640, defaultHeight: 460, defaultX: 260, defaultY: 100 },
   finder: { defaultWidth: 840, defaultHeight: 600, defaultX: 200, defaultY: 60 },
   profile: { defaultWidth: 680, defaultHeight: 600, defaultX: 200, defaultY: 65 },
@@ -72,7 +71,6 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
       if (params.get('contact') === 'true' || params.get('app') === 'contact') initialOpenApps.push('contact');
       if (params.get('projects') === 'true' || params.get('project')) initialOpenApps.push('projects');
       if (params.get('aiLab')) initialOpenApps.push('aiLab');
-      if (params.get('notes') === 'true') initialOpenApps.push('notes');
       if (params.get('terminal') === 'true') initialOpenApps.push('terminal');
       if (params.get('finder') === 'true') initialOpenApps.push('about');
       if (params.get('settings') === 'true' || params.get('app') === 'settings') initialOpenApps.push('settings');
@@ -165,7 +163,6 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       if (params.get('contact') === 'true' || params.get('app') === 'contact') return 'contact';
       if (params.get('projects') === 'true' || params.get('project')) return 'projects';
       if (params.get('aiLab')) return 'aiLab';
-      if (params.get('notes') === 'true') return 'notes';
       if (params.get('terminal') === 'true') return 'terminal';
       if (params.get('finder') === 'true') return 'about';
       if (params.get('settings') === 'true' || params.get('app') === 'settings') return 'settings';

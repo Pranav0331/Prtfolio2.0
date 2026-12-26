@@ -6,7 +6,6 @@ import {
   FolderGit2,
   Terminal as TerminalIcon,
   Bot,
-  StickyNote as NotesIcon,
   Cpu,
   Briefcase,
   FileText,
@@ -34,7 +33,6 @@ const ExperienceApp = React.lazy(
 import { PROJECTS_DATA } from '../../data/projects';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import { AILabWindow } from '../../applications/AIAssistant/AILabWindow';
-import { NotesWindow } from '../../applications/Notes/NotesWindow';
 import { TerminalModal } from '../dock/TerminalModal';
 import { AboutApp } from '../../applications/About';
 import { SkillsApp } from '../../applications/Skills';
@@ -96,12 +94,7 @@ const AILabContent: React.FC<WindowContentProps> = ({ onClose }) => {
   return <AILabWindow isOpen={true} onClose={onClose} embedded={true} />;
 };
 
-// 3. Notes App Content
-const NotesContent: React.FC<WindowContentProps> = ({ onClose }) => {
-  return <NotesWindow isOpen={true} onClose={onClose} embedded={true} />;
-};
-
-// 5. Terminal App Content
+// 3. Terminal App Content
 const TerminalContent: React.FC<WindowContentProps> = ({ onClose }) => {
   return <TerminalModal isOpen={true} onClose={onClose} embedded={true} />;
 };
@@ -327,19 +320,6 @@ export const APP_REGISTRY: Record<AppId, AppRegistration> = {
     minHeight: 420,
     resizable: true,
     content: AILabContent,
-  },
-  notes: {
-    id: 'notes',
-    title: 'Sticky Notes',
-    subtitle: 'Notes & Ideas',
-    icon: NotesIcon,
-    iconBgColor: 'bg-amber-500/20 text-amber-400 ring-amber-500/30',
-    defaultWidth: 860,
-    defaultHeight: 580,
-    minWidth: 580,
-    minHeight: 420,
-    resizable: true,
-    content: NotesContent,
   },
   skills: {
     id: 'skills',
