@@ -6,7 +6,6 @@ import {
   FolderGit2,
   Terminal,
   Bot,
-  Music,
   StickyNote,
   Cpu,
   Briefcase,
@@ -57,8 +56,6 @@ export const DockItem: React.FC<DockItemProps> = ({
         return <Terminal className={iconClass} />;
       case 'Bot':
         return <Bot className={iconClass} />;
-      case 'Music':
-        return <Music className={iconClass} />;
       case 'StickyNote':
         return <StickyNote className={iconClass} />;
       case 'Cpu':

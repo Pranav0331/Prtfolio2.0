@@ -7,7 +7,6 @@ export type AppId =
   | 'projects'
   | 'terminal'
   | 'aiLab'
-  | 'music'
   | 'notes'
   | 'skills'
   | 'experience'

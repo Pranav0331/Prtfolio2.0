@@ -35,7 +35,6 @@ const DEFAULT_WINDOW_CONFIGS: Record<
   skills: { defaultWidth: 860, defaultHeight: 600, defaultX: 420, defaultY: 85 },
   projects: { defaultWidth: 880, defaultHeight: 620, defaultX: 180, defaultY: 60 },
   aiLab: { defaultWidth: 580, defaultHeight: 620, defaultX: 240, defaultY: 70 },
-  music: { defaultWidth: 800, defaultHeight: 580, defaultX: 280, defaultY: 80 },
   notes: { defaultWidth: 840, defaultHeight: 580, defaultX: 220, defaultY: 90 },
   terminal: { defaultWidth: 640, defaultHeight: 460, defaultX: 260, defaultY: 100 },
   finder: { defaultWidth: 840, defaultHeight: 600, defaultX: 200, defaultY: 60 },
@@ -60,7 +59,10 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
     const params = new URLSearchParams(window.location.search);
     const multiParam = params.get('openWindows');
     if (multiParam) {
-      initialOpenApps = multiParam.split(',').map((s) => s.trim()) as AppId[];
+      initialOpenApps = multiParam
+        .split(',')
+        .map((s) => s.trim())
+        .filter((id): id is AppId => id in DEFAULT_WINDOW_CONFIGS);
     } else {
       if (params.get('about') === 'true' || params.get('app') === 'about') initialOpenApps.push('about');
       if (params.get('skills') === 'true' || params.get('app') === 'skills') initialOpenApps.push('skills');
@@ -79,7 +81,7 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
     const reqProject = params.get('project');
     const maxParam =
       params.get('maximized') || (isValidProjectId(reqProject) ? 'projects' : null);
-    if (maxParam) {
+    if (maxParam && maxParam in DEFAULT_WINDOW_CONFIGS) {
       initialMaximizedApp = maxParam as AppId;
       if (!initialOpenApps.includes(initialMaximizedApp)) {
         initialOpenApps.push(initialMaximizedApp);
@@ -87,7 +89,7 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
     }
 
     const minParam = params.get('minimized');
-    if (minParam) {
+    if (minParam && minParam in DEFAULT_WINDOW_CONFIGS) {
       initialMinimizedApp = minParam as AppId;
       if (!initialOpenApps.includes(initialMinimizedApp)) {
         initialOpenApps.push(initialMinimizedApp);
@@ -131,15 +133,19 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const customActive = params.get('activeWindow');
-      if (customActive) return customActive as AppId;
+      if (customActive && customActive in DEFAULT_WINDOW_CONFIGS) return customActive as AppId;
 
       const multiParam = params.get('openWindows');
       if (multiParam) {
-        const list = multiParam.split(',').map((s) => s.trim()) as AppId[];
+        const list = multiParam
+          .split(',')
+          .map((s) => s.trim())
+          .filter((id): id is AppId => id in DEFAULT_WINDOW_CONFIGS);
         return list[list.length - 1] ?? null;
       }
 
-      if (params.get('maximized')) return params.get('maximized') as AppId;
+      const maxParam = params.get('maximized');
+      if (maxParam && maxParam in DEFAULT_WINDOW_CONFIGS) return maxParam as AppId;
       if (params.get('about') === 'true' || params.get('app') === 'about') return 'about';
       if (params.get('skills') === 'true' || params.get('app') === 'skills') return 'skills';
       if (params.get('experience') === 'true' || params.get('app') === 'experience') return 'experience';

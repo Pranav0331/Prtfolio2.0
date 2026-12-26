@@ -4,11 +4,8 @@ import {
   Sun,
   Moon,
   Monitor,
-  Volume2,
-  VolumeX,
   Settings,
   ChevronRight,
-  Music2,
 } from 'lucide-react';
 import type { ControlCenterState } from './menubar.types';
 
@@ -16,12 +13,8 @@ interface ControlCenterProps {
   isOpen: boolean;
   onClose: () => void;
   state: ControlCenterState;
-  activeTrackTitle?: string;
-  isMusicPlaying?: boolean;
   onToggleTheme: () => void;
   onBrightnessChange: (value: number) => void;
-  onVolumeChange: (value: number) => void;
-  onToggleMute: () => void;
   onOpenAppearanceSettings: () => void;
   onOpenSystemSettings: () => void;
 }
@@ -30,12 +23,8 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
   isOpen,
   onClose,
   state,
-  activeTrackTitle,
-  isMusicPlaying,
   onToggleTheme,
   onBrightnessChange,
-  onVolumeChange,
-  onToggleMute,
   onOpenAppearanceSettings,
   onOpenSystemSettings,
 }) => {
@@ -152,55 +141,6 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
               style={{ accentColor: 'var(--system-accent)' }}
               className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-black/15 dark:bg-white/20 focus:outline-none"
             />
-          </div>
-
-          {/* Music Sound Volume Slider */}
-          <div className="rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-black/[0.03] dark:bg-white/[0.05] p-2.5 space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] font-medium text-slate-700 dark:text-neutral-300">
-              <button
-                type="button"
-                onClick={onToggleMute}
-                aria-label={state.isMuted ? 'Unmute Portfolio Music' : 'Mute Portfolio Music'}
-                className="flex items-center gap-1.5 cursor-pointer hover:text-slate-950 dark:hover:text-white transition-colors"
-              >
-                {state.isMuted || state.soundVolume === 0 ? (
-                  <VolumeX className="h-3.5 w-3.5 text-rose-500" />
-                ) : (
-                  <Volume2 className="h-3.5 w-3.5 text-slate-500 dark:text-neutral-400" />
-                )}
-                <span>Music Volume</span>
-              </button>
-              <span className="font-mono text-[10px] text-slate-500 dark:text-neutral-400">
-                {state.isMuted ? 'Muted' : `${state.soundVolume}%`}
-              </span>
-            </div>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={state.isMuted ? 0 : state.soundVolume}
-              onChange={(e) => onVolumeChange(Number(e.target.value))}
-              aria-label="Music Volume"
-              style={{ accentColor: 'var(--system-accent)' }}
-              className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-black/15 dark:bg-white/20 focus:outline-none"
-            />
-            {activeTrackTitle && (
-              <div className="pt-1 flex items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-neutral-400 border-t border-black/[0.05] dark:border-white/[0.07]">
-                <span className="inline-flex items-center gap-1.5 truncate">
-                  <Music2 className="h-3 w-3 shrink-0" />
-                  <span className="truncate">{activeTrackTitle}</span>
-                </span>
-                <span
-                  className={
-                    isMusicPlaying
-                      ? 'text-emerald-600 dark:text-emerald-400 font-medium shrink-0'
-                      : 'text-slate-400 dark:text-neutral-500 shrink-0'
-                  }
-                >
-                  {isMusicPlaying ? 'Playing' : 'Paused'}
-                </span>
-              </div>
-            )}
           </div>
 
           {/* System Settings Shortcut */}

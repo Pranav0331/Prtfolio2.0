@@ -5,7 +5,6 @@ import { MenuBarLeft } from './MenuBarLeft';
 import { MenuBarRight } from './MenuBarRight';
 import { ControlCenter } from './ControlCenter';
 import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
-import { useAudioPlayer } from '../../hooks/useAudioPlayer';
 import { useSettings } from '../../context/SettingsContext';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import type {
@@ -65,15 +64,6 @@ export const MenuBar: React.FC<MenuBarProps> = ({
   }, [externalToast]);
 
   const {
-    volume: audioVolume,
-    isMuted: audioMuted,
-    setVolume: setAudioVolume,
-    toggleMute: toggleAudioMute,
-    currentTrack,
-    isPlaying,
-  } = useAudioPlayer();
-
-  const {
     themeMode,
     resolvedTheme,
     displayBrightness,
@@ -89,8 +79,6 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     themeMode,
     resolvedTheme,
     displayBrightness,
-    soundVolume: Math.round(audioVolume * 100),
-    isMuted: audioMuted,
   };
 
   // Global keyboard shortcut for Keyboard Shortcuts modal (Cmd/Ctrl + /)
@@ -111,11 +99,6 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     window.addEventListener('keydown', handleGlobalShortcuts);
     return () => window.removeEventListener('keydown', handleGlobalShortcuts);
   }, []);
-
-  const handleVolumeChange = (value: number) => {
-    const normalized = Math.max(0, Math.min(1, value / 100));
-    setAudioVolume(normalized);
-  };
 
   const handleOpenAboutSystem = () => {
     navigateSettingsPage('about');
@@ -175,12 +158,8 @@ export const MenuBar: React.FC<MenuBarProps> = ({
         isOpen={isControlCenterOpen}
         onClose={() => setIsControlCenterOpen(false)}
         state={controlCenterState}
-        activeTrackTitle={currentTrack?.title}
-        isMusicPlaying={isPlaying}
         onToggleTheme={toggleQuickTheme}
         onBrightnessChange={setDisplayBrightness}
-        onVolumeChange={handleVolumeChange}
-        onToggleMute={toggleAudioMute}
         onOpenAppearanceSettings={handleOpenAppearanceSettings}
         onOpenSystemSettings={handleOpenSystemSettings}
       />

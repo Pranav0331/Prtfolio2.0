@@ -18,8 +18,6 @@ export interface ControlCenterState {
   themeMode: ThemeMode;
   resolvedTheme: ResolvedTheme;
   displayBrightness: number;
-  soundVolume: number;
-  isMuted: boolean;
 }
 
 export interface ToastNotification {

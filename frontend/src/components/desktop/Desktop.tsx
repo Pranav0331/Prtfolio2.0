@@ -1,4 +1,4 @@
-import React, { Suspense, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { DesktopBackground } from './DesktopBackground';
 import { DesktopCanvas } from './DesktopCanvas';
@@ -6,8 +6,6 @@ import { MenuBar } from '../menubar';
 import { Dock, type DockItemId } from '../dock';
 import { ProfileWidget } from '../../applications/Profile';
 import { AIAssistantWidget } from '../../applications/AIAssistant';
-import { MusicWidget } from '../../applications/Music';
-import { MusicProvider } from '../../hooks/useAudioPlayer';
 import { NotesProvider } from '../../context/NotesContext';
 import { WindowProvider } from '../../context/WindowContext';
 import { SettingsProvider, useSettings } from '../../context/SettingsContext';
@@ -37,6 +35,16 @@ const DesktopInner: React.FC<DesktopProps> = ({
     openWindow,
     toggleWindow,
   } = useWindowManager();
+
+  // Clean up legacy music storage keys if present from earlier sessions
+  useEffect(() => {
+    try {
+      localStorage.removeItem('portfolio_music_volume');
+      localStorage.removeItem('portfolio_music_muted');
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
 
   const [toast, setToast] = useState<ToastNotification | null>(() => {
     if (typeof window !== 'undefined') {
@@ -117,13 +125,10 @@ const DesktopInner: React.FC<DesktopProps> = ({
 
       {/* 3. Interactive Desktop Canvas with Reserved Menu Bar & Dock Navigation Boundaries */}
       <DesktopCanvas onCanvasClick={onDesktopClick}>
-        {/* Top Row: Profile Widget & AI Assistant Widget & Music Widget */}
+        {/* Top Row: Profile Widget & AI Assistant Widget */}
         <div className="flex flex-col lg:flex-row items-start gap-4 w-full min-w-0 p-0.5 sm:p-2">
           <ProfileWidget onConnect={handleConnect} />
-          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start gap-4 w-full lg:w-auto min-w-0">
-            <AIAssistantWidget onOpenLab={() => openWindow('aiLab')} />
-            <MusicWidget onExpandPlayer={() => openWindow('music')} />
-          </div>
+          <AIAssistantWidget onOpenLab={() => openWindow('aiLab')} />
         </div>
         {children}
       </DesktopCanvas>
@@ -131,7 +136,7 @@ const DesktopInner: React.FC<DesktopProps> = ({
       {/* Centralized Multi-Window Manager */}
       <WindowManager />
 
-      {/* Interactive 9-Icon macOS Dock */}
+      {/* Interactive 8-Icon macOS Dock */}
       <Dock
         activeAppIds={dockActiveAppIds}
         onOpenApp={handleOpenApp}
@@ -151,11 +156,9 @@ export const Desktop: React.FC<DesktopProps> = (props) => {
   return (
     <SettingsProvider>
       <WindowProvider>
-        <MusicProvider>
-          <NotesProvider>
-            <DesktopInner {...props} />
-          </NotesProvider>
-        </MusicProvider>
+        <NotesProvider>
+          <DesktopInner {...props} />
+        </NotesProvider>
       </WindowProvider>
     </SettingsProvider>
   );

@@ -14,12 +14,6 @@ export const DOCK_ITEMS: DockItemConfig[] = [
     gradient: 'from-indigo-950 via-purple-900 to-slate-950',
   },
   {
-    id: 'music',
-    title: 'Music Player',
-    iconName: 'Music',
-    gradient: 'from-rose-500 via-pink-600 to-red-600',
-  },
-  {
     id: 'notes',
     title: 'Sticky Notes',
     iconName: 'StickyNote',

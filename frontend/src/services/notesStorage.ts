@@ -87,7 +87,7 @@ export const clampNotePosition = (
 
 /**
  * Computes non-overlapping, viewport-safe coordinates for the initial seed notes.
- * Row 1 widgets extend to ~1185px horizontally; AI & Music end around y=215px while Row 2 starts around y=515px.
+ * Row 1 widgets extend cleanly on the left/center; Row 2 starts below them.
  */
 export const getResponsiveSeedPosition = (
   index: number,
@@ -97,7 +97,7 @@ export const getResponsiveSeedPosition = (
   const vpW = viewportWidth ?? (typeof window !== 'undefined' ? window.innerWidth : 1440);
   const vpH = viewportHeight ?? (typeof window !== 'undefined' ? window.innerHeight : 900);
 
-  // Wide desktops (>= 1540px, e.g. 1920x1080): place cleanly in right sidebar column past x=1225 (zero overlap with MusicWidget)
+  // Wide desktops (>= 1540px, e.g. 1920x1080): place cleanly in right sidebar column past x=1225
   if (vpW >= 1540) {
     const rightColX = Math.min(vpW - 56 - NOTE_WIDTH - 16, 1230);
     return clampNotePosition(
@@ -109,7 +109,7 @@ export const getResponsiveSeedPosition = (
   }
 
   // Standard XL laptops (1280px - 1539px, e.g. 1366x768 & 1440x900):
-  // Place in the open space below AI Lab & Music Widget (x=615..1180, y=236) side-by-side
+  // Place in the open space below AI Lab Widget (x=615..1180, y=236) side-by-side
   const firstNoteX = 616;
   const secondNoteX = Math.min(vpW - 56 - NOTE_WIDTH - 8, 924);
   return clampNotePosition(

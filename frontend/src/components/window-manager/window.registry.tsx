@@ -6,7 +6,6 @@ import {
   FolderGit2,
   Terminal as TerminalIcon,
   Bot,
-  Music as MusicIcon,
   StickyNote as NotesIcon,
   Cpu,
   Briefcase,
@@ -29,7 +28,6 @@ const SystemSettingsApp = React.lazy(
 import { PROJECTS_DATA } from '../../data/projects';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import { AILabWindow } from '../../applications/AIAssistant/AILabWindow';
-import { MusicPlayer } from '../../applications/Music/MusicPlayer';
 import { NotesWindow } from '../../applications/Notes/NotesWindow';
 import { TerminalModal } from '../dock/TerminalModal';
 import { AboutApp } from '../../applications/About';
@@ -94,12 +92,7 @@ const AILabContent: React.FC<WindowContentProps> = ({ onClose }) => {
   return <AILabWindow isOpen={true} onClose={onClose} embedded={true} />;
 };
 
-// 3. Music Player App Content
-const MusicContent: React.FC<WindowContentProps> = ({ onClose }) => {
-  return <MusicPlayer isOpen={true} onClose={onClose} embedded={true} />;
-};
-
-// 4. Notes App Content
+// 3. Notes App Content
 const NotesContent: React.FC<WindowContentProps> = ({ onClose }) => {
   return <NotesWindow isOpen={true} onClose={onClose} embedded={true} />;
 };
@@ -310,19 +303,6 @@ export const APP_REGISTRY: Record<AppId, AppRegistration> = {
     minHeight: 420,
     resizable: true,
     content: AILabContent,
-  },
-  music: {
-    id: 'music',
-    title: 'Music',
-    subtitle: 'Apple Music Player',
-    icon: MusicIcon,
-    iconBgColor: 'bg-rose-500/20 text-rose-400 ring-rose-500/30',
-    defaultWidth: 800,
-    defaultHeight: 580,
-    minWidth: 560,
-    minHeight: 420,
-    resizable: true,
-    content: MusicContent,
   },
   notes: {
     id: 'notes',
