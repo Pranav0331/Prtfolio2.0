@@ -40,7 +40,7 @@ const DEFAULT_WINDOW_CONFIGS: Record<
   finder: { defaultWidth: 840, defaultHeight: 600, defaultX: 200, defaultY: 60 },
   profile: { defaultWidth: 680, defaultHeight: 600, defaultX: 200, defaultY: 65 },
   experience: { defaultWidth: 780, defaultHeight: 580, defaultX: 160, defaultY: 60 },
-  achievements: { defaultWidth: 860, defaultHeight: 600, defaultX: 380, defaultY: 80 },
+  achievements: { defaultWidth: 1040, defaultHeight: 680, defaultX: 120, defaultY: 48 },
   resume: { defaultWidth: 880, defaultHeight: 640, defaultX: 200, defaultY: 65 },
   contact: { defaultWidth: 610, defaultHeight: 650, defaultX: 335, defaultY: 58 },
   settings: { defaultWidth: 840, defaultHeight: 580, defaultX: 190, defaultY: 64 },
@@ -110,7 +110,7 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
     const targetW = Math.min(cfg.defaultWidth, availW);
     const targetH = Math.min(cfg.defaultHeight, availH);
     const defaultPos =
-      id === 'contact'
+      id === 'contact' || id === 'achievements'
         ? {
             x: Math.max(DESKTOP_MARGIN, Math.round((vpW - targetW) / 2)),
             y: Math.max(MENU_BAR_HEIGHT + 10, Math.round(MENU_BAR_HEIGHT + (availH - targetH) / 2)),

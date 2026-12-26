@@ -1,14 +1,20 @@
-import React, { useState, useMemo } from 'react';
-import { Award, Trophy, Star, ShieldCheck } from 'lucide-react';
-import { AchievementFilters } from './AchievementFilters';
-import { AchievementGrid } from './AchievementGrid';
+import React, { useState, useRef, useMemo } from 'react';
 import {
-  ACHIEVEMENTS_DATA,
-  getAchievementCategoryFilters,
+  HACKATHON_EVENTS,
+  WORKSHOP_CERTIFICATES,
+  COURSE_CERTIFICATES,
+  ACHIEVEMENT_SUMMARY_COUNTS,
 } from '../../data/achievements';
 import type {
-  AchievementCategory,
+  AchievementCategoryTab,
+  CertificateAsset,
 } from '../../types/achievement.types';
+import { AchievementsHeader } from './AchievementsHeader';
+import { EventAlbumCard } from './EventAlbumCard';
+import { EventDetailView } from './EventDetailView';
+import { CertificateCard } from './CertificateCard';
+import { PhotoLightbox } from './PhotoLightbox';
+import { CertificateViewer } from './CertificateViewer';
 
 interface AchievementsAppProps {
   className?: string;
@@ -17,117 +23,222 @@ interface AchievementsAppProps {
   embedded?: boolean;
 }
 
-export const AchievementsApp: React.FC<AchievementsAppProps> = ({ className = '' }) => {
-  const [activeCategory, setActiveCategory] = useState<AchievementCategory | 'all'>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+export const AchievementsApp: React.FC<AchievementsAppProps> = ({
+  className = '',
+}) => {
+  const [activeTab, setActiveTab] = useState<AchievementCategoryTab>('hackathons');
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [activeCertificate, setActiveCertificate] =
+    useState<CertificateAsset | null>(null);
 
-  // Category filters with dynamic counts
-  const categories = useMemo(() => getAchievementCategoryFilters(), []);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const savedHackathonsScrollRef = useRef<number>(0);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
-  // Filter achievements based on category & search query
-  const filteredAchievements = useMemo(() => {
-    return ACHIEVEMENTS_DATA.filter((item) => {
-      // 1. Category Filter
-      if (activeCategory !== 'all' && item.category !== activeCategory) {
-        return false;
-      }
+  const selectedEvent = useMemo(
+    () => HACKATHON_EVENTS.find((ev) => ev.id === selectedEventId) ?? null,
+    [selectedEventId]
+  );
 
-      // 2. Search Query Filter
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim();
-        const matchesTitle = item.title.toLowerCase().includes(q);
-        const matchesCategory = item.category.toLowerCase().includes(q);
-        const matchesEvent = item.eventOrPlatform.toLowerCase().includes(q);
-        const matchesDesc = item.description.toLowerCase().includes(q);
-        const matchesBadge = item.badge?.toLowerCase().includes(q);
-        const matchesRecognition = item.recognition?.toLowerCase().includes(q);
+  const featuredEvent = useMemo(
+    () => HACKATHON_EVENTS.find((ev) => ev.featured) ?? null,
+    []
+  );
+  const secondaryEvents = useMemo(
+    () => HACKATHON_EVENTS.filter((ev) => !ev.featured),
+    []
+  );
 
-        return (
-          matchesTitle ||
-          matchesCategory ||
-          matchesEvent ||
-          matchesDesc ||
-          matchesBadge ||
-          matchesRecognition
-        );
-      }
-
-      return true;
-    });
-  }, [activeCategory, searchQuery]);
-
-  const handleResetFilters = () => {
-    setActiveCategory('all');
-    setSearchQuery('');
+  const restoreTriggerFocus = () => {
+    const trigger = lastTriggerRef.current;
+    if (trigger && trigger.isConnected) {
+      window.requestAnimationFrame(() => trigger.focus());
+    }
   };
+
+  const handleSelectTab = (tab: AchievementCategoryTab) => {
+    setActiveTab(tab);
+    setSelectedEventId(null);
+    setLightboxIndex(null);
+    setActiveCertificate(null);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
+  };
+
+  const handleOpenEvent = (eventId: string, triggerEl: HTMLButtonElement | null) => {
+    if (scrollContainerRef.current) {
+      savedHackathonsScrollRef.current = scrollContainerRef.current.scrollTop;
+    }
+    lastTriggerRef.current = triggerEl;
+    setSelectedEventId(eventId);
+    window.requestAnimationFrame(() => {
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTop = 0;
+      }
+    });
+  };
+
+  const handleBackToHackathons = () => {
+    const previousScroll = savedHackathonsScrollRef.current;
+    setSelectedEventId(null);
+    window.requestAnimationFrame(() => {
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTop = previousScroll;
+      }
+      restoreTriggerFocus();
+    });
+  };
+
+  const handleOpenPhoto = (index: number, triggerEl: HTMLButtonElement | null) => {
+    lastTriggerRef.current = triggerEl;
+    setLightboxIndex(index);
+  };
+
+  const handleClosePhoto = () => {
+    setLightboxIndex(null);
+    restoreTriggerFocus();
+  };
+
+  const handleOpenCertificate = (
+    certificate: CertificateAsset,
+    triggerEl: HTMLButtonElement | null
+  ) => {
+    lastTriggerRef.current = triggerEl;
+    setActiveCertificate(certificate);
+  };
+
+  const handleCloseCertificate = () => {
+    setActiveCertificate(null);
+    restoreTriggerFocus();
+  };
+
+  const isOverlayActive = lightboxIndex !== null || activeCertificate !== null;
 
   return (
     <div
-      className={`flex flex-col h-full w-full bg-slate-50/90 dark:bg-[#121212] text-slate-900 dark:text-[#F5F5F5] select-none overflow-hidden ${className}`}
+      className={`relative flex h-full w-full flex-col bg-[#FBFBFD] dark:bg-[#121212] text-neutral-900 dark:text-[#F5F5F5] select-none overflow-hidden font-sans ${className}`}
     >
-      {/* Top Header */}
-      <header className="border-b border-black/[0.08] dark:border-[#2A2A2A] bg-white/85 dark:bg-[#181818] p-5 md:p-6 backdrop-blur-md shrink-0 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-500 to-yellow-600 text-white shadow-lg ring-1 ring-black/10 dark:ring-white/20">
-              <Award className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-lg md:text-xl font-bold tracking-tight text-slate-900 dark:text-[#F5F5F5]">
-                  Achievements & Recognition
-                </h1>
-                <span className="flex items-center gap-1 text-[10px] font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/12 dark:bg-amber-500/10 px-2 py-0.5 rounded-full ring-1 ring-amber-500/25">
-                  <ShieldCheck className="h-3 w-3" />
-                  Verified
-                </span>
+      {/* Compact macOS-inspired Header & Segmented Category Switcher */}
+      <AchievementsHeader
+        activeTab={activeTab}
+        summary={ACHIEVEMENT_SUMMARY_COUNTS}
+        onSelectTab={handleSelectTab}
+      />
+
+      {/* Single Primary Scroll Viewport adapted to Window Container Width */}
+      <div
+        ref={scrollContainerRef}
+        className={`@container flex-1 min-h-0 overflow-x-hidden px-4 py-5 sm:px-6 sm:py-6 ${
+          isOverlayActive ? 'overflow-hidden' : 'overflow-y-auto'
+        }`}
+      >
+        {/* 1. Hackathons & Events (mounts only when active) */}
+        {activeTab === 'hackathons' && (
+          <div
+            role="tabpanel"
+            id="achievements-panel-hackathons"
+            aria-labelledby="achievements-tab-hackathons"
+          >
+            {selectedEvent ? (
+              <EventDetailView
+                event={selectedEvent}
+                onBack={handleBackToHackathons}
+                onOpenPhoto={handleOpenPhoto}
+                onOpenCertificate={handleOpenCertificate}
+              />
+            ) : (
+              <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-5 pb-4">
+                {featuredEvent && (
+                  <EventAlbumCard
+                    event={featuredEvent}
+                    onSelect={handleOpenEvent}
+                  />
+                )}
+
+                {secondaryEvents.length > 0 && (
+                  <div
+                    className={`grid grid-cols-1 gap-5 ${
+                      secondaryEvents.length >= 3
+                        ? '@[580px]:grid-cols-2 @[820px]:grid-cols-3'
+                        : '@[640px]:grid-cols-2'
+                    }`}
+                  >
+                    {secondaryEvents.map((event) => (
+                      <EventAlbumCard
+                        key={event.id}
+                        event={event}
+                        onSelect={handleOpenEvent}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
-              <p className="text-xs text-slate-600 dark:text-[#A1A1AA] mt-0.5">
-                Hackathon awards, competitive programming milestones, and technical recognitions.
-              </p>
+            )}
+          </div>
+        )}
+
+        {/* 2. Workshops & Training (mounts only when active) */}
+        {activeTab === 'workshops' && (
+          <div
+            role="tabpanel"
+            id="achievements-panel-workshops"
+            aria-labelledby="achievements-tab-workshops"
+            className="mx-auto w-full max-w-[1040px] pb-4"
+          >
+            <div className="grid grid-cols-1 @[640px]:grid-cols-2 gap-5">
+              {WORKSHOP_CERTIFICATES.map((cert) => (
+                <CertificateCard
+                  key={cert.id}
+                  certificate={cert}
+                  onSelect={handleOpenCertificate}
+                />
+              ))}
             </div>
           </div>
+        )}
 
-          {/* Quick Metrics Badges */}
-          <div className="flex items-center gap-2">
-            <div className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#242424] border border-slate-200/80 dark:border-[#383838] text-xs flex items-center gap-2">
-              <Trophy className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
-              <div>
-                <span className="text-slate-500 dark:text-[#8E8E93] text-[10px] block">Total</span>
-                <span className="font-bold text-slate-900 dark:text-[#F5F5F5] font-mono">{ACHIEVEMENTS_DATA.length} Honors</span>
-              </div>
-            </div>
-            <div className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#242424] border border-slate-200/80 dark:border-[#383838] text-xs flex items-center gap-2">
-              <Star className="h-3.5 w-3.5 text-rose-500 dark:text-rose-400" />
-              <div>
-                <span className="text-slate-500 dark:text-[#8E8E93] text-[10px] block">Rating</span>
-                <span className="font-bold text-blue-600 dark:text-[#0A84FF] font-mono">3★ CodeChef</span>
-              </div>
+        {/* 3. Courses & Certifications (mounts only when active) */}
+        {activeTab === 'courses' && (
+          <div
+            role="tabpanel"
+            id="achievements-panel-courses"
+            aria-labelledby="achievements-tab-courses"
+            className="mx-auto w-full max-w-[1040px] pb-4"
+          >
+            <div className="grid grid-cols-1 @[640px]:grid-cols-2 gap-5">
+              {COURSE_CERTIFICATES.map((cert) => (
+                <CertificateCard
+                  key={cert.id}
+                  certificate={cert}
+                  onSelect={handleOpenCertificate}
+                />
+              ))}
             </div>
           </div>
-        </div>
-
-        {/* Filters & Search Component */}
-        <AchievementFilters
-          categories={categories}
-          activeCategory={activeCategory}
-          searchQuery={searchQuery}
-          totalFiltered={filteredAchievements.length}
-          totalAll={ACHIEVEMENTS_DATA.length}
-          onSelectCategory={setActiveCategory}
-          onSearchChange={setSearchQuery}
-        />
-      </header>
-
-      {/* Main Content Area: Scrollable Card Grid */}
-      <div className="flex-1 overflow-y-auto p-5 md:p-6">
-        <AchievementGrid
-          achievements={filteredAchievements}
-          searchQuery={searchQuery}
-          onResetFilters={handleResetFilters}
-        />
+        )}
       </div>
+
+      {/* Focused In-App Photo Viewer */}
+      {selectedEvent && lightboxIndex !== null && (
+        <PhotoLightbox
+          photos={selectedEvent.photos}
+          currentIndex={lightboxIndex}
+          onChangeIndex={setLightboxIndex}
+          onClose={handleClosePhoto}
+        />
+      )}
+
+      {/* Focused In-App Certificate Viewer */}
+      {activeCertificate && (
+        <CertificateViewer
+          certificate={activeCertificate}
+          onClose={handleCloseCertificate}
+        />
+      )}
     </div>
   );
 };
 
+export default AchievementsApp;

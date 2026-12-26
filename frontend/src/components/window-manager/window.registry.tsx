@@ -25,6 +25,9 @@ const CaseStudyView = React.lazy(
 const SystemSettingsApp = React.lazy(
   () => import('../../applications/SystemSettings/SystemSettingsApp')
 );
+const AchievementsApp = React.lazy(
+  () => import('../../applications/Achievements/AchievementsApp')
+);
 import { PROJECTS_DATA } from '../../data/projects';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import { AILabWindow } from '../../applications/AIAssistant/AILabWindow';
@@ -33,7 +36,6 @@ import { TerminalModal } from '../dock/TerminalModal';
 import { AboutApp } from '../../applications/About';
 import { SkillsApp } from '../../applications/Skills';
 import { ExperienceApp } from '../../applications/Experience';
-import { AchievementsApp } from '../../applications/Achievements';
 import { ResumeApp } from '../../applications/Resume';
 import { ContactApp } from '../../applications/Contact';
 import { PROFILE_DATA } from '../../data/profile';
@@ -195,9 +197,19 @@ const ExperienceContent: React.FC<WindowContentProps> = ({ onClose }) => {
   return <ExperienceApp isOpen={true} onClose={onClose} embedded={true} />;
 };
 
-// 10. Achievements App Content (Step 12)
+// 10. Achievements App Content (Step 26B — Lazy-loaded)
 const AchievementsContent: React.FC<WindowContentProps> = ({ onClose }) => {
-  return <AchievementsApp isOpen={true} onClose={onClose} embedded={true} />;
+  return (
+    <Suspense
+      fallback={
+        <div className="flex h-full w-full items-center justify-center bg-[#FBFBFD] dark:bg-[#121212] text-xs font-medium text-neutral-500 dark:text-[#8E8E93]">
+          Loading Achievements...
+        </div>
+      }
+    >
+      <AchievementsApp isOpen={true} onClose={onClose} embedded={true} />
+    </Suspense>
+  );
 };
 
 // 11. Resume Preview App Content (Step 13)
@@ -346,13 +358,13 @@ export const APP_REGISTRY: Record<AppId, AppRegistration> = {
   achievements: {
     id: 'achievements',
     title: 'Achievements',
-    subtitle: 'Recognitions, Hackathons & Honors',
+    subtitle: 'Hackathons, Workshops & Certifications',
     icon: Award,
     iconBgColor: 'bg-amber-500/20 text-amber-400 ring-amber-500/30',
-    defaultWidth: 860,
-    defaultHeight: 600,
-    minWidth: 540,
-    minHeight: 400,
+    defaultWidth: 1040,
+    defaultHeight: 680,
+    minWidth: 520,
+    minHeight: 420,
     resizable: true,
     content: AchievementsContent,
   },

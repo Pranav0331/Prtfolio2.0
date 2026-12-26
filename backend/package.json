@@ -8,7 +8,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "test:db": "tsx src/test-db-integration.ts",
-    "test:email": "tsx src/test-step18.ts"
+    "test:email": "tsx src/test-step18.ts",
+    "sync:achievements": "node scripts/extract-imagekit-assets.mjs"
   },
   "dependencies": {
     "cors": "^2.8.5",
