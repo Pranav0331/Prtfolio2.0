@@ -165,7 +165,7 @@ export const SettingsContext = createContext<SettingsContextType | null>(null);
 export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [settings, setSettings] = useState<PersistedSettingsState>(readInitialSettings);
   const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(getSystemPrefersDark);
-  const [isLocked, setIsLocked] = useState<boolean>(false);
+  const [isLocked, setIsLocked] = useState<boolean>(true);
   const [customWallpaperUrl, setCustomWallpaperUrl] = useState<string | null>(null);
   const activeObjectUrlRef = useRef<string | null>(null);
 

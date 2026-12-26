@@ -23,6 +23,7 @@ export const DesktopBackground: React.FC<DesktopBackgroundProps> = ({
     showWallpaperOnDesktop,
     customWallpaperUrl,
     resolvedTheme,
+    isLocked,
   } = useSettings();
 
   const activeFeatured =
@@ -145,7 +146,7 @@ export const DesktopBackground: React.FC<DesktopBackgroundProps> = ({
         <img
           src={displayed.src}
           alt={displayed.alt}
-          fetchPriority="high"
+          fetchPriority={isLocked ? 'low' : 'high'}
           onError={() => setHasError(true)}
           style={{ objectPosition: displayed.objectPosition }}
           className={`relative h-full w-full object-cover transform-gpu transition-all duration-500 ease-out ${

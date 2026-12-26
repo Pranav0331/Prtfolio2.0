@@ -35,6 +35,8 @@ export interface FeaturedWallpaperItem {
   description: string;
   fullUrl: string;
   thumbUrl: string;
+  lockScreenUrl?: string;
+  lockScreenObjectPosition?: string;
   fallbackGradient: string;
   objectPosition?: string;
   isLightTone?: boolean;

@@ -1,5 +1,5 @@
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { DesktopBackground } from './DesktopBackground';
 import { DesktopCanvas } from './DesktopCanvas';
 import { MenuBar } from '../menubar';
@@ -10,13 +10,10 @@ import { WindowProvider } from '../../context/WindowContext';
 import { SettingsProvider, useSettings } from '../../context/SettingsContext';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import { WindowManager } from '../window-manager';
+import { LockScreenOverlay } from '../lock-screen/LockScreenOverlay';
 import type { DesktopProps } from './desktop.types';
 import type { ToastNotification } from '../menubar/menubar.types';
 import type { AppId } from '../../types/window.types';
-
-const LockScreenOverlay = React.lazy(
-  () => import('../lock-screen/LockScreenOverlay')
-);
 
 const DesktopInner: React.FC<DesktopProps> = ({
   children,
@@ -100,10 +97,7 @@ const DesktopInner: React.FC<DesktopProps> = ({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+    <div
       className={`relative h-[100dvh] w-full overflow-hidden bg-[var(--desktop-bg-fallback)] select-none ${className}`}
       onClick={onDesktopClick}
     >
@@ -142,13 +136,11 @@ const DesktopInner: React.FC<DesktopProps> = ({
         onOpenApp={handleOpenApp}
       />
 
-      {/* Lazy-mounted Portfolio Lock Screen Overlay (never mounted until activated) */}
-      {isLocked && (
-        <Suspense fallback={null}>
-          <LockScreenOverlay />
-        </Suspense>
-      )}
-    </motion.div>
+      {/* Portfolio Lock Screen Overlay (displayed immediately on fresh load without desktop flash) */}
+      <AnimatePresence initial={false}>
+        {isLocked && <LockScreenOverlay key="lock-screen-overlay" />}
+      </AnimatePresence>
+    </div>
   );
 };
 

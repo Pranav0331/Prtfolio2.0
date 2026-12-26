@@ -102,6 +102,8 @@ const PM_SIGNATURE_WALLPAPER: FeaturedWallpaperItem = {
   description: 'Deep midnight blue light-wave backdrop featuring the right-aligned PM monogram.',
   fullUrl: '/assets/wallpapers/pm-signature.webp',
   thumbUrl: '/assets/wallpapers/pm-signature-thumb.webp',
+  lockScreenUrl: '/assets/wallpapers/pm-signature-lock.webp',
+  lockScreenObjectPosition: '50% 47%',
   objectPosition: '68% 48%',
   fallbackGradient:
     'linear-gradient(145deg, #020814 0%, #071936 52%, #020a18 100%)',

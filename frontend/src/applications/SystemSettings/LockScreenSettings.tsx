@@ -95,14 +95,25 @@ export const LockScreenSettings: React.FC = () => {
             <div className="absolute inset-0" style={{ backgroundColor: activeSolid.hex }} />
           ) : activeFeatured ? (
             <img
-              src={activeFeatured.thumbUrl}
+              src={activeFeatured.lockScreenUrl || activeFeatured.thumbUrl}
               alt=""
-              style={{ objectPosition: activeFeatured.objectPosition || '50% 50%' }}
+              style={{
+                objectPosition:
+                  activeFeatured.lockScreenObjectPosition ||
+                  activeFeatured.objectPosition ||
+                  '50% 50%',
+              }}
               className="absolute inset-0 h-full w-full object-cover"
             />
           ) : null}
 
-          <div className="absolute inset-0 bg-black/35" />
+          <div
+            className={`absolute inset-0 ${
+              activeFeatured?.id === 'pm-signature'
+                ? 'bg-black/25 backdrop-blur-[2px]'
+                : 'bg-black/35 backdrop-blur-xs'
+            }`}
+          />
 
           {/* Clock & Date */}
           <div className="relative z-10 text-center">
