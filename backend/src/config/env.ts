@@ -53,7 +53,7 @@ export const config: EnvironmentConfig = {
   mongoUri: process.env.MONGODB_URI?.trim() || undefined,
   databaseName: process.env.DATABASE_NAME?.trim() || 'portfolio',
   resendApiKey: process.env.RESEND_API_KEY?.trim() || undefined,
-  contactEmail: process.env.CONTACT_EMAIL?.trim() || 'pranavmathur0331@gmail.com',
+  contactEmail: process.env.CONTACT_EMAIL?.trim() || 'pranavmathur36@gmail.com',
   emailFrom: process.env.EMAIL_FROM?.trim() || 'Portfolio <onboarding@resend.dev>',
 };
 

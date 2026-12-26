@@ -1,4 +1,5 @@
 import type { SuggestedQuestion } from '../applications/AIAssistant/assistant.types';
+import { CONTACT_CONFIG } from './contact';
 
 export const SUGGESTED_QUESTIONS: SuggestedQuestion[] = [
   {
@@ -67,9 +68,10 @@ export const KNOWLEDGE_BASE_RESPONSES = {
 
   contact:
     "You can reach out to Pranav directly through:\n\n" +
+    `• **Email:** ${CONTACT_CONFIG.recipientEmail}\n` +
     "• **GitHub:** https://github.com/Pranav0331\n" +
     "• **LinkedIn:** https://www.linkedin.com/in/pranavmathur31/\n" +
-    "• **Quick Connect:** Click the **Let's Connect** button on the desktop profile widget to initiate contact!\n\n" +
+    "• **Quick Connect:** Click the **Let's Connect** button on the desktop profile widget or open **Contact** from the Dock!\n\n" +
     "He is open to internships, full-time engineering roles, and collaborative projects.",
 
   greeting:

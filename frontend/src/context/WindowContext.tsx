@@ -42,7 +42,7 @@ const DEFAULT_WINDOW_CONFIGS: Record<
   experience: { defaultWidth: 780, defaultHeight: 580, defaultX: 160, defaultY: 60 },
   achievements: { defaultWidth: 860, defaultHeight: 600, defaultX: 380, defaultY: 80 },
   resume: { defaultWidth: 880, defaultHeight: 640, defaultX: 200, defaultY: 65 },
-  contact: { defaultWidth: 920, defaultHeight: 620, defaultX: 200, defaultY: 65 },
+  contact: { defaultWidth: 610, defaultHeight: 650, defaultX: 335, defaultY: 58 },
   settings: { defaultWidth: 840, defaultHeight: 580, defaultX: 190, defaultY: 64 },
 };
 
@@ -105,6 +105,17 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
 
     const vpW = typeof window !== 'undefined' ? window.innerWidth : 1280;
     const vpH = typeof window !== 'undefined' ? window.innerHeight : 800;
+    const availW = Math.max(340, vpW - DESKTOP_MARGIN * 2);
+    const availH = Math.max(300, vpH - MENU_BAR_HEIGHT - DOCK_RESERVED_HEIGHT - 12);
+    const targetW = Math.min(cfg.defaultWidth, availW);
+    const targetH = Math.min(cfg.defaultHeight, availH);
+    const defaultPos =
+      id === 'contact'
+        ? {
+            x: Math.max(DESKTOP_MARGIN, Math.round((vpW - targetW) / 2)),
+            y: Math.max(MENU_BAR_HEIGHT + 10, Math.round(MENU_BAR_HEIGHT + (availH - targetH) / 2)),
+          }
+        : { x: cfg.defaultX, y: cfg.defaultY };
 
     result[id] = {
       id,
@@ -113,11 +124,11 @@ const getInitialWindows = (): Record<AppId, WindowState> => {
       isMaximized,
       position: isMaximized
         ? { x: DESKTOP_MARGIN, y: MENU_BAR_HEIGHT + 6 }
-        : { x: cfg.defaultX, y: cfg.defaultY },
+        : defaultPos,
       size: isMaximized
         ? {
-            width: Math.max(340, vpW - DESKTOP_MARGIN * 2),
-            height: Math.max(300, vpH - MENU_BAR_HEIGHT - DOCK_RESERVED_HEIGHT - 12),
+            width: availW,
+            height: availH,
           }
         : { width: cfg.defaultWidth, height: cfg.defaultHeight },
       zIndex: isInitiallyOpen ? BASE_Z_INDEX + 1 + idx : BASE_Z_INDEX,
@@ -247,9 +258,11 @@ export const WindowProvider: React.FC<{ children: ReactNode }> = ({ children }) 
               Math.round(MENU_BAR_HEIGHT + (availH - targetH) / 2)
             );
 
-            // Cascade slightly
-            const offset = (cascadeOffsetRef.current % 5) * 24;
-            cascadeOffsetRef.current += 1;
+            // Center Contact cleanly on open; cascade other multi-window launches slightly
+            const offset = id === 'contact' ? 0 : (cascadeOffsetRef.current % 5) * 24;
+            if (id !== 'contact') {
+              cascadeOffsetRef.current += 1;
+            }
 
             newPos = {
               x: Math.min(vpW - targetW - DESKTOP_MARGIN, centerX + offset),
