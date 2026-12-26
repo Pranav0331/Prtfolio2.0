@@ -26,8 +26,10 @@ const startServer = async (): Promise<void> => {
   }
 };
 
-// Bootstrap server if not inside automated test environment
-if (config.nodeEnv !== 'test') {
+const isServerlessRuntime = Boolean(process.env.VERCEL);
+
+// Bootstrap standalone HTTP server for local development / Render (skipped on Vercel serverless runtime)
+if (!isServerlessRuntime && config.nodeEnv !== 'test') {
   startServer().catch((err: unknown) => {
     logger.error('Failed to start server:', err);
     process.exit(1);
@@ -68,13 +70,15 @@ const handleGracefulShutdown = async (signal: string): Promise<void> => {
   }
 };
 
-process.on('SIGTERM', () => {
-  handleGracefulShutdown('SIGTERM').catch(() => process.exit(1));
-});
+if (!isServerlessRuntime) {
+  process.on('SIGTERM', () => {
+    handleGracefulShutdown('SIGTERM').catch(() => process.exit(1));
+  });
 
-process.on('SIGINT', () => {
-  handleGracefulShutdown('SIGINT').catch(() => process.exit(1));
-});
+  process.on('SIGINT', () => {
+    handleGracefulShutdown('SIGINT').catch(() => process.exit(1));
+  });
+}
 
 export { server, app };
 export default app;

@@ -6,6 +6,7 @@ import { validateContactRequest } from '../../validators/contactValidator.js';
 const contactRouter = Router();
 
 // Stricter rate limiter specifically for contact message submissions to prevent spam abuse
+// Note: In serverless deployments, in-memory counters apply per warm instance (use an external Redis store for global limits).
 const contactSubmissionLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 5, // max 5 messages per 15 minutes per IP

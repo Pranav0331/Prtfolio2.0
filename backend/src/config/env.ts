@@ -17,6 +17,8 @@ export interface EnvironmentConfig {
   emailFrom: string;
 }
 
+const normalizeOrigin = (origin: string): string => origin.trim().replace(/\/+$/, '');
+
 const parseCorsOrigins = (frontendUrl?: string, rawOrigins?: string): string[] => {
   const origins = new Set<string>();
 
@@ -25,11 +27,17 @@ const parseCorsOrigins = (frontendUrl?: string, rawOrigins?: string): string[] =
   origins.add('http://127.0.0.1:5173');
 
   if (frontendUrl && frontendUrl.trim()) {
-    frontendUrl.split(',').forEach((o) => origins.add(o.trim()));
+    frontendUrl.split(',').forEach((o) => {
+      const normalized = normalizeOrigin(o);
+      if (normalized) origins.add(normalized);
+    });
   }
 
   if (rawOrigins && rawOrigins.trim()) {
-    rawOrigins.split(',').forEach((o) => origins.add(o.trim()));
+    rawOrigins.split(',').forEach((o) => {
+      const normalized = normalizeOrigin(o);
+      if (normalized) origins.add(normalized);
+    });
   }
 
   return Array.from(origins).filter(Boolean);
@@ -38,7 +46,7 @@ const parseCorsOrigins = (frontendUrl?: string, rawOrigins?: string): string[] =
 export const config: EnvironmentConfig = {
   port: parseInt(process.env.PORT || '5001', 10),
   nodeEnv: (process.env.NODE_ENV as 'development' | 'production' | 'test') || 'development',
-  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
+  frontendUrl: normalizeOrigin(process.env.FRONTEND_URL || 'http://localhost:5173'),
   corsOrigins: parseCorsOrigins(process.env.FRONTEND_URL, process.env.CORS_ORIGIN),
   rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000', 10), // 15 minutes
   rateLimitMax: parseInt(process.env.RATE_LIMIT_MAX || '100', 10), // 100 requests per window
