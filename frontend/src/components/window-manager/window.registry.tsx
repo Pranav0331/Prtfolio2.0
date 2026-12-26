@@ -28,6 +28,9 @@ const SystemSettingsApp = React.lazy(
 const AchievementsApp = React.lazy(
   () => import('../../applications/Achievements/AchievementsApp')
 );
+const ExperienceApp = React.lazy(
+  () => import('../../applications/Experience/ExperienceApp')
+);
 import { PROJECTS_DATA } from '../../data/projects';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import { AILabWindow } from '../../applications/AIAssistant/AILabWindow';
@@ -35,7 +38,6 @@ import { NotesWindow } from '../../applications/Notes/NotesWindow';
 import { TerminalModal } from '../dock/TerminalModal';
 import { AboutApp } from '../../applications/About';
 import { SkillsApp } from '../../applications/Skills';
-import { ExperienceApp } from '../../applications/Experience';
 import { ResumeApp } from '../../applications/Resume';
 import { ContactApp } from '../../applications/Contact';
 import { PROFILE_DATA } from '../../data/profile';
@@ -192,9 +194,19 @@ const SkillsContent: React.FC<WindowContentProps> = ({ onClose }) => {
   return <SkillsApp isOpen={true} onClose={onClose} embedded={true} />;
 };
 
-// 9. Experience App Content (Step 12)
+// 9. Experience App Content (Step 27 — Lazy-loaded)
 const ExperienceContent: React.FC<WindowContentProps> = ({ onClose }) => {
-  return <ExperienceApp isOpen={true} onClose={onClose} embedded={true} />;
+  return (
+    <Suspense
+      fallback={
+        <div className="flex h-full w-full items-center justify-center bg-[#FBFBFD] dark:bg-[#121212] text-xs font-medium text-neutral-500 dark:text-[#8E8E93]">
+          Loading Experience...
+        </div>
+      }
+    >
+      <ExperienceApp isOpen={true} onClose={onClose} embedded={true} />
+    </Suspense>
+  );
 };
 
 // 10. Achievements App Content (Step 26B — Lazy-loaded)
@@ -345,13 +357,13 @@ export const APP_REGISTRY: Record<AppId, AppRegistration> = {
   experience: {
     id: 'experience',
     title: 'Experience',
-    subtitle: 'Career Timeline & Software Internships',
+    subtitle: 'Professional Experience & Internships',
     icon: Briefcase,
     iconBgColor: 'bg-violet-500/20 text-violet-400 ring-violet-500/30',
-    defaultWidth: 780,
-    defaultHeight: 580,
+    defaultWidth: 940,
+    defaultHeight: 680,
     minWidth: 500,
-    minHeight: 380,
+    minHeight: 400,
     resizable: true,
     content: ExperienceContent,
   },
