@@ -7,17 +7,11 @@ export type SkillCategory =
   | 'cs'
   | 'datascience';
 
-export type SkillStatus =
-  | 'Comfortable'
-  | 'Working Knowledge'
-  | 'Currently Learning';
-
 export interface SkillItem {
   id: string;
   name: string;
   category: SkillCategory;
   categoryLabel: string;
-  status: SkillStatus;
   description: string;
   iconName: string;
   highlights?: string[];
@@ -30,4 +24,3 @@ export interface SkillCategoryFilter {
   shortLabel: string;
   count: number;
 }
-

@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle, Clock, Sparkles, Layers, ArrowRight } from 'lucide-react';
-import type { SkillItem, SkillStatus } from '../../types/skill.types';
+import { X, Layers, ArrowRight } from 'lucide-react';
+import { SkillTechIcon } from './SkillTechIcon';
+import type { SkillItem } from '../../types/skill.types';
 
 interface SkillDetailsModalProps {
   skill: SkillItem | null;
@@ -10,32 +11,6 @@ interface SkillDetailsModalProps {
 
 export const SkillDetailsModal: React.FC<SkillDetailsModalProps> = ({ skill, onClose }) => {
   if (!skill) return null;
-
-  const getStatusBadge = (status: SkillStatus) => {
-    switch (status) {
-      case 'Comfortable':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/12 dark:bg-emerald-500/15 border border-emerald-500/30">
-            <CheckCircle className="h-3 w-3" />
-            <span>Comfortable with Production Workflows</span>
-          </span>
-        );
-      case 'Working Knowledge':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-blue-700 dark:text-blue-400 bg-blue-500/12 dark:bg-blue-500/15 border border-blue-500/30">
-            <Clock className="h-3 w-3" />
-            <span>Working Knowledge & Active Application</span>
-          </span>
-        );
-      case 'Currently Learning':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/12 dark:bg-amber-500/15 border border-amber-500/30">
-            <Sparkles className="h-3 w-3" />
-            <span>Currently Deepening Knowledge</span>
-          </span>
-        );
-    }
-  };
 
   return (
     <AnimatePresence>
@@ -61,9 +36,9 @@ export const SkillDetailsModal: React.FC<SkillDetailsModalProps> = ({ skill, onC
               <div
                 className={`h-12 w-12 rounded-xl bg-gradient-to-tr ${
                   skill.gradient || 'from-blue-600 to-indigo-600'
-                } flex items-center justify-center text-white text-base font-bold shadow-lg ring-1 ring-black/10 dark:ring-white/20`}
+                } flex items-center justify-center shadow-lg ring-1 ring-black/10 dark:ring-white/20`}
               >
-                {skill.name.slice(0, 3)}
+                <SkillTechIcon iconName={skill.iconName} className="h-6 w-6 text-white" />
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-[#F5F5F5] tracking-tight">
@@ -85,9 +60,6 @@ export const SkillDetailsModal: React.FC<SkillDetailsModalProps> = ({ skill, onC
               <X className="h-4 w-4" />
             </button>
           </div>
-
-          {/* Status Indicator */}
-          <div>{getStatusBadge(skill.status)}</div>
 
           {/* Overview */}
           <div className="space-y-1.5 select-text">

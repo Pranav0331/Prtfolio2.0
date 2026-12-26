@@ -37,7 +37,6 @@ export const SkillsApp: React.FC<SkillsAppProps> = ({ className = '' }) => {
         const query = searchQuery.toLowerCase().trim();
         const matchesName = skill.name.toLowerCase().includes(query);
         const matchesCategory = skill.categoryLabel.toLowerCase().includes(query);
-        const matchesStatus = skill.status.toLowerCase().includes(query);
         const matchesDesc = skill.description.toLowerCase().includes(query);
         const matchesHighlights = skill.highlights?.some((h) =>
           h.toLowerCase().includes(query)
@@ -46,7 +45,6 @@ export const SkillsApp: React.FC<SkillsAppProps> = ({ className = '' }) => {
         return (
           matchesName ||
           matchesCategory ||
-          matchesStatus ||
           matchesDesc ||
           Boolean(matchesHighlights)
         );
