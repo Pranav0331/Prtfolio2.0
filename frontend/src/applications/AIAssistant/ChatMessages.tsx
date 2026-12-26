@@ -1,20 +1,22 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, User } from 'lucide-react';
+import { Bot, User, FolderGit2, ArrowUpRight } from 'lucide-react';
 import { SuggestedQuestions } from './SuggestedQuestions';
-import { SUGGESTED_QUESTIONS } from '../../data/assistantData';
-import type { ChatMessage } from './assistant.types';
+import { SUGGESTED_QUESTIONS, PROJECT_LINK_TARGETS } from '../../data/assistantData';
+import type { ChatMessage, AssistantAction } from './assistant.types';
 
 interface ChatMessagesProps {
   messages: ChatMessage[];
   isReplying: boolean;
   onSelectQuestion: (question: string) => void;
+  onAction?: (action: AssistantAction) => void;
 }
 
 export const ChatMessages: React.FC<ChatMessagesProps> = ({
   messages,
   isReplying,
   onSelectQuestion,
+  onAction,
 }) => {
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -22,26 +24,66 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isReplying]);
 
-  // Helper to format simple markdown-style bold and bullet lines cleanly
+  const findProjectTarget = (boldContent: string) => {
+    const normalized = boldContent.trim().toLowerCase();
+    return PROJECT_LINK_TARGETS.find(
+      (target) => target.label.toLowerCase() === normalized
+    );
+  };
+
+  // Helper to format markdown-style bold (with interactive project links) and bullets cleanly
   const renderFormattedText = (text: string) => {
     return text.split('\n').map((line, idx) => {
-      // Check for bullet lines
-      const isBullet = line.trim().startsWith('•') || line.trim().startsWith('* ') || /^\d+\./.test(line.trim());
-      
-      // Parse bold **text**
-      const parts = line.split(/(\*\*.*?\*\*)/g);
+      const trimmed = line.trim();
+      const isBullet =
+        trimmed.startsWith('•') || trimmed.startsWith('* ') || /^\d+\./.test(trimmed);
+
+      const parts = line.split(/(\*\*.*?\*\*|`[^`]+`)/g);
       const parsedLine = parts.map((part, pIdx) => {
         if (part.startsWith('**') && part.endsWith('**')) {
+          const inner = part.slice(2, -2);
+          const projectTarget = onAction ? findProjectTarget(inner) : undefined;
+
+          if (projectTarget && onAction) {
+            return (
+              <button
+                key={pIdx}
+                type="button"
+                onClick={() =>
+                  onAction({
+                    type: 'open-case-study',
+                    label: `Open ${inner}`,
+                    projectId: projectTarget.projectId,
+                  })
+                }
+                title={`Open ${projectTarget.label} Case Study`}
+                className="inline-flex items-center gap-0.5 font-semibold text-blue-600 dark:text-[#0A84FF] hover:underline cursor-pointer text-left"
+              >
+                <span>{inner}</span>
+              </button>
+            );
+          }
+
           return (
             <strong key={pIdx} className="font-semibold text-slate-900 dark:text-white">
-              {part.slice(2, -2)}
+              {inner}
             </strong>
+          );
+        }
+        if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+          return (
+            <code
+              key={pIdx}
+              className="rounded bg-slate-100 dark:bg-[#2C2C2E] px-1 py-0.5 font-mono text-[11px] text-slate-800 dark:text-slate-200"
+            >
+              {part.slice(1, -1)}
+            </code>
           );
         }
         return part;
       });
 
-      if (!line.trim()) {
+      if (!trimmed) {
         return <div key={idx} className="h-2" />;
       }
 
@@ -49,7 +91,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
         <p
           key={idx}
           className={`leading-relaxed ${
-            isBullet ? 'pl-2 text-slate-800 dark:text-slate-200' : 'text-slate-700 dark:text-slate-300'
+            isBullet
+              ? 'pl-2 text-slate-800 dark:text-slate-200'
+              : 'text-slate-700 dark:text-slate-300'
           }`}
         >
           {parsedLine}
@@ -97,13 +141,48 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
                 }`}
               >
                 <div className="space-y-1">
-                  {isUser ? <p className="leading-relaxed">{msg.text}</p> : renderFormattedText(msg.text)}
+                  {isUser ? (
+                    <p className="leading-relaxed">{msg.text}</p>
+                  ) : (
+                    renderFormattedText(msg.text)
+                  )}
                 </div>
+
+                {/* Contextual Desktop Window Actions */}
+                {!isUser && msg.actions && msg.actions.length > 0 && onAction && (
+                  <div className="mt-2.5 pt-2 border-t border-black/[0.06] dark:border-[#2A2A2A] flex flex-wrap gap-1.5">
+                    {msg.actions.map((action, aIdx) => {
+                      const isPrimary = aIdx === 0;
+                      return (
+                        <button
+                          key={`${msg.id}-action-${aIdx}`}
+                          type="button"
+                          onClick={() => onAction(action)}
+                          className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+                            isPrimary
+                              ? 'bg-blue-600 hover:bg-blue-500 dark:bg-[#0A84FF] dark:hover:bg-[#0071E3] text-white shadow-xs'
+                              : 'bg-slate-100 hover:bg-slate-200 dark:bg-[#242424] dark:hover:bg-[#303030] text-slate-700 dark:text-[#F5F5F5] border border-black/[0.08] dark:border-[#383838]'
+                          }`}
+                        >
+                          {action.type === 'open-projects' && (
+                            <FolderGit2 className="h-3 w-3 shrink-0" />
+                          )}
+                          <span>{action.label}</span>
+                          {action.type !== 'open-projects' && (
+                            <ArrowUpRight className="h-3 w-3 shrink-0" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
 
                 {/* Timestamp */}
                 <div
                   className={`mt-1.5 text-[10px] select-none ${
-                    isUser ? 'text-blue-100/90 text-right' : 'text-slate-400 dark:text-slate-500 text-left'
+                    isUser
+                      ? 'text-blue-100/90 text-right'
+                      : 'text-slate-400 dark:text-slate-500 text-left'
                   }`}
                 >
                   {msg.timestamp}
@@ -150,4 +229,3 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
 };
 
 export default ChatMessages;
-

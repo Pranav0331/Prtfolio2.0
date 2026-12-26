@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { User, Code2, FolderGit2, Award, Mail } from 'lucide-react';
+import { User, Code2, FolderGit2, Briefcase, Award, Mail } from 'lucide-react';
 import type { SuggestedQuestion } from './assistant.types';
 
 interface SuggestedQuestionsProps {
@@ -22,6 +22,8 @@ export const SuggestedQuestions: React.FC<SuggestedQuestionsProps> = ({
         return <Code2 className="h-3 w-3 text-blue-400" />;
       case 'folder':
         return <FolderGit2 className="h-3 w-3 text-purple-400" />;
+      case 'briefcase':
+        return <Briefcase className="h-3 w-3 text-violet-400" />;
       case 'award':
         return <Award className="h-3 w-3 text-amber-400" />;
       case 'mail':

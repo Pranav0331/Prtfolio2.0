@@ -1,13 +1,14 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useContext } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChatHeader } from './ChatHeader';
 import { ChatMessages } from './ChatMessages';
 import { ChatInput } from './ChatInput';
+import { WindowContext } from '../../context/WindowContext';
 import {
   INITIAL_WELCOME_MESSAGE,
-  getAssistantResponse,
+  getAssistantReply,
 } from '../../data/assistantData';
-import type { ChatMessage, AILabWindowProps } from './assistant.types';
+import type { ChatMessage, AILabWindowProps, AssistantAction } from './assistant.types';
 
 export const AILabWindow: React.FC<AILabWindowProps> = ({
   isOpen,
@@ -16,6 +17,7 @@ export const AILabWindow: React.FC<AILabWindowProps> = ({
   embedded = false,
 }) => {
   const windowRef = useRef<HTMLDivElement>(null);
+  const windowManager = useContext(WindowContext);
 
   const getFormattedTime = () => {
     return new Intl.DateTimeFormat([], {
@@ -29,6 +31,7 @@ export const AILabWindow: React.FC<AILabWindowProps> = ({
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       if (params.get('aiLab') === 'conversation') {
+        const sampleReply = getAssistantReply('Show me his best projects.');
         return [
           {
             id: 'welcome-msg',
@@ -39,13 +42,14 @@ export const AILabWindow: React.FC<AILabWindowProps> = ({
           {
             id: 'demo-user-1',
             sender: 'user',
-            text: 'What technologies does he work with?',
+            text: 'Show me his best projects.',
             timestamp: '1:33 AM',
           },
           {
             id: 'demo-asst-1',
             sender: 'assistant',
-            text: getAssistantResponse('What technologies does he work with?'),
+            text: sampleReply.text,
+            actions: sampleReply.actions,
             timestamp: '1:33 AM',
           },
         ];
@@ -97,16 +101,37 @@ export const AILabWindow: React.FC<AILabWindowProps> = ({
 
     // Simulate smart thinking delay (350ms) for natural responsiveness
     setTimeout(() => {
-      const responseText = getAssistantResponse(text);
+      const reply = getAssistantReply(text);
       const assistantMsg: ChatMessage = {
         id: `assistant-${Date.now()}`,
         sender: 'assistant',
-        text: responseText,
+        text: reply.text,
+        actions: reply.actions,
         timestamp: getFormattedTime(),
       };
       setMessages((prev) => [...prev, assistantMsg]);
       setIsReplying(false);
-    }, 380);
+    }, 350);
+  };
+
+  // Navigate to desktop applications or project case studies via Window Manager
+  const handleAssistantAction = (action: AssistantAction) => {
+    if (!windowManager) return;
+
+    if (action.type === 'open-projects') {
+      windowManager.closeProjectCaseStudy();
+      windowManager.openWindow('projects');
+      return;
+    }
+
+    if (action.type === 'open-case-study' && action.projectId) {
+      windowManager.openProjectCaseStudy(action.projectId);
+      return;
+    }
+
+    if (action.type === 'open-app' && action.appId) {
+      windowManager.openWindow(action.appId);
+    }
   };
 
   // Reset conversation handler
@@ -140,6 +165,7 @@ export const AILabWindow: React.FC<AILabWindowProps> = ({
           messages={messages}
           isReplying={isReplying}
           onSelectQuestion={handleSendMessage}
+          onAction={windowManager ? handleAssistantAction : undefined}
         />
         <ChatInput
           onSendMessage={handleSendMessage}
@@ -179,6 +205,7 @@ export const AILabWindow: React.FC<AILabWindowProps> = ({
               messages={messages}
               isReplying={isReplying}
               onSelectQuestion={handleSendMessage}
+              onAction={windowManager ? handleAssistantAction : undefined}
             />
 
             {/* 3. Bottom Chat Input */}
