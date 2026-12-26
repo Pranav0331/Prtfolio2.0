@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useSettings } from '../../context/SettingsContext';
-import { FEATURED_WALLPAPERS, SOLID_WALLPAPERS } from '../../data/wallpapers';
+import {
+  FEATURED_WALLPAPERS,
+  SOLID_WALLPAPERS,
+  getDefaultFeaturedWallpaper,
+} from '../../data/wallpapers';
 import type { DesktopBackgroundProps } from './desktop.types';
 
 interface DisplayedWallpaper {
@@ -24,7 +28,7 @@ export const DesktopBackground: React.FC<DesktopBackgroundProps> = ({
   const activeFeatured =
     wallpaperSelection.kind === 'featured'
       ? FEATURED_WALLPAPERS.find((w) => w.id === wallpaperSelection.id) ||
-        FEATURED_WALLPAPERS[0]
+        getDefaultFeaturedWallpaper()
       : null;
 
   const activeSolid =

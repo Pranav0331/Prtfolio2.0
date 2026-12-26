@@ -94,7 +94,22 @@ export const ACCENT_SWATCHES: AccentSwatchConfig[] = [
 export const getAccentConfig = (id: AccentColorId): AccentSwatchConfig =>
   ACCENT_SWATCHES.find((item) => item.id === id) ?? DEFAULT_ACCENT_SWATCH;
 
-export const DEFAULT_FEATURED_WALLPAPER_ID = 'neon-pro';
+export const DEFAULT_FEATURED_WALLPAPER_ID = 'pm-signature';
+
+const PM_SIGNATURE_WALLPAPER: FeaturedWallpaperItem = {
+  id: 'pm-signature',
+  name: 'PM Signature',
+  description: 'Deep midnight blue light-wave backdrop featuring the right-aligned PM monogram.',
+  fullUrl: '/assets/wallpapers/pm-signature.webp',
+  thumbUrl: '/assets/wallpapers/pm-signature-thumb.webp',
+  objectPosition: '68% 48%',
+  fallbackGradient:
+    'linear-gradient(145deg, #020814 0%, #071936 52%, #020a18 100%)',
+};
+
+export const getDefaultFeaturedWallpaper = (): FeaturedWallpaperItem =>
+  FEATURED_WALLPAPERS.find((w) => w.id === DEFAULT_FEATURED_WALLPAPER_ID) ??
+  PM_SIGNATURE_WALLPAPER;
 
 export const FEATURED_WALLPAPERS: FeaturedWallpaperItem[] = [
   {
@@ -138,6 +153,7 @@ export const FEATURED_WALLPAPERS: FeaturedWallpaperItem[] = [
     fallbackGradient:
       'linear-gradient(145deg, #1a0b38 0%, #1e40af 52%, #1d5d6e 100%)',
   },
+  PM_SIGNATURE_WALLPAPER,
 ];
 
 export const SOLID_WALLPAPERS: SolidWallpaperItem[] = [

@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Lock } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
-import { FEATURED_WALLPAPERS, SOLID_WALLPAPERS } from '../../data/wallpapers';
+import {
+  FEATURED_WALLPAPERS,
+  SOLID_WALLPAPERS,
+  getDefaultFeaturedWallpaper,
+} from '../../data/wallpapers';
 import { PROFILE_DATA } from '../../data/profile';
 import { ProfileAvatar } from '../../components/shared/ProfileAvatar';
 
@@ -40,7 +44,8 @@ export const LockScreenSettings: React.FC = () => {
 
   const activeFeatured =
     wallpaperSelection.kind === 'featured'
-      ? FEATURED_WALLPAPERS.find((w) => w.id === wallpaperSelection.id) || FEATURED_WALLPAPERS[0]
+      ? FEATURED_WALLPAPERS.find((w) => w.id === wallpaperSelection.id) ||
+        getDefaultFeaturedWallpaper()
       : null;
 
   const activeSolid =

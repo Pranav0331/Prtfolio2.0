@@ -1,7 +1,11 @@
 import React, { useRef, useState } from 'react';
 import { Check, Upload, Trash2, RotateCcw, Image as ImageIcon, AlertCircle } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
-import { FEATURED_WALLPAPERS, SOLID_WALLPAPERS } from '../../data/wallpapers';
+import {
+  FEATURED_WALLPAPERS,
+  SOLID_WALLPAPERS,
+  getDefaultFeaturedWallpaper,
+} from '../../data/wallpapers';
 
 export const WallpaperSettings: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -25,8 +29,7 @@ export const WallpaperSettings: React.FC = () => {
   const activeFeatured =
     wallpaperSelection.kind === 'featured'
       ? FEATURED_WALLPAPERS.find((w) => w.id === wallpaperSelection.id) ||
-        FEATURED_WALLPAPERS[1] ||
-        FEATURED_WALLPAPERS[0]
+        getDefaultFeaturedWallpaper()
       : null;
 
   const activeSolid =
@@ -40,7 +43,7 @@ export const WallpaperSettings: React.FC = () => {
       ? customWallpaperMeta.name
       : activeSolid
         ? `Solid · ${activeSolid.name}`
-        : activeFeatured?.name || 'Neon Pro';
+        : activeFeatured?.name || getDefaultFeaturedWallpaper().name;
 
   const currentDescription = !showWallpaperOnDesktop
     ? 'Wallpaper visibility is disabled. Desktop widgets and windows remain intact.'
