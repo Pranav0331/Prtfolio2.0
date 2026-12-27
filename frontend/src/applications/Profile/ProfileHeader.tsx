@@ -19,9 +19,9 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 }) => {
   return (
     <div className="relative">
-      {/* 1. Abstract Blue/Purple Flowing Cover Banner (116px height) */}
+      {/* 1. Abstract Blue/Purple Flowing Cover Banner (98px height) */}
       <div
-        className="relative h-[116px] w-full overflow-hidden rounded-t-[22px] bg-gradient-to-r from-blue-900 via-indigo-900 to-purple-950"
+        className="relative h-[98px] w-full overflow-hidden rounded-t-[22px] bg-gradient-to-r from-blue-900 via-indigo-900 to-purple-950"
         role="presentation"
         aria-hidden="true"
       >
@@ -75,13 +75,13 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       </div>
 
       {/* 2. Profile Avatar & Primary Identification */}
-      <div className="px-5 sm:px-6 pt-0 pb-2">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 -mt-10 sm:-mt-11 mb-3">
+      <div className="px-5 sm:px-6 pt-0 pb-1.5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 -mt-9 sm:-mt-10 mb-2">
           {/* Avatar Container */}
           <motion.div
             whileHover={{ scale: 1.05 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-            className="relative h-20 w-20 sm:h-[84px] sm:w-[84px] shrink-0 rounded-full border-4 border-white dark:border-[#1C1C1E] bg-slate-100 dark:bg-[#242424] shadow-md ring-1 ring-black/10 dark:ring-[#383838] overflow-hidden"
+            className="relative h-[74px] w-[74px] sm:h-[78px] sm:w-[78px] shrink-0 rounded-full border-4 border-white dark:border-[#1C1C1E] bg-slate-100 dark:bg-[#242424] shadow-md ring-1 ring-black/10 dark:ring-[#383838] overflow-hidden"
           >
             <ProfileAvatar
               src={avatar.src}
@@ -111,7 +111,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
         </div>
 
         {/* 4. Education & Academic Affiliation */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-[#A1A1AA]">
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-[#A1A1AA]">
           <div className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-[#F5F5F5]">
             <GraduationCap className="h-4 w-4 text-indigo-600 dark:text-[#0A84FF] shrink-0" />
             <span>{education.institution}</span>

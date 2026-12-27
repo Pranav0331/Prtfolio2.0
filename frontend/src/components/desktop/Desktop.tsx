@@ -121,10 +121,7 @@ const DesktopInner: React.FC<DesktopProps> = ({
       <DesktopCanvas onCanvasClick={onDesktopClick}>
         {/* Top Row: Profile Widget & AI Assistant Widget */}
         <div className="flex flex-col lg:flex-row items-start gap-4 w-full min-w-0 p-0.5 sm:p-2">
-          <ProfileWidget
-            onConnect={handleConnect}
-            onOpenExperience={() => openWindow('experience')}
-          />
+          <ProfileWidget onConnect={handleConnect} />
           <AIAssistantWidget onOpenLab={() => openWindow('aiLab')} />
         </div>
         {children}

@@ -38,8 +38,8 @@ export const ProfileStats: React.FC<ProfileStatsProps> = ({ achievements }) => {
   };
 
   return (
-    <div className="px-5 sm:px-6 py-2">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+    <div className="px-5 sm:px-6 py-1.5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
         {achievements.map((item) => (
           <motion.div
             key={item.id}
@@ -47,9 +47,9 @@ export const ProfileStats: React.FC<ProfileStatsProps> = ({ achievements }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
             whileHover={{ y: -2, transition: { duration: 0.15 } }}
-            className="group flex flex-col justify-between rounded-xl border border-slate-200/80 dark:border-[#383838] bg-slate-50/70 dark:bg-[#242424] p-3 shadow-xs hover:border-slate-300 dark:hover:border-[#4A4A4D] hover:bg-slate-50 dark:hover:bg-[#303030] transition-colors"
+            className="group flex flex-col justify-between rounded-xl border border-slate-200/80 dark:border-[#383838] bg-slate-50/70 dark:bg-[#242424] p-2.5 shadow-xs hover:border-slate-300 dark:hover:border-[#4A4A4D] hover:bg-slate-50 dark:hover:bg-[#303030] transition-colors"
           >
-            <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="flex items-center justify-between gap-2 mb-1.5">
               {renderIcon(item.iconName)}
               {item.badge && (
                 <span className="text-[10px] font-semibold text-slate-500 dark:text-[#A1A1AA] bg-white dark:bg-[#2C2C2E] border border-slate-200/80 dark:border-[#383838] px-2 py-0.5 rounded-full shadow-2xs">
