@@ -3,7 +3,6 @@ import {
   ZoomIn,
   ZoomOut,
   Maximize2,
-  Minimize2,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -24,14 +23,12 @@ interface ResumeToolbarProps {
   scale: number;
   zoomMode: ViewerZoomMode;
   isSidebarOpen: boolean;
-  isFullscreen: boolean;
   onPageChange: (page: number) => void;
   onZoomIn: () => void;
   onZoomOut: () => void;
   onFitWidth: () => void;
   onFitPage: () => void;
   onToggleSidebar: () => void;
-  onToggleFullscreen: () => void;
   onDownload: () => void;
   onPrint: () => void;
   disabled?: boolean;
@@ -44,14 +41,12 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
   numPages,
   scale,
   isSidebarOpen,
-  isFullscreen,
   onPageChange,
   onZoomIn,
   onZoomOut,
   onFitWidth,
   onFitPage,
   onToggleSidebar,
-  onToggleFullscreen,
   onDownload,
   onPrint,
   disabled = false,
@@ -166,28 +161,8 @@ export const ResumeToolbar: React.FC<ResumeToolbarProps> = ({
         </div>
       </div>
 
-      {/* Right: Fullscreen Viewer Toggle, Print & Download Buttons */}
+      {/* Right: Open, Print & Download Buttons */}
       <div className="flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={onToggleFullscreen}
-          title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen Document'}
-          disabled={disabled}
-          className={`flex h-7 px-2 items-center gap-1 rounded-lg border transition-colors cursor-pointer ${
-            isFullscreen
-              ? 'bg-blue-500/15 dark:bg-[#0A84FF]/20 border-blue-500/40 dark:border-[#0A84FF]/40 text-blue-700 dark:text-[#0A84FF]'
-              : 'bg-slate-100 hover:bg-slate-200 dark:bg-[#242424] dark:hover:bg-[#303030] text-slate-600 dark:text-[#A1A1AA] hover:text-slate-900 dark:hover:text-[#F5F5F5] border-black/[0.06] dark:border-[#383838]'
-          }`}
-        >
-          {isFullscreen ? (
-            <Minimize2 className="h-3.5 w-3.5" />
-          ) : (
-            <Maximize2 className="h-3.5 w-3.5" />
-          )}
-          <span className="hidden lg:inline text-[11px]">
-            {isFullscreen ? 'Exit' : 'Fullscreen'}
-          </span>
-        </button>
 
         {fileUrl && !disabled ? (
           <a

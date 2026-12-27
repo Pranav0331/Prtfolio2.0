@@ -14,7 +14,6 @@ export interface ViewerState {
   numPages: number;
   scale: number;
   zoomMode: ViewerZoomMode;
-  isFullscreen: boolean;
   isSidebarOpen: boolean;
   isLoading: boolean;
   error: string | null;

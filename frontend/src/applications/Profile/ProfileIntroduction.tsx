@@ -7,7 +7,7 @@ interface ProfileIntroductionProps {
 
 export const ProfileIntroduction: React.FC<ProfileIntroductionProps> = ({ intro }) => {
   return (
-    <div className="px-5 sm:px-6 py-2.5 space-y-2">
+    <div className="px-5 sm:px-6 py-2 space-y-2">
       <div className="space-y-1">
         <h2 className="text-sm font-semibold text-slate-900 dark:text-[#F5F5F5] tracking-tight">
           {intro.greeting}

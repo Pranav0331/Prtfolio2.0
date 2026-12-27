@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ProfileHeader } from './ProfileHeader';
 import { ProfileIntroduction } from './ProfileIntroduction';
+import { ProfileExperience } from './ProfileExperience';
 import { ProfileStats } from './ProfileStats';
 import { ProfileActions } from './ProfileActions';
 import { PROFILE_DATA } from '../../data/profile';
@@ -10,6 +11,7 @@ import type { ProfileWidgetProps } from '../../types/profile.types';
 export const ProfileWidget: React.FC<ProfileWidgetProps> = ({
   data = PROFILE_DATA,
   onConnect,
+  onOpenExperience,
   className = '',
 }) => {
   return (
@@ -38,10 +40,13 @@ export const ProfileWidget: React.FC<ProfileWidgetProps> = ({
       {/* 2. Personal Introduction & Mission Statement */}
       <ProfileIntroduction intro={data.intro} />
 
-      {/* 3. Verified Achievement Statistics */}
+      {/* 3. Compact Professional Experience Summary */}
+      <ProfileExperience onOpenExperience={onOpenExperience} />
+
+      {/* 4. Verified Achievement Statistics */}
       <ProfileStats achievements={data.achievements} />
 
-      {/* 4. Action Row: Let's Connect + Social Links */}
+      {/* 5. Action Row: Let's Connect + Social Links */}
       <ProfileActions
         socialLinks={data.socialLinks}
         ctaLabel={data.cta.label}

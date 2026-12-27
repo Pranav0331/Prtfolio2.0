@@ -59,6 +59,7 @@ export interface ProfileData {
 export interface ProfileWidgetProps {
   data?: ProfileData;
   onConnect?: () => void;
+  onOpenExperience?: () => void;
   className?: string;
 }
 

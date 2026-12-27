@@ -16,7 +16,7 @@ export const ProfileActions: React.FC<ProfileActionsProps> = ({
   onConnect,
 }) => {
   return (
-    <div className="px-5 sm:px-6 pt-2 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100 dark:border-[#2A2A2A] mt-2">
+    <div className="px-5 sm:px-6 pt-2 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100 dark:border-[#2A2A2A] mt-1.5">
       {/* 1. Primary Call To Action Button ("Let's Connect") */}
       <motion.button
         type="button"

@@ -36,7 +36,6 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ className = '' }) => {
   const [scale, setScale] = useState<number>(1.0);
   const [zoomMode, setZoomMode] = useState<ViewerZoomMode>('custom');
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
-  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isMissing, setIsMissing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -213,9 +212,7 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ className = '' }) => {
   return (
     <div
       ref={containerRef}
-      className={`relative flex flex-col h-full min-h-[500px] w-full bg-slate-100/90 dark:bg-[#121212] text-slate-900 dark:text-[#F5F5F5] select-none overflow-hidden ${
-        isFullscreen ? 'fixed inset-0 z-50 rounded-none' : ''
-      } ${className}`}
+      className={`relative flex flex-col h-full min-h-[500px] w-full bg-slate-100/90 dark:bg-[#121212] text-slate-900 dark:text-[#F5F5F5] select-none overflow-hidden ${className}`}
     >
       {/* Top macOS Preview Toolbar */}
       <ResumeToolbar
@@ -226,14 +223,12 @@ export const ResumeApp: React.FC<ResumeAppProps> = ({ className = '' }) => {
         scale={scale}
         zoomMode={zoomMode}
         isSidebarOpen={isSidebarOpen}
-        isFullscreen={isFullscreen}
         onPageChange={handlePageChange}
         onZoomIn={handleZoomIn}
         onZoomOut={handleZoomOut}
         onFitWidth={handleFitWidth}
         onFitPage={handleFitPage}
         onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
-        onToggleFullscreen={() => setIsFullscreen((prev) => !prev)}
         onDownload={handleDownload}
         onPrint={handlePrint}
         disabled={isMissing || !!error || isLoading}
